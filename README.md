@@ -297,11 +297,13 @@ The project follows the general workflow below:
 
 ### Current Methodological Position
 
-Week 2 completed the **Data Source Research & Evaluation** stage.
+Weeks 1–2 completed the **Data Source Research & Evaluation** stage.
 
-Week 3 moves into **Data Collection & Audit**.
+Week 3 completed **Data Collection & Audit**.
 
-The team will inspect the actual data before cleaning, integrating, engineering features, or selecting a final modelling approach.
+Week 4 completed **Data Cleaning & Validation**. Cleaned datasets are stored separately from the raw source files, and no datasets have been merged.
+
+The next stage is **Week 5 — Exploratory Data Analysis**. Exploratory analysis must respect the cleaning decisions and limitations recorded in `docs/WEEK4_HANDOVER.md`.
 
 ---
 
@@ -354,6 +356,8 @@ niagara-succession-signal/
 │   ├── DATA_DICTIONARY.md
 │   ├── WEEK_2_CONTRIBUTIONS.md
 │   ├── WEEK_2_HANDOVER.md
+│   ├── WEEK4_QA_CHECKLIST.md
+│   ├── WEEK4_HANDOVER.md
 │   └── MEETING_NOTES/
 │
 ├── references/
@@ -801,7 +805,7 @@ The challenge requires a predictive model for forecasting business closures.
 
 ### Current Modelling Position
 
-At the end of Week 2, the final:
+At the end of Week 4, the final:
 
 - modelling unit;
 - target variable;
@@ -814,7 +818,7 @@ have **not yet been finalised**.
 
 This is intentional.
 
-The modelling approach will be selected after the team has collected and audited the relevant datasets.
+The modelling approach will be selected after exploratory analysis of the cleaned datasets.
 
 ### Important Rule
 
@@ -1016,36 +1020,44 @@ Focus:
 
 ### Week 3 — Data Collection & Audit
 
-Week 3 will begin by collecting and auditing the approved Priority A datasets.
+**COMPLETE**
 
-The team will:
+Week 3 collected and audited the approved Priority A datasets.
 
-1. Download approved Priority A datasets.
-2. Preserve original raw files.
-3. Record each source in `data/raw/DATA_SOURCES.md`.
-4. Preserve official metadata.
-5. Audit every Priority A dataset.
-6. Confirm actual variables and definitions.
-7. Check missing values.
-8. Check duplicate records.
-9. Confirm geographic coverage.
-10. Confirm reference periods.
-11. Check NAICS and industry definitions.
-12. Check business-size definitions.
-13. Identify possible joining keys.
-14. Check for direct succession-related variables.
-15. Investigate access to succession-specific NEI information.
-16. Update the Risk Register where necessary.
+The team:
 
-### Important
+1. Downloaded approved Priority A datasets.
+2. Preserved original raw files.
+3. Recorded each source in `data/raw/DATA_SOURCES.md`.
+4. Preserved official metadata.
+5. Audited every Priority A dataset.
+6. Confirmed actual variables and definitions.
+7. Checked missing values.
+8. Checked duplicate records.
+9. Confirmed geographic coverage.
+10. Confirmed reference periods.
+11. Checked NAICS and industry definitions.
+12. Checked business-size definitions.
+13. Identified possible joining keys.
+14. Checked for direct succession-related variables.
+15. Investigated access to succession-specific NEI information.
+16. Updated the Risk Register where necessary.
 
-Week 3 is an **audit stage**, not a cleaning stage.
+Week 3 was an **audit stage**, not a cleaning stage.
 
-The process is:
+The process was:
 
 **Download → Preserve Raw File → Record Source → Audit → Review → Cleaning**
 
-We will first understand what is actually in the data before deciding how to clean or transform it.
+### Week 4 — Data Cleaning & Validation
+
+**COMPLETE**
+
+Week 4 cleaned, validated and documented the audited datasets while keeping the raw files unchanged. See `docs/WEEK4_QA_CHECKLIST.md` and `docs/WEEK4_HANDOVER.md`.
+
+### Week 5 — Exploratory Data Analysis
+
+**NEXT**
 
 ---
 
@@ -1053,7 +1065,6 @@ We will first understand what is actually in the data before deciding how to cle
 
 Later project phases will cover:
 
-- data cleaning;
 - exploratory data analysis;
 - problem refinement and KPI development;
 - modelling planning;
@@ -1191,7 +1202,7 @@ Project documentation is maintained throughout the repository.
 ## Data Documentation
 
 - `docs/DATA_ACQUISITION_PLAN.md` — approved data-source priorities, acquisition plan and source-to-deliverable mapping.
-- `docs/DATA_DICTIONARY.md` — structure for documenting the actual variables used in the project.
+- `docs/DATA_DICTIONARY.md` — documentation of the actual variables used in the project.
 - `docs/DATA_AUDIT_TEMPLATE.md` — standard template for auditing datasets during Week 3.
 - `data/raw/DATA_SOURCES.md` — provenance log for raw datasets collected by the team.
 - `references/DATA_LICENSES.md` — data licensing and usage information.
@@ -1200,6 +1211,13 @@ Project documentation is maintained throughout the repository.
 
 - `docs/WEEK_2_CONTRIBUTIONS.md` — record of the team's Week 2 research contributions and findings.
 - `docs/WEEK_2_HANDOVER.md` — Week 2 completion record and handover into Week 3.
+
+## Week 4 Documentation
+
+- `docs/WEEK4_QA_CHECKLIST.md` — Week 4 quality-assurance review of every cleaning task, with findings and corrections.
+- `docs/WEEK4_HANDOVER.md` — Week 4 handover: cleaned data available, cleaning decisions, limitations, integration readiness and Week 5 entry conditions.
+- `docs/WEEK4_DATA_DOCUMENTATION.md` — Week 4 dataset inventory and cleaning documentation.
+- `docs/data_audits/` — Week 3 audits and Week 4 cleaning reports.
 
 ## Meeting Documentation
 
@@ -1263,7 +1281,9 @@ may be useful indicators or contextual information, but they will not automatica
 
 **Week 3:** Complete — Data Collection, Audit & Integration Readiness
 
-**Next:** Week 4 — Data Cleaning
+**Week 4:** Complete — Data Cleaning & Validation
+
+**Next:** Week 5 — Exploratory Data Analysis
 
 **Current Status:** In Progress
 
@@ -1313,11 +1333,40 @@ Cross-source integration must therefore respect differences in geography, time c
 
 No datasets were merged during Week 3.
 
-### Week 4 Readiness
+### Week 4 Completion
 
-With Week 3 complete, the project is ready to proceed to **Week 4 — Data Cleaning**.
+Week 4 cleaned, validated and documented the audited datasets while keeping the raw source files unchanged.
 
-Week 4 will focus on preparing the approved datasets for later analysis while preserving the original raw files and maintaining clear data traceability.
+The completed Week 4 work includes:
+
+- [x] Niagara Employment Inventory (NEI) cleaned and documented
+- [x] Canadian Business Counts cleaned (municipalities by DGUID; CMA kept in a separate reference file)
+- [x] Business Dynamics cleaned (industry and firm size kept as two separate Ontario datasets)
+- [x] Census age and demographics cleaned
+- [x] Census class of worker / self-employment cleaned
+- [x] Statistics Canada succession tables 33-10-1196 to 33-10-1199 cleaned separately (Ontario)
+- [x] CFIB succession evidence structured (Canada)
+- [x] Data dictionary and Week 4 documentation updated
+- [x] Final Week 4 quality-assurance review completed (`docs/WEEK4_QA_CHECKLIST.md`)
+- [x] Week 4 handover completed (`docs/WEEK4_HANDOVER.md`)
+
+### Week 4 Position
+
+- Raw data files were not modified.
+- Missing and suppressed values were kept as missing and not converted to zero.
+- Ontario and Canada evidence remains contextual and is not presented as Niagara evidence.
+- Population age is not owner age, and self-employment is not business ownership.
+- Business exits are not treated as succession-related closures.
+- No datasets were merged.
+- There is still no directly observed label showing whether any Niagara business closure was caused by succession.
+
+A small number of non-critical follow-up items are recorded in `docs/WEEK4_QA_CHECKLIST.md` and `docs/WEEK4_HANDOVER.md`.
+
+### Week 5 Readiness
+
+The project is ready to proceed to **Week 5 — Exploratory Data Analysis**.
+
+Before analysis, team members should read `docs/WEEK4_HANDOVER.md` for the approved cleaned outputs, cleaning decisions and limitations. The Census Age and Self-Employment raw files are not stored in the repository, so download instructions are in `data/raw/DATA_SOURCES.md`.
 
 
 ---
