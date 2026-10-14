@@ -1,0 +1,7 @@
+Dimension,StatCan Canadian Business Counts,Niagara Employment Inventory (NEI)
+Geographic Unit,"Census Subdivisions (CSDs), identified by DGUID",Municipal points / address locations
+Target Entity,Employer businesses (businesses with employees); no-employee businesses not included,Physical establishments (definition to be confirmed against NEI documentation)
+Reference Vintage,Single snapshot: 2026-01 (source table title refers to June 2026; see cleaning report),Survey year(s) (to be confirmed)
+Industry Scheme,NAICS (version to be confirmed),NAICS and/or local codes (to be confirmed)
+Size Definition,Employee-count bands (1-4 up to 500+),Employment field(s) (to be confirmed)
+Granularity,"Aggregated counts by size, NAICS and municipality",Establishment-level records
