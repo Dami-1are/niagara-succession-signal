@@ -264,3 +264,4 @@ For each dataset: Raw source, then Week 3 audit, then Week 4 cleaning code, then
 - Read the NEI notebook for the coordinate-system and opening-year notes (no NEI cleaning report file exists).
 - Read the header of the self-employment cleaned CSV; 12 of its 15 retained original columns are not named in the report.
 - Team-lead decisions listed in Section 10 (layout, naming, role of population age, opening year and employee size, wording of status F, and the file described by the class-of-worker audit).
+
