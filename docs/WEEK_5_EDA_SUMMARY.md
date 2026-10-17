@@ -63,9 +63,10 @@ Checks made while preparing this summary: each notebook was opened, its inputs, 
 | 3 Business Dynamics | Yes | Uses 4 non-overlapping size groups; 2012–23 for one NAICS edition | Yes | Yes (9 figures) | Strong notebook; clear Ontario-only warning |
 | 4 Census age | Yes | Single-year ages summed into non-overlapping groups; regional total excluded from rankings | Yes | Yes | Cells run out of order and one leftover debug cell errors; restart and re-run before merge. Notes small discrepancies (−25, +30) likely from random rounding; unadjusted |
 | 5 Self-employment | Yes | Seven non-overlapping age groups | Yes | Yes | Cells run out of order; re-run. Niagara CD only, cannot go to municipal level |
-| 6 Succession benchmarks | Under review | Does not add scenarios or sum across surveys | Yes | Yes (3 figures in the submitted version) | Submitted version needs corrections before merge: CFIB exit-method labels were assigned by hand (49% is unrelated buyer, not family), Chart 3 is mislabelled and rests on quality E/D values, and "Q1 2026" is unsupported |
+| 6 Succession benchmarks | Yes (merged) | Does not add scenarios or sum across surveys; CFIB multi-response percentages not summed | Yes | Yes (3 figures) | CFIB exit-method labels corrected before merge. One fix remains: "Q1 2026" appears in two chart titles, a comparison table and the text. The StatCan metadata for tables 33-10-1196 to 1199 says "third quarter of 2026" (Canadian Survey on Business Conditions, collected 2 July to 6 August 2026), so it should read Q3 2026 and the charts need regenerating. The structured CFIB file also omits the report's "wind down (close) the business" figure (17%) and "don't know" (9%) |
 
 **Items for owners to confirm (not verified by recalculation):**
+- Succession notebook (6): correct "Q1 2026" to "Q3 2026" in the notebook and regenerate the three charts.
 - Notebooks 1–5 were reviewed by reading their saved outputs and text; they were **not all re-executed** here. A clean re-run of each from the cleaned files should be done before the PR is merged.
 - Confirm that the NEI notebook's "records" language is carried into any report wording (records are not businesses).
 
