@@ -17,7 +17,7 @@ This document fixes how the aggregated data layer is built, so that every team m
 | `nei_business_age_proxy` | municipality × sector × year | NEI (`opening_year`) | `proxy` |
 | `nei_turnover_proxy` | municipality × sector × year pair | NEI | `proxy` |
 | `cbc_municipality_sector` | municipality × sector × size band, 2026-01 | Canadian Business Counts | `observed_niagara` |
-| `core_municipality_sector` | municipality × sector | NEI and CBC, reconciled | `observed_niagara` |
+| `core_municipality_sector` | municipality × sector | NEI and CBC, reconciled. Also holds: sector composition (each sector's share of businesses and of estimated jobs per municipality and for Niagara), concentration indicators (top-three sector share, number of sectors with fewer than 10 businesses) and the employment range (`jobs_low`, `jobs_mid`, `jobs_high`) | `observed_niagara` for counts and shares; `proxy` for the employment range |
 | `context_census_age_municipality` | municipality × census year (2016, 2021) | Census age | `context` |
 | `context_selfemployment_niagara` | Niagara × sector × age group, 2021 | Census self-employment | `context` |
 | `benchmark_ontario_dynamics` | Ontario × sector × year (2012–2023) and × size group | Business Dynamics | `benchmark_not_niagara` |
@@ -119,3 +119,17 @@ Survey periods: StatCan tables 33-10-1196 to 1199 are from the third quarter of 
 3. **Census age raw file** (`98100022.csv`) is not tracked, so that table cannot be rebuilt from a clean clone. Add the download steps to `data/raw/DATA_SOURCES.md`.
 4. **Small-cell rule** for modelling (see section 4, rule 7).
 5. **Submission window.** The portal currently reports that submissions have closed. Check the page and record what it shows.
+
+## 9. How this meets the Deliverable 4.1 brief
+
+| The brief asks for | Where it is in the layer | Honest label |
+|---|---|---|
+| Business counts, sector and municipal level | `nei_municipality_sector`, `cbc_municipality_sector`, `core_municipality_sector` | Observed (Niagara) |
+| Business dynamics (entrants and exits) | `benchmark_ontario_dynamics` (Ontario); `nei_turnover_proxy` (Niagara) | Benchmark; proxy |
+| Employment | `jobs_low`, `jobs_mid`, `jobs_high` in the core table, estimated from size bands | Proxy (assumption-based, employer businesses only) |
+| Sector composition | share columns in the core table | Observed (Niagara) |
+| Owner-age or succession proxies | `proxy_register` and the context and benchmark tables | Proxy, context, benchmark |
+
+Two limits stated plainly:
+1. **Linked tables, not one flat join.** Only NEI and Canadian Business Counts share Niagara municipalities. The other sources link by sector keys and stay labelled as benchmarks or context.
+2. **Employment is estimated, not observed.** NEI has size bands, not job counts.
