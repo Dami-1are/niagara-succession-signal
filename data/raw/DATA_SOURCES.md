@@ -52,7 +52,7 @@ For every raw dataset collected, record:
 **Geographic coverage:** Niagara Region
 **Date downloaded:** September 28, 2026
 **Downloaded by:** Stephen Ayankoso
-**Licence:** No license provided on the Consolidated NEI dataset page at the time of download
+**Licence:** Open Government Licence 2.0 — Niagara Region (shown on the Niagara Open Data catalogue page for "Consolidated NEI Opendata": https://niagaraopendata.ca/dataset/consolidated-nei-opendata; licence text: https://niagaraopendata.ca/pages/open-government-license-2-0-niagara-region; checked October 18, 2026). The ArcGIS Hub page used for the download did not show a licence at the time of download.
 
 **Repository location:** `data/raw/OpenData_Consolidated_NEI_Opendata_-482263215789080610.csv`
 **Raw file modified:** No
