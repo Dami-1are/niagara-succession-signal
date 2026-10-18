@@ -29,7 +29,7 @@ def add(source, source_code, source_label, sector_code, n_records, rule):
 
 
 # ---------------------------------------------------------------- NEI
-nei = pd.read_csv(ROOT / "data/interim/nei_cleaned.csv")
+nei = pd.read_csv(ROOT / "data/interim/nei_cleaned_deidentified.csv")
 prefix = nei["primary_naics"].dropna().astype(int).astype(str).str[:2]
 counts = prefix.value_counts().to_dict()
 

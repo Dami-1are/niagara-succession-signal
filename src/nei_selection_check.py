@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-nei = pd.read_csv(ROOT / "data/interim/nei_cleaned.csv")
+nei = pd.read_csv(ROOT / "data/interim/nei_cleaned_deidentified.csv")
 nei["closed_or_vacant"] = nei["size_range_of_employees"].eq("Permanently Closed or Vacant")
 
 rows = []

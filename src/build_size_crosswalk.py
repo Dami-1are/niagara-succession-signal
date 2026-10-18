@@ -30,7 +30,7 @@ def add(source, source_label, size_band, n, min_emp, max_emp, rule):
 
 
 # ---------------------------------------------------------------- NEI
-nei = pd.read_csv(ROOT / "data/interim/nei_cleaned.csv")
+nei = pd.read_csv(ROOT / "data/interim/nei_cleaned_deidentified.csv")
 NEI_MAP = {
     "Micro (1-4 Employees)": ("1-4", 1, 4, ""),
     "Micro": ("1-4", 1, 4, "short label"),
