@@ -214,7 +214,7 @@ for y1, y2 in PAIRS:
     start = len(a)
     op_excluded = int(((d["year"] == y1) & ~d["is_closed"] & d["nei_id"].isin(excl)).sum())
     check.append({"pair": f"{y1}-{y2}", "operating_start": start,
-                  "pct_still_listed": round(100 * listed.sum() / start, 1),
+                  "still_listed": int(listed.sum()), "pct_still_listed": round(100 * listed.sum() / start, 1), "still_operating": int(m["still_operating"].sum()),
                   "pct_still_operating": round(100 * m["still_operating"].sum() / start, 1),
                   "newly_listed": len(new),
                   "ids_excluded_for_conflict": len(excl),

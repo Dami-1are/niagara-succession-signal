@@ -27,14 +27,16 @@ Records and operating counts before these rules match the spec for every year.
 ## Tables
 - `nei_municipality_sector`: municipality, sector, size band and year. Measures: `operating_businesses` and `closed_or_vacant_records`. Only combinations with at least one record are written; absent combinations are not zeros.
 - `nei_business_age_proxy` (proxy): years since `opening_year` in each survey year, for operating records, as the share of businesses with an opening year in three age groups (under 10, 10 to 19, 20 or more), for each municipality, sector and year. It is business age, not owner age. Records without a usable `opening_year` are counted separately: 8,414 of 39,508 operating records have no `opening_year` (2,612 in 2022, 2,441 in 2023, 1,788 in 2024, 1,573 in 2025), 12 have a value of 1800 or earlier and 1 is later than its survey year; these 13 are also treated as without an opening year.
-- `nei_turnover_proxy` (proxy): operating businesses in a year followed to the next year by `nei_id` (2022 to 2023, 2023 to 2024, 2024 to 2025). The `year` column is the first year of the pair. Measures: `operating_start`, `still_operating`, `became_closed_or_vacant`, `not_listed_next_year`, `newly_listed`. A `nei_id` flagged as a conflict in either year of a pair is left out of that pair. Note carried in the file: "NEI turnover. Closed or vacant is not necessarily a closure, and a new listing is not necessarily a new business. No data for 2020 and 2021. Not a succession measure."
+- `nei_turnover_proxy` (proxy): operating businesses in a year followed to the next year by `nei_id` (2022 to 2023, 2023 to 2024, 2024 to 2025). The `year` column is the first year of the pair. Measures: `operating_start`, `still_operating`, `became_closed_or_vacant`, `not_listed_next_year`, `newly_listed`. A `nei_id` flagged as a conflict in either year of a pair is left out of that pair. `newly_listed` counts `nei_id` values present in the second year of the pair and not present in the first year; years before 2022 are not consulted, so an ID that appeared in an earlier year and returned is also counted. Note carried in the file: "NEI turnover. Closed or vacant is not necessarily a closure, and a new listing is not necessarily a new business. No data for 2020 and 2021. Not a succession measure."
 
 ## ID stability check
 | Pair | Operating at start | Still listed | Still operating | Newly listed |
 |---|---|---|---|---|
-| 2022 to 2023 | 9,710 | 96.8% | 89.3% | 1,214 |
-| 2023 to 2024 | 10,062 | 98.6% | 90.5% | 796 |
-| 2024 to 2025 | 9,974 | 99.7% | 90.5% | 495 |
+| 2022 to 2023 | 9,710 | 9,400 (96.8%) | 8,670 (89.3%) | 1,214 |
+| 2023 to 2024 | 10,062 | 9,923 (98.6%) | 9,110 (90.5%) | 796 |
+| 2024 to 2025 | 9,974 | 9,942 (99.7%) | 9,027 (90.5%) | 495 |
+
+IDs left out of a pair because they were flagged as a conflict in either year: 69 (2022 to 2023), 73 (2023 to 2024) and 69 (2024 to 2025). Operating businesses removed from the start count by this rule: 0, 3 and 0. Still operating means listed in the second year and not recorded as closed or vacant.
 
 The issue expects about 97% to 99.7% still listed and about 90% still operating. The results match, except that 2022 to 2023 is slightly lower (96.8% listed, 89.3% operating).
 
