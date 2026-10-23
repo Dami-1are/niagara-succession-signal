@@ -25,7 +25,7 @@ closest open evidence for the forecasting model, but they are **Ontario data, no
 | Input (crosswalk) | `data/processed/layer/crosswalk_naics_sector.csv` (Business Dynamics rows) |
 | Input (crosswalk) | `data/processed/layer/crosswalk_size_band.csv` (Business Dynamics rows) |
 | Input (list) | `data/processed/layer/naics_sector_list.csv` |
-| Output | `data/processed/layer/benchmark_ontario_dynamics_sector.csv` (1,116 rows) |
+| Output | `data/processed/layer/benchmark_ontario_dynamics_sector.csv` (1,182 rows) |
 | Output | `data/processed/layer/benchmark_ontario_dynamics_size.csv` (264 rows) |
 
 Nothing in `data/raw/` is read or changed. The script checks the exact column names of every input before it runs, and
@@ -37,14 +37,19 @@ they are not merged.
 
 Both tables use **2012-2023**. The source switches NAICS edition in 2002, 2007 and 2012, so this
 is the longest window in which a single edition applies (**2012 NAICS** for every year used, as the sector
-crosswalk also states). The script stops with an error if the window ever mixes editions.
+crosswalk also states). The script stops with an error if the window ever mixes editions. The only data outside the window
+is the 2011 active-business count in the size file, read to form the denominator of the 2012
+derived rates (section 5).
 
 ## 4. Sector table (`benchmark_ontario_dynamics_sector.csv`)
 
 - Sector codes and labels come from the **sector crosswalk** (Business Dynamics rows) and are checked against
   `naics_sector_list.csv`. The script stops if any industry is missing from the crosswalk or any label differs.
-- **The source's all-industries total ("Private sector") is not mapped by the crosswalk, so it is not a row in this
-  table.** It is used only to validate the size table (section 8).
+- **`ALL` rows** (all private-sector industries together) come from the source's own total row, "Private sector".
+  The sector crosswalk does not map that total, so the script adds it explicitly; `ALL` is in the standard code list.
+  Sectors with no Ontario benchmark in this source (see section 1) are not filled in, and the `ALL` rows are not a
+  rate for those sectors. Any later use of `ALL` as a fallback belongs in the scenario deliverables (4.5 and 4.7).
+  The same total row also validates the size table (section 8).
 - **Unclassified businesses** are kept as `UNCLASSIFIED`. They have **no summary rows** and should not be compared
   with the real sectors (their entry rate is above 30%).
 - Measures kept: `active_businesses`, `entrants`, `exits` (unit `count`) and the published `entry_rate`,
@@ -61,13 +66,15 @@ crosswalk also states). The script stops with an error if the window ever mixes 
   group name is kept in `size_band_detail`; this column is what separates the four groups.
 - Size is defined in the source by **Average Labour Units (ALUs)**, as the cleaning report notes, and the group names say
   "employees". The source classification is kept as it is and no Micro/Small/Medium/Large recoding is applied.
-- The source has counts only. Rates are **derived** as `100 x count / active businesses` in the same group and year,
-  and are named `entry_rate_derived` and `exit_rate_derived`. The `source` column of those rows says "DERIVED".
+- The source has counts only. Rates are **derived** as `100 x count / average of active businesses in the previous and
+  the current year` for the same group, and are named `entry_rate_derived` and `exit_rate_derived`. This is the
+  denominator that reproduces StatCan's own published rates in the industry file (section 8), so derived and published
+  rates share one definition. The `source` column of those rows says "DERIVED".
 - `naics_sector_code = ALL` ("All sectors") on every row, because this table covers all industries together.
 
 ## 6. Summary rows for modelling
 
-For each sector (not Unclassified) and each size group, the tables hold rows with `row_type = summary`:
+For each sector, the `ALL` total and each size group (not Unclassified), the tables hold rows with `row_type = summary`:
 the **average, lowest and highest yearly** entry and exit rate over 2012-2023
 (for example `exit_rate_min_2012_2023`). `year` is empty on these rows. The average gives each year
 equal weight. A summary is only calculated when all 12 years are present; otherwise it stays missing with
@@ -77,6 +84,7 @@ equal weight. A summary is only calculated when all 12 years are present; otherw
 
 | naics_sector_code | naics_sector_label | entry avg | entry min | entry max | exit avg | exit min | exit max |
 |---|---|---|---|---|---|---|---|
+| ALL | All sectors | 14.05 | 12.40 | 16.20 | 12.34 | 11.60 | 15.20 |
 | 11 | Agriculture, forestry, fishing and hunting | 9.18 | 7.60 | 10.30 | 9.45 | 8.40 | 10.40 |
 | 21 | Mining, quarrying, and oil and gas extraction | 15.32 | 12.50 | 22.40 | 15.43 | 11.00 | 18.80 |
 | 23 | Construction | 13.51 | 11.40 | 15.20 | 11.38 | 10.20 | 14.60 |
@@ -98,10 +106,10 @@ equal weight. A summary is only calculated when all 12 years are present; otherw
 
 | size_band_detail | entry avg | entry min | entry max | exit avg | exit min | exit max |
 |---|---|---|---|---|---|---|
-| Less than 5 employees | 17.41 | 15.78 | 19.83 | 15.33 | 14.20 | 19.20 |
-| 5 to less than 20 employees | 2.63 | 2.26 | 3.11 | 2.26 | 1.78 | 3.03 |
-| 20 to less than 50 employees | 0.88 | 0.61 | 1.25 | 0.77 | 0.59 | 1.12 |
-| 50 employees or more | 0.36 | 0.24 | 0.57 | 0.31 | 0.24 | 0.42 |
+| Less than 5 employees | 17.57 | 15.55 | 20.34 | 15.45 | 14.51 | 18.92 |
+| 5 to less than 20 employees | 2.65 | 2.24 | 3.13 | 2.28 | 1.82 | 3.01 |
+| 20 to less than 50 employees | 0.89 | 0.61 | 1.24 | 0.78 | 0.61 | 1.11 |
+| 50 employees or more | 0.36 | 0.24 | 0.59 | 0.32 | 0.24 | 0.41 |
 
 ## 7. Missing and suppressed values
 
@@ -115,7 +123,7 @@ StatCan status symbol, which is kept in `quality_flag` (`x` suppressed, `..` not
 |---|---|---|---|
 | whole file (2001-2023, includes the total row) | 2,484 | 36 | 1.4 |
 | analysis window (2012-2023) | 1,296 | 0 | 0.0 |
-| rows kept in the sector table (yearly) | 1,020 | 0 | 0.0 |
+| rows kept in the sector table (yearly) | 1,080 | 0 | 0.0 |
 
 All missing industry cells are `unavailable for specific reference period` (36 cells), in year(s)
 2001, for measure(s): Entry rate, Exit rate. They are outside the analysis window.
@@ -165,21 +173,18 @@ entrants 10, exits 10.
 
 **(b) Derived rates vs published rates.**
 
-- *Sector level (same file).* Derived (`100 x count / active`) was compared with the published rate for every
-  sector and year (16 sectors; Unclassified is reported separately below). Median gap: entry
-  0.12 pp, exit 0.10 pp; largest gap anywhere:
-  entry 1.33 pp, exit 0.66 pp.
+- *Sector level (same file).* The published `entry_rate` and `exit_rate` of every group (18 groups: the 16 sectors, `UNCLASSIFIED` and `ALL`) were recomputed as
+  `100 x count / average of active businesses in the previous and current year` and compared for every year. Largest gap
+  anywhere: entry 0.050 pp, exit 0.050 pp (the script stops above
+  0.1 pp; published rates are given to one decimal, so up to 0.05 pp is rounding). The same-year
+  denominator (`100 x count / active`) does not reproduce the published rates: it differs by more than 1 pp for some
+  small groups, so it is not used. The sector table carries the published rates, not these recomputed ones.
 
-These groups have a gap above 1.5 pp in at least one year (Unclassified has very high entry rates and is not meant to be compared with the sectors):
-
-| naics_sector_code | entry_mean | entry_max | exit_mean | exit_max |
-|---|---|---|---|---|
-| UNCLASSIFIED | 1.23 | 3.12 | 0.96 | 1.95 |
-
-- *Total (across files).* The size file has no published rates, so its derived all-sizes total was compared with the
-  published all-industries rate in the industry file. Largest gap over all years: entry
-  0.36 pp, exit 0.24 pp
-  (the script stops above 0.5 pp).
+- *Total (across files).* The size file has no published rates, so its derived all-sizes total (average-denominator
+  definition, as used in the size table) was compared with the published all-industries rate in the industry file.
+  Largest gap over all years: entry 0.044 pp, exit
+  0.041 pp (the script stops above 0.1 pp). Published rates are
+  given to one decimal, so a gap of up to 0.05 pp is rounding.
 
 ## 9. Limitations
 
@@ -203,8 +208,8 @@ These groups have a gap above 1.5 pp in at least one year (Unclassified has very
    allowed `size_band` list in section 2 of the layer specification, which lists only `1-4`, `5-99`, `100-499`, `500+` and
    `no_size_band`. Either add it to that list or confirm another value.
 2. **`size_band = no_size_band`** in the sector table, which has no size split. Confirm this is the intended value.
-3. **No all-industries (`ALL`) row in the sector table**, because the sector crosswalk does not map the source total. Say if
-   an `ALL` benchmark row is wanted.
+3. **`ALL` rows in the sector table** come from the source's "Private sector" total, which the sector crosswalk deliberately
+   does not map. Confirm this is wanted, or add a mapping for it to `crosswalk_naics_sector.csv`.
 
 ## 11. Cross-check with the cleaning report
 

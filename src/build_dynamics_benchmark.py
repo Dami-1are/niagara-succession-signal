@@ -79,8 +79,8 @@ SIZE_MEASURES = {
 # Validation tolerances.  Every count in the source is a multiple of 10 (reported precision of 10), so a
 # count can be about 5 away from the underlying value.
 TOL_SUM_COUNTS = 25         # four counts (+/-5 each) vs a total (+/-5)
-TOL_ALL_RATE_PP = 0.5       # derived vs published rate for the all-industries total (percentage points)
-FLAG_SECTOR_RATE_PP = 1.5   # sectors above this gap are listed in the notes (small cells are noisy)
+TOL_ALL_RATE_PP = 0.1       # derived vs published rate for the all-industries total (percentage points)
+TOL_SECTOR_RATE_PP = 0.1    # derived vs published rate for every sector and year (percentage points)
 
 OUTPUT_COLUMNS = [
     "geography_level", "geography", "year", "naics_sector_code", "naics_sector_label",
@@ -299,8 +299,12 @@ def sort_table(table: pd.DataFrame, order_col: str, order: list[str]) -> pd.Data
     return table.sort_values(["_o", "_s", "measure", "year"], kind="stable").drop(columns=["_o", "_s"])
 
 
-def build_sector_table(mapped: pd.DataFrame, xw: Crosswalks) -> tuple[pd.DataFrame, pd.DataFrame]:
-    yearly = build_sector_yearly(mapped)
+def build_sector_table(mapped: pd.DataFrame, ind_total: pd.DataFrame, xw: Crosswalks) -> tuple[pd.DataFrame, pd.DataFrame]:
+    # The source's all-industries total ("Private sector") is not in the sector crosswalk. It is added here
+    # explicitly as naics_sector_code = ALL (ALL is in the standard code list).
+    all_rows = ind_total.copy()
+    all_rows["naics_sector_code"], all_rows["naics_sector_label"] = "ALL", ALL_LABEL
+    yearly = build_sector_yearly(pd.concat([mapped, all_rows], ignore_index=True))
     # Unclassified is kept but never summarised or compared with the real sectors.
     summ_base = yearly[yearly["naics_sector_code"] != "UNCLASSIFIED"]
     summ = summary_rows(
@@ -308,7 +312,7 @@ def build_sector_table(mapped: pd.DataFrame, xw: Crosswalks) -> tuple[pd.DataFra
         ["entry_rate", "exit_rate"],
         f"Computed by src/build_dynamics_benchmark.py from the yearly published rates in this file, "
         f"{WINDOW_START}-{WINDOW_END} (equal weight per year)")
-    table = sort_table(pd.concat([yearly, summ], ignore_index=True), "naics_sector_code", xw.sector_order)
+    table = sort_table(pd.concat([yearly, summ], ignore_index=True), "naics_sector_code", ["ALL"] + xw.sector_order)
     return finish_columns(table), yearly
 
 
@@ -322,7 +326,13 @@ def build_size_table(size: pd.DataFrame, xw: Crosswalks) -> tuple[pd.DataFrame, 
     w["value_status"] = w["status_interpretation"].map(to_value_status)
     w["quality_flag"] = w["status"].fillna("")
 
-    total = w[w["firm_size"] == xw.size_total_label].copy()          # control total: validation only
+    # control total: validation only. Starts one year early (2011) because the rate check needs the previous year.
+    total = size[size["ref_date"].between(WINDOW_START - 1, WINDOW_END)
+                 & size["business_dynamics_measure"].isin(SIZE_MEASURES)
+                 & (size["firm_size"] == xw.size_total_label)].copy()
+    total["measure"] = total["business_dynamics_measure"].map(lambda m: SIZE_MEASURES[m][0])
+    total["year"] = total["ref_date"]
+
     core = w[w["firm_size"].isin(xw.size_group_order)].copy()        # the four non-overlapping groups
     core["size_band"] = core["firm_size"].map(xw.size_band_of)       # crosswalk value (not_comparable)
     core["size_band_detail"] = core["firm_size"]                     # original group name kept
@@ -331,19 +341,34 @@ def build_size_table(size: pd.DataFrame, xw: Crosswalks) -> tuple[pd.DataFrame, 
     core["row_type"] = "yearly"
     core["naics_sector_code"], core["naics_sector_label"] = "ALL", ALL_LABEL
 
-    # derived rates = 100 x count / active businesses in the same group and year
-    idx = ["size_band", "size_band_detail", "year"]
-    val = core.pivot(index=idx, columns="measure", values="value")
-    sts = core.pivot(index=idx, columns="measure", values="value_status")
+    # derived rates = 100 x count / AVERAGE of active businesses in the previous and the current year.
+    # This is the denominator StatCan uses for its published rates (checked: the industry file's published
+    # rates are reproduced to within 0.05 pp). The previous year for 2012 is 2011, read only for this denominator.
+    grp = ["size_band", "size_band_detail"]
+    idx = grp + ["year"]
+    ext = size[size["ref_date"].between(WINDOW_START - 1, WINDOW_END)
+               & size["business_dynamics_measure"].isin(SIZE_MEASURES)
+               & size["firm_size"].isin(xw.size_group_order)].copy()
+    ext["measure"] = ext["business_dynamics_measure"].map(lambda m: SIZE_MEASURES[m][0])
+    ext["year"] = ext["ref_date"]
+    ext["value_status"] = ext["status_interpretation"].map(to_value_status)
+    ext["size_band"] = ext["firm_size"].map(xw.size_band_of)
+    ext["size_band_detail"] = ext["firm_size"]
+    val = ext.pivot(index=idx, columns="measure", values="value")
+    sts = ext.pivot(index=idx, columns="measure", values="value_status")
+    active, active_status = val["active_businesses"], sts["active_businesses"]
+    denominator = (active + active.groupby(level=grp).shift(1)) / 2
+    prev_status = active_status.groupby(level=grp).shift(1).fillna("not_available")
     derived = []
     for num, name in (("entrants", "entry_rate_derived"), ("exits", "exit_rate_derived")):
-        d = pd.DataFrame({"value": (100 * val[num] / val["active_businesses"]).round(3),
-                          "value_status": combine_status(sts[num], sts["active_businesses"])}).reset_index()
+        d = pd.DataFrame({"value": (100 * val[num] / denominator).round(3),
+                          "value_status": combine_status(sts[num], active_status, prev_status)}).reset_index()
+        d = d[d["year"] >= WINDOW_START].copy()
         d.loc[d["value_status"] != "ok", "value"] = np.nan
         d["measure"], d["unit"], d["quality_flag"], d["row_type"] = name, "rate_percent", "", "yearly"
         d["naics_sector_code"], d["naics_sector_label"] = "ALL", ALL_LABEL
-        d["source"] = (f"DERIVED by src/build_dynamics_benchmark.py: 100 x {num} / active_businesses, same size group "
-                       f"and year; counts from {SIZE_FILE.name}")
+        d["source"] = (f"DERIVED by src/build_dynamics_benchmark.py: 100 x {num} / average of active_businesses "
+                       f"in the previous and current year, same size group; counts from {SIZE_FILE.name}")
         derived.append(d)
     keep = ["year", "naics_sector_code", "naics_sector_label", "size_band", "size_band_detail", "measure",
             "value", "unit", "value_status", "quality_flag", "source", "row_type"]
@@ -395,15 +420,15 @@ def missing_report(ind: pd.DataFrame, size: pd.DataFrame, sector_yearly: pd.Data
 
 
 # --------------------------------------------------------------------------- validation
-def validate(sector_yearly: pd.DataFrame, size_yearly: pd.DataFrame, size_total: pd.DataFrame,
-             ind_total: pd.DataFrame, xw: Crosswalks) -> dict:
+def validate(size_yearly: pd.DataFrame, size_total: pd.DataFrame, ind_total: pd.DataFrame,
+             mapped: pd.DataFrame, xw: Crosswalks) -> dict:
     res = {}
     # (a) the four size groups must add up to the all-sizes total in the same file
     core = size_yearly[size_yearly["unit"] == "count"]
     sums = core.pivot_table(index="year", columns="measure", values="value", aggfunc="sum", dropna=False)
     cnt = core.pivot_table(index="year", columns="measure", values="value", aggfunc="count")
     sums = sums.where(cnt == 4)                        # only if all four groups have a value
-    tot = size_total.pivot(index="year", columns="measure", values="value")
+    tot = size_total.pivot(index="year", columns="measure", values="value").loc[WINDOW_START:WINDOW_END]
     diff = sums - tot
     res["size_sum_max"] = diff.abs().max()
     sel = [y for y in (2012, 2016, 2020, 2023) if y in diff.index]
@@ -415,18 +440,25 @@ def validate(sector_yearly: pd.DataFrame, size_yearly: pd.DataFrame, size_total:
     if (res["size_sum_max"] > TOL_SUM_COUNTS).any() or diff.isna().any().any():
         fail("Size groups do not add up to the all-sizes total within rounding:\n" + diff.to_string())
 
-    # (b1) sector level: derived (count/active) vs published, same file
-    wide = sector_yearly.pivot_table(index=["naics_sector_code", "year"], columns="measure", values="value")
+    # (b1) sector level (same file): derived vs published. Derived = 100 x count / average of active businesses
+    #      in the previous and current year (StatCan's denominator). 2011 is read only for the 2012 denominator.
+    base = pd.concat([mapped, ind_total], ignore_index=True)
+    base = base[base["ref_date"].between(WINDOW_START - 1, WINDOW_END)
+                & base["business_dynamics_measure"].isin(IND_MEASURES)].copy()
+    base["measure"] = base["business_dynamics_measure"].map(lambda m: IND_MEASURES[m][0])
+    base["code"] = base["naics_sector_code"].fillna("ALL")
+    wide = base.pivot_table(index=["code", "ref_date"], columns="measure", values="value")
+    sden = (wide["active_businesses"] + wide["active_businesses"].groupby(level="code").shift(1)) / 2
     gap = pd.DataFrame({
-        "entry_gap_pp": (100 * wide["entrants"] / wide["active_businesses"] - wide["entry_rate"]).abs(),
-        "exit_gap_pp": (100 * wide["exits"] / wide["active_businesses"] - wide["exit_rate"]).abs()}).reset_index()
-    per_sector = gap.groupby("naics_sector_code").agg(
-        entry_mean=("entry_gap_pp", "mean"), entry_max=("entry_gap_pp", "max"),
-        exit_mean=("exit_gap_pp", "mean"), exit_max=("exit_gap_pp", "max"))
-    per_sector = per_sector.reindex([c for c in xw.sector_order if c in per_sector.index])
-    res["sector_gap_overall"] = (gap[gap["naics_sector_code"] != "UNCLASSIFIED"][["entry_gap_pp", "exit_gap_pp"]]
-                                 .describe().loc[["mean", "50%", "max"]])
-    res["flagged_sectors"] = per_sector[(per_sector[["entry_max", "exit_max"]] > FLAG_SECTOR_RATE_PP).any(axis=1)]
+        "entry_gap_pp": (100 * wide["entrants"] / sden - wide["entry_rate"]).abs(),
+        "exit_gap_pp": (100 * wide["exits"] / sden - wide["exit_rate"]).abs()}).reset_index()
+    gap = gap[gap["ref_date"] >= WINDOW_START].rename(columns={"code": "naics_sector_code"})
+    per_sector = gap.groupby("naics_sector_code").agg(entry_max=("entry_gap_pp", "max"), exit_max=("exit_gap_pp", "max"))
+    res["sector_gap_max"] = per_sector.max()
+    res["sector_gap_groups"] = len(per_sector)
+    if (per_sector > TOL_SECTOR_RATE_PP).any().any():
+        fail(f"Derived sector rates differ from published rates by more than {TOL_SECTOR_RATE_PP} pp:\n"
+             + per_sector.round(3).to_string())
 
     # (b2) the size file has no published rates: compare its derived total with the published
     #      all-industries rate in the industry file (the source's own total row)
@@ -434,11 +466,12 @@ def validate(sector_yearly: pd.DataFrame, size_yearly: pd.DataFrame, size_total:
     it = ind_total[ind_total["ref_date"].between(WINDOW_START, WINDOW_END)].copy()
     it["measure"] = it["business_dynamics_measure"].map(lambda m: IND_MEASURES.get(m, ("",))[0])
     pub = it.pivot(index="ref_date", columns="measure", values="value")
+    den = (tw["active_businesses"] + tw["active_businesses"].shift(1)) / 2   # average of previous and current year
     cross = pd.DataFrame({
-        "entry: derived (size file total)": 100 * tw["entrants"] / tw["active_businesses"],
+        "entry: derived (size file total)": 100 * tw["entrants"] / den,
         "entry: published (industry file)": pub["entry_rate"],
-        "exit: derived (size file total)": 100 * tw["exits"] / tw["active_businesses"],
-        "exit: published (industry file)": pub["exit_rate"]})
+        "exit: derived (size file total)": 100 * tw["exits"] / den,
+        "exit: published (industry file)": pub["exit_rate"]}).loc[WINDOW_START:WINDOW_END]
     cross["entry gap (pp)"] = (cross.iloc[:, 0] - cross.iloc[:, 1]).abs()
     cross["exit gap (pp)"] = (cross.iloc[:, 2] - cross.iloc[:, 3]).abs()
     res["cross"] = cross
@@ -463,11 +496,12 @@ def self_checks(sector: pd.DataFrame, size_t: pd.DataFrame, mapped: pd.DataFrame
         assert set(t["unit"]) <= {"count", "percent", "rate_percent", "years", "persons"}
         assert t["naics_sector_code"].isin(xw.sector_order + ["ALL"]).all(), f"{name}: sector code outside the sector list"
     # sector table: exactly the crosswalk's sectors, no total row, Unclassified never summarised
-    assert set(sector["naics_sector_code"]) == set(xw.sector_map["naics_sector_code"]), "sector codes differ from the crosswalk"
-    assert "ALL" not in set(sector["naics_sector_code"]), "the source total is not mapped and must not be a sector row"
+    assert set(sector["naics_sector_code"]) == set(xw.sector_map["naics_sector_code"]) | {"ALL"}, "sector codes differ from the crosswalk plus ALL"
+    assert set(sector.loc[sector["naics_sector_code"] == "ALL", "naics_sector_label"]) == {ALL_LABEL}, "ALL rows need the ALL label"
+    assert len(sector[(sector["naics_sector_code"] == "ALL") & (sector["row_type"] == "yearly")]) == 5 * N_YEARS, "ALL rows: expected 5 measures x years"
     assert set(sector["size_band"]) == {SECTOR_SIZE_BAND}
     assert sector[(sector["naics_sector_code"] == "UNCLASSIFIED") & (sector["row_type"] == "summary")].empty
-    absent = set(xw.sector_order) - {"UNCLASSIFIED"} - set(sector["naics_sector_code"])
+    absent = set(xw.sector_order) - {"UNCLASSIFIED"} - set(xw.sector_map["naics_sector_code"])
     assert not (absent & set(sector["naics_sector_code"])), "sectors absent from the source must not be filled in"
     # size table: only the four non-overlapping groups, with the crosswalk size_band
     assert set(size_t["size_band_detail"]) == set(xw.size_group_order), "size table must hold only the four groups"
@@ -488,7 +522,7 @@ def write_notes(sector: pd.DataFrame, size_t: pd.DataFrame, miss: dict, val: dic
     cols = [f"{m}_{s}_{WINDOW_START}_{WINDOW_END}" for m in ("entry_rate", "exit_rate") for s in ("avg", "min", "max")]
     glance = (sector[sector["row_type"] == "summary"]
               .pivot_table(index=["naics_sector_code", "naics_sector_label"], columns="measure", values="value"))[cols]
-    glance = glance.reindex([c for c in xw.sector_order if c in glance.index.get_level_values(0)], level=0)
+    glance = glance.reindex([c for c in ["ALL"] + xw.sector_order if c in glance.index.get_level_values(0)], level=0)
     glance.columns = ["entry avg", "entry min", "entry max", "exit avg", "exit min", "exit max"]
     scols = [f"{m}_{s}_{WINDOW_START}_{WINDOW_END}" for m in ("entry_rate_derived", "exit_rate_derived")
              for s in ("avg", "min", "max")]
@@ -498,12 +532,7 @@ def write_notes(sector: pd.DataFrame, size_t: pd.DataFrame, miss: dict, val: dic
 
     absent = [f"{c} ({xw.sector_labels[c]})" for c in xw.sector_order
               if c != "UNCLASSIFIED" and c not in set(sector["naics_sector_code"])]
-    flagged = val["flagged_sectors"]
-    flagged_txt = ("None." if flagged.empty else
-                   f"These groups have a gap above {FLAG_SECTOR_RATE_PP} pp in at least one year "
-                   "(Unclassified has very high entry rates and is not meant to be compared with the sectors):\n\n"
-                   + md_table(flagged.round(2)))
-    gap_all = val["sector_gap_overall"]
+    gap_max = val["sector_gap_max"]
     overlap_txt = ", ".join(xw.size_overlap_labels)
 
     text = f"""# Ontario business dynamics benchmark: methods note
@@ -545,14 +574,19 @@ they are not merged.
 
 Both tables use **{WINDOW_START}-{WINDOW_END}**. The source switches NAICS edition in 2002, 2007 and 2012, so this
 is the longest window in which a single edition applies (**{NAICS_EDITION}** for every year used, as the sector
-crosswalk also states). The script stops with an error if the window ever mixes editions.
+crosswalk also states). The script stops with an error if the window ever mixes editions. The only data outside the window
+is the {WINDOW_START - 1} active-business count in the size file, read to form the denominator of the {WINDOW_START}
+derived rates (section 5).
 
 ## 4. Sector table (`benchmark_ontario_dynamics_sector.csv`)
 
 - Sector codes and labels come from the **sector crosswalk** (Business Dynamics rows) and are checked against
   `naics_sector_list.csv`. The script stops if any industry is missing from the crosswalk or any label differs.
-- **The source's all-industries total ("Private sector") is not mapped by the crosswalk, so it is not a row in this
-  table.** It is used only to validate the size table (section 8).
+- **`ALL` rows** (all private-sector industries together) come from the source's own total row, "Private sector".
+  The sector crosswalk does not map that total, so the script adds it explicitly; `ALL` is in the standard code list.
+  Sectors with no Ontario benchmark in this source (see section 1) are not filled in, and the `ALL` rows are not a
+  rate for those sectors. Any later use of `ALL` as a fallback belongs in the scenario deliverables (4.5 and 4.7).
+  The same total row also validates the size table (section 8).
 - **Unclassified businesses** are kept as `UNCLASSIFIED`. They have **no summary rows** and should not be compared
   with the real sectors (their entry rate is above 30%).
 - Measures kept: `active_businesses`, `entrants`, `exits` (unit `count`) and the published `entry_rate`,
@@ -569,13 +603,15 @@ crosswalk also states). The script stops with an error if the window ever mixes 
   group name is kept in `size_band_detail`; this column is what separates the four groups.
 - Size is defined in the source by **Average Labour Units (ALUs)**, as the cleaning report notes, and the group names say
   "employees". The source classification is kept as it is and no Micro/Small/Medium/Large recoding is applied.
-- The source has counts only. Rates are **derived** as `100 x count / active businesses` in the same group and year,
-  and are named `entry_rate_derived` and `exit_rate_derived`. The `source` column of those rows says "DERIVED".
+- The source has counts only. Rates are **derived** as `100 x count / average of active businesses in the previous and
+  the current year` for the same group, and are named `entry_rate_derived` and `exit_rate_derived`. This is the
+  denominator that reproduces StatCan's own published rates in the industry file (section 8), so derived and published
+  rates share one definition. The `source` column of those rows says "DERIVED".
 - `naics_sector_code = ALL` ("{ALL_LABEL}") on every row, because this table covers all industries together.
 
 ## 6. Summary rows for modelling
 
-For each sector (not Unclassified) and each size group, the tables hold rows with `row_type = summary`:
+For each sector, the `ALL` total and each size group (not Unclassified), the tables hold rows with `row_type = summary`:
 the **average, lowest and highest yearly** entry and exit rate over {WINDOW_START}-{WINDOW_END}
 (for example `exit_rate_min_{WINDOW_START}_{WINDOW_END}`). `year` is empty on these rows. The average gives each year
 equal weight. A summary is only calculated when all {N_YEARS} years are present; otherwise it stays missing with
@@ -627,17 +663,18 @@ entrants {val["size_sum_max"]["entrants"]:,.0f}, exits {val["size_sum_max"]["exi
 
 **(b) Derived rates vs published rates.**
 
-- *Sector level (same file).* Derived (`100 x count / active`) was compared with the published rate for every
-  sector and year (16 sectors; Unclassified is reported separately below). Median gap: entry
-  {gap_all.loc["50%", "entry_gap_pp"]:.2f} pp, exit {gap_all.loc["50%", "exit_gap_pp"]:.2f} pp; largest gap anywhere:
-  entry {gap_all.loc["max", "entry_gap_pp"]:.2f} pp, exit {gap_all.loc["max", "exit_gap_pp"]:.2f} pp.
+- *Sector level (same file).* The published `entry_rate` and `exit_rate` of every group ({int(val["sector_gap_groups"])} groups: the 16 sectors, `UNCLASSIFIED` and `ALL`) were recomputed as
+  `100 x count / average of active businesses in the previous and current year` and compared for every year. Largest gap
+  anywhere: entry {gap_max["entry_max"]:.3f} pp, exit {gap_max["exit_max"]:.3f} pp (the script stops above
+  {TOL_SECTOR_RATE_PP} pp; published rates are given to one decimal, so up to 0.05 pp is rounding). The same-year
+  denominator (`100 x count / active`) does not reproduce the published rates: it differs by more than 1 pp for some
+  small groups, so it is not used. The sector table carries the published rates, not these recomputed ones.
 
-{flagged_txt}
-
-- *Total (across files).* The size file has no published rates, so its derived all-sizes total was compared with the
-  published all-industries rate in the industry file. Largest gap over all years: entry
-  {val["cross"]["entry gap (pp)"].max():.2f} pp, exit {val["cross"]["exit gap (pp)"].max():.2f} pp
-  (the script stops above {TOL_ALL_RATE_PP} pp).
+- *Total (across files).* The size file has no published rates, so its derived all-sizes total (average-denominator
+  definition, as used in the size table) was compared with the published all-industries rate in the industry file.
+  Largest gap over all years: entry {val["cross"]["entry gap (pp)"].max():.3f} pp, exit
+  {val["cross"]["exit gap (pp)"].max():.3f} pp (the script stops above {TOL_ALL_RATE_PP} pp). Published rates are
+  given to one decimal, so a gap of up to 0.05 pp is rounding.
 
 ## 9. Limitations
 
@@ -661,8 +698,8 @@ entrants {val["size_sum_max"]["entrants"]:,.0f}, exits {val["size_sum_max"]["exi
    allowed `size_band` list in section 2 of the layer specification, which lists only `1-4`, `5-99`, `100-499`, `500+` and
    `no_size_band`. Either add it to that list or confirm another value.
 2. **`size_band = no_size_band`** in the sector table, which has no size split. Confirm this is the intended value.
-3. **No all-industries (`ALL`) row in the sector table**, because the sector crosswalk does not map the source total. Say if
-   an `ALL` benchmark row is wanted.
+3. **`ALL` rows in the sector table** come from the source's "Private sector" total, which the sector crosswalk deliberately
+   does not map. Confirm this is wanted, or add a mapping for it to `crosswalk_naics_sector.csv`.
 
 ## 11. Cross-check with the cleaning report
 
@@ -689,11 +726,11 @@ def main() -> None:
     check_against_cleaning_report(ind_raw, size_raw)
     mapped, ind_total = map_sectors(ind_raw, xw)
 
-    sector_table, sector_yearly = build_sector_table(mapped, xw)
+    sector_table, sector_yearly = build_sector_table(mapped, ind_total, xw)
     size_table, size_yearly, size_total, core_src = build_size_table(size_raw, xw)
 
     miss = missing_report(ind_raw, size_raw, sector_yearly, size_yearly, core_src, xw)
-    val = validate(sector_yearly, size_yearly, size_total, ind_total, xw)
+    val = validate(size_yearly, size_total, ind_total, mapped, xw)
     self_checks(sector_table, size_table, mapped, core_src, xw)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -712,6 +749,7 @@ def main() -> None:
           "| four groups used:", int(miss["size_rows"].iloc[2]["missing"]))
     print("\nValidation passed")
     print("  size groups vs total, max abs difference:", val["size_sum_max"].to_dict())
+    print("  sector rates vs published, max gap pp:", val["sector_gap_max"].round(3).to_dict())
     print("  derived vs published rate (all-industries total), max gap pp:",
           val["cross"][["entry gap (pp)", "exit gap (pp)"]].max().round(3).to_dict())
 
