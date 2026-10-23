@@ -157,3 +157,106 @@ Every dataset used in the final project must be traceable back to its original s
 Our analysis, charts, tables, methodology and final reports will clearly identify the sources used.
 
 Where we transform an open dataset, we will make it clear that the resulting analysis or model is our team's work and does not represent endorsement by the original data provider.
+
+
+---
+
+# 6. Statistics Canada Sources Used in the Data Layer**
+
+The following Statistics Canada sources are identified in the project specification. Exact table IDs, reference periods and access dates must be checked against the source files and download records.
+
+# Canadian Business Counts**
+
+**Publisher:** Statistics Canada
+
+**Table:** 33-10-1176-01 — confirm against the downloaded file.
+
+**Licence:** Statistics Canada Open Licence, subject to any third-party material.
+
+**Access date:** To confirm.
+
+**Required attribution:** Statistics Canada, table number and reference period, to be confirmed from the source file.
+
+**### Business Dynamics**
+
+**Publisher:** Statistics Canada
+
+**Table:** To confirm.
+
+**Licence:** Statistics Canada Open Licence, subject to any third-party material.
+
+**Access date:** To confirm.
+
+**Required attribution:** Statistics Canada, exact table/product and reference period to be confirmed.
+
+**### Census Age Data**
+
+**Publisher:** Statistics Canada
+
+**Source file:** `98100022.csv`
+
+**Table:** To confirm.
+
+**Licence:** Statistics Canada Open Licence, subject to any third-party material.
+
+**Access date:** To confirm.
+
+**Required attribution:** Statistics Canada, exact table/product and reference period to be confirmed.
+
+**### Census Self-Employment Data**
+
+**Publisher:** Statistics Canada
+
+**Table:** 98-10-0592-01.
+
+**Licence:** Statistics Canada Open Licence, subject to any third-party material.
+
+**Access date:** To confirm.
+
+**Required attribution:** Statistics Canada, Table 98-10-0592-01, and the relevant reference year.
+
+**### Business Succession Statistics**
+
+**Publisher:** Statistics Canada
+
+**Tables:** 33-10-1196 to 33-10-1199 — confirm the exact tables used.
+
+**Licence:** Statistics Canada Open Licence, subject to any third-party material.
+
+**Access date:** To confirm.
+
+**Required attribution:** Statistics Canada, exact table number and reference period to be confirmed.
+
+---
+
+# 7. NEI Redistribution Check**
+
+The Consolidated Niagara Employment Inventory is listed under the Niagara Region Open Government Licence in Section 3. However, the team must ensure that the licence covers all material used in the processed data layer.
+
+# Project Rule**
+
+Before publishing or redistributing the layer, we will:
+
+- check whether any partner-only or restricted NEI material is included;
+- confirm that the data used are covered by the applicable licence or written permission;
+- ensure that prohibited business-identifying fields are not present in published layer files;
+- retain the original source link and download records; and
+- document any unresolved permission questions before publication.
+
+**Status:** To confirm for the complete set of material used in the layer.
+
+Removing identifying columns does not, by itself, establish permission to redistribute the underlying data.
+
+**---
+
+**## 8. CFIB Succession Research — Source Details**
+
+**Publisher:** Canadian Federation of Independent Business (CFIB)
+
+**Report:** *Succession Tsunami* (2022); exact report details to confirm.
+
+**Terms:** Copyrighted research. Follow the terms applicable to the specific report and do not assume that the full report or its underlying material can be redistributed.
+
+**Access date:** To confirm.
+
+**Required attribution:** Cite CFIB and the specific report. Confirm any additional attribution requirements in the report's terms.
