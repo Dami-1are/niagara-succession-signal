@@ -8,7 +8,6 @@ AGE_OUT = ROOT / "data/processed/layer/context_census_age_municipality.csv"
 
 AGE = "Age (in single years), average age and median age (128)"
 TOT = "Gender (3a):Total - Gender[1]"
-FLAG = "Symbol"
 CY = "Census year (2)"
 NOTE = "Population age is not business-owner age. Self-employment is not business ownership."
 SRC = "Statistics Canada Census; data/interim/census_age_niagara_cleaned.csv"
@@ -20,13 +19,13 @@ def single_year(label):
     return {"Under 1 year": 0, "100 years and over": 100}.get(label)
 
 
-def make_row(geo, year, measure, value, unit, flag=None):
+def make_row(geo, year, measure, value, unit):
     return {
         "geography_level": "niagara_cd" if geo == "Niagara" else "municipality",
         "geography": geo, "year": int(year), "measure": measure,
         "value": value, "unit": unit,
         "value_status": "ok" if pd.notna(value) else "not_available",
-        "quality_flag": flag if pd.notna(flag) else "",
+        "quality_flag": "",   # the Niagara census subset has no status symbols (cleaning report, section 6)
         "evidence_type": "context", "source": SRC, "not_owner_age_note": NOTE,
     }
 
@@ -80,7 +79,7 @@ AGE_GROUPS = ["15 to 19 years", "20 to 24 years", "25 to 29 years", "30 to 34 ye
               "75 years and over"]
 SECTORS = ["11", "21", "22", "23", "31-33", "41", "44-45", "48-49", "51", "52", "53",
            "54", "55", "56", "61", "62", "71", "72", "81", "91"]
-SE_SRC = ("Statistics Canada Census 2021 (25% sample); "
+SE_SRC = ("Statistics Canada Census 2021 (25% sample); labour force status: Employed; "
           "data/interim/census_self_employment_niagara_cleaned.csv")
 SE_MEASURE = "self_employed_excl_unpaid_family_workers"
 
@@ -106,13 +105,13 @@ def build_selfemployment_table():
 
     df = pd.read_csv(SE_IN)
     df[IND] = df[IND].str.strip()
+    unmapped = sorted(set(df[IND]) - set(label_to_code))   # whole file, so every unmappable label is reported
     df[SE_AGE] = df[SE_AGE].str.strip()
     # class_worker_id 6 = self-employed EXCLUDING unpaid family workers (id 5 includes them)
     s = df[(df["class_worker_id"] == 6) & (df["Gender (3)"] == "Total - Gender")
            & (df["Labour force status (3)"] == "Employed")
            & (df["REF_DATE"] == 2021) & (df["GEO"] == "Niagara")].copy()
 
-    unmapped = sorted(set(s[IND]) - set(label_to_code))
     s["code"] = s[IND].str.extract(r"^(\d+(?:-\d+)?)")[0]
     s = s[s[SE_AGE].isin(AGE_GROUPS)]
     assert s[SE_AGE].nunique() == 9, "an age group is missing"
