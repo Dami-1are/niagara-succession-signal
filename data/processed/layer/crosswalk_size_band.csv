@@ -1,0 +1,35 @@
+source,source_label,size_band,n_records_in_source,min_employees,max_employees,rule
+NEI,Small (5-99 Employees),5-99,37584,5.0,99.0,direct
+NEI,Micro (1-4 Employees),1-4,26606,1.0,4.0,direct
+NEI,Permanently Closed or Vacant,no_size_band,17809,,,not an operating business; counted separately
+NEI,Undetermined,no_size_band,14075,,,size not determined
+NEI,Medium (100-499 Employees),100-499,1700,100.0,499.0,direct
+NEI,Large (500 + Employees),500+,209,500.0,,no upper limit
+NEI,Zero Employees,no_size_band,32,,,no employees
+NEI,Aggregate,no_size_band,22,,,aggregate record
+NEI,Small,5-99,15,5.0,99.0,short label
+NEI,Micro,1-4,9,1.0,4.0,short label
+NEI,Medium,100-499,3,100.0,499.0,short label
+NEI,Large,500+,1,500.0,,short label; no upper limit
+CBC,1 to 4 employees,1-4,2154,1.0,4.0,finer band rolled up; keep original in size_band_detail
+CBC,5 to 9 employees,5-99,1597,5.0,9.0,finer band rolled up; keep original in size_band_detail
+CBC,10 to 19 employees,5-99,1395,10.0,19.0,finer band rolled up; keep original in size_band_detail
+CBC,20 to 49 employees,5-99,1138,20.0,49.0,finer band rolled up; keep original in size_band_detail
+CBC,50 to 99 employees,5-99,649,50.0,99.0,finer band rolled up; keep original in size_band_detail
+CBC,100 to 199 employees,100-499,353,100.0,199.0,finer band rolled up; keep original in size_band_detail
+CBC,200 to 499 employees,100-499,166,200.0,499.0,finer band rolled up; keep original in size_band_detail
+CBC,500 plus employees,500+,77,500.0,,finer band rolled up; keep original in size_band_detail
+CBC,"Total, with employees",control_total,2933,,,control total only; never add to the bands
+StatCan succession,1 to 4 employees,not_comparable,7,,,different groups; keep as a separate Ontario benchmark
+StatCan succession,5 to 19 employees,not_comparable,7,,,different groups; keep as a separate Ontario benchmark
+StatCan succession,20 to 99 employees,not_comparable,7,,,different groups; keep as a separate Ontario benchmark
+StatCan succession,100 or more employees,not_comparable,7,,,different groups; keep as a separate Ontario benchmark
+Business Dynamics,Private sector,control_total,92,,,all-sizes total
+Business Dynamics,Less than 5 employees,not_comparable,92,,,non-overlapping group; separate Ontario benchmark
+Business Dynamics,5 to less than 20 employees,not_comparable,92,,,non-overlapping group; separate Ontario benchmark
+Business Dynamics,20 to less than 50 employees,not_comparable,92,,,non-overlapping group; separate Ontario benchmark
+Business Dynamics,50 employees or more,not_comparable,92,,,non-overlapping group; separate Ontario benchmark
+Business Dynamics,50 to less than 100 employees,not_comparable,92,,,OVERLAPS the four main groups; do not add to them
+Business Dynamics,100 employees or more,not_comparable,92,,,OVERLAPS the four main groups; do not add to them
+Business Dynamics,100 to less than 500 employees,not_comparable,92,,,OVERLAPS the four main groups; do not add to them
+Business Dynamics,500 employees or more,not_comparable,92,,,OVERLAPS the four main groups; do not add to them

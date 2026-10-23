@@ -73,9 +73,13 @@ https://niagaraopendata.ca/pages/open-government-license-2-0-niagara-region
 
 The Consolidated NEI dataset is obtained through the Niagara Open Data catalogue.
 
-Before using the downloaded dataset, we will confirm and record the licence shown on its individual dataset page.
+**Licence:** Open Government Licence 2.0 — Niagara Region
 
-If it is covered by the Open Government Licence 2.0 — Niagara Region, we will follow the attribution and usage requirements described above.
+**Status:** Confirmed on the Niagara Open Data catalogue page for "Consolidated NEI Opendata" (https://niagaraopendata.ca/dataset/consolidated-nei-opendata), checked October 18, 2026.
+
+The Consolidated NEI dataset is covered by this licence, so we follow the attribution and usage requirements described in section 2. Anything we publish that uses NEI data must carry the statement: "Contains information licensed under the Open Government Licence - Niagara Region."
+
+The licence does not cover Personal Information, and it does not allow us to use Niagara Region's names or logos or to suggest that the Region endorses our work. We publish aggregated results only. Business names, street addresses, postal codes, websites and map coordinates are removed from the files we track (see `data/interim/nei_cleaned_deidentified.csv`).
 
 ### Project Rule
 
