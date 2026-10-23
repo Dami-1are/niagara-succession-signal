@@ -22,6 +22,8 @@ From a clean clone, run `python src/build_census_context.py` from the repo root.
 
 - Shares use the published total population as the denominator.
 
+- `naics_sector_code = ALL` and `naics_sector_label = All sectors` are on every row, because this table has no sector split. It lets the table stack with the other layer tables.
+
 - Change from 2016 to 2021 is stored on the 2021 row: percentage points for shares, years for median age.
 
 - The table holds no ranking. Niagara (`geography_level = niagara_cd`) must be left out of any municipal ranking built from it.

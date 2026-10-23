@@ -22,7 +22,9 @@ def single_year(label):
 def make_row(geo, year, measure, value, unit):
     return {
         "geography_level": "niagara_cd" if geo == "Niagara" else "municipality",
-        "geography": geo, "year": int(year), "measure": measure,
+        "geography": geo, "year": int(year),
+        "naics_sector_code": "ALL", "naics_sector_label": "All sectors",   # age table has no sector split
+        "measure": measure,
         "value": value, "unit": unit,
         "value_status": "ok" if pd.notna(value) else "not_available",
         "quality_flag": "",   # the Niagara census subset has no status symbols (cleaning report, section 6)
