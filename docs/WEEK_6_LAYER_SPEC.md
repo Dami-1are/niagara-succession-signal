@@ -33,7 +33,7 @@ This document fixes how the aggregated data layer is built, so that every team m
 | `geography` | Name | the 12 municipalities as written in NEI and CBC, or `Niagara`, `Ontario`, `Canada` |
 | `year` | Reference year | whole number (CBC also has `ref_period` = `2026-01`) |
 | `naics_sector_code`, `naics_sector_label` | Two-digit NAICS sector | the 20 sectors in `naics_sector_list.csv`, plus `UNCLASSIFIED` and `ALL` |
-| `size_band` | Business size | `1-4`, `5-99`, `100-499`, `500+`, `no_size_band` |
+| `size_band` | Business size | `1-4`, `5-99`, `100-499`, `500+`, `no_size_band`, `not_comparable` (Ontario benchmark size groups; original group name kept in `size_band_detail`) |
 | `measure`, `value`, `unit` | What was measured | `unit`: `count`, `percent`, `rate_percent`, `years`, `persons` |
 | `value_status` | Why a value is missing | `ok`, `suppressed`, `not_available` (StatCan quality letter kept in `quality_flag`) |
 | `evidence_type` | What the variable is | `observed_niagara`, `proxy`, `context`, `benchmark_not_niagara` |
