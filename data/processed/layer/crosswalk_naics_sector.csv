@@ -1,0 +1,484 @@
+source,source_code,source_label,naics_sector_code,naics_sector_label,n_records_in_source,rule
+NEI,11,primary_naics prefix 11,11,"Agriculture, forestry, fishing and hunting",1122,first two digits of primary_naics
+NEI,17,primary_naics prefix 17,UNCLASSIFIED,Unclassified,1,invalid two-digit prefix
+NEI,21,primary_naics prefix 21,21,"Mining, quarrying, and oil and gas extraction",58,first two digits of primary_naics
+NEI,22,primary_naics prefix 22,22,Utilities,254,first two digits of primary_naics
+NEI,23,primary_naics prefix 23,23,Construction,3147,first two digits of primary_naics
+NEI,24,primary_naics prefix 24,UNCLASSIFIED,Unclassified,1,invalid two-digit prefix
+NEI,31,primary_naics prefix 31,31-33,Manufacturing,2081,first two digits of primary_naics
+NEI,32,primary_naics prefix 32,31-33,Manufacturing,1267,first two digits of primary_naics
+NEI,33,primary_naics prefix 33,31-33,Manufacturing,3317,first two digits of primary_naics
+NEI,39,primary_naics prefix 39,UNCLASSIFIED,Unclassified,1,invalid two-digit prefix
+NEI,41,primary_naics prefix 41,41,Wholesale trade,2090,first two digits of primary_naics
+NEI,42,primary_naics prefix 42,41,Wholesale trade,62,US-style wholesale code; treated as sector 41
+NEI,44,primary_naics prefix 44,44-45,Retail trade,11829,first two digits of primary_naics
+NEI,45,primary_naics prefix 45,44-45,Retail trade,10141,first two digits of primary_naics
+NEI,46,primary_naics prefix 46,UNCLASSIFIED,Unclassified,2,invalid two-digit prefix
+NEI,48,primary_naics prefix 48,48-49,Transportation and warehousing,1296,first two digits of primary_naics
+NEI,49,primary_naics prefix 49,48-49,Transportation and warehousing,459,first two digits of primary_naics
+NEI,51,primary_naics prefix 51,51,Information and cultural industries,1213,first two digits of primary_naics
+NEI,52,primary_naics prefix 52,52,Finance and insurance,3757,first two digits of primary_naics
+NEI,53,primary_naics prefix 53,53,Real estate and rental and leasing,2453,first two digits of primary_naics
+NEI,54,primary_naics prefix 54,54,"Professional, scientific and technical services",6136,first two digits of primary_naics
+NEI,55,primary_naics prefix 55,55,Management of companies and enterprises,77,first two digits of primary_naics
+NEI,56,primary_naics prefix 56,56,"Administrative and support, waste management and remediation services",2332,first two digits of primary_naics
+NEI,61,primary_naics prefix 61,61,Educational services,1926,first two digits of primary_naics
+NEI,62,primary_naics prefix 62,62,Health care and social assistance,10451,first two digits of primary_naics
+NEI,71,primary_naics prefix 71,71,"Arts, entertainment and recreation",3267,first two digits of primary_naics
+NEI,72,primary_naics prefix 72,72,Accommodation and food services,14264,first two digits of primary_naics
+NEI,81,primary_naics prefix 81,81,Other services (except public administration),13273,first two digits of primary_naics
+NEI,91,primary_naics prefix 91,91,Public administration,1704,first two digits of primary_naics
+NEI,92,primary_naics prefix 92,91,Public administration,30,treated as public administration (91)
+NEI,93,primary_naics prefix 93,91,Public administration,1,treated as public administration (91)
+NEI,(blank),primary_naics missing,UNCLASSIFIED,Unclassified,53,blank code
+CBC,11,"Agriculture, forestry, fishing and hunting",11,"Agriculture, forestry, fishing and hunting",68,sector-level rows only
+CBC,21,"Mining, quarrying, and oil and gas extraction",21,"Mining, quarrying, and oil and gas extraction",15,sector-level rows only
+CBC,22,Utilities,22,Utilities,21,sector-level rows only
+CBC,23,Construction,23,Construction,76,sector-level rows only
+CBC,31-33,Manufacturing,31-33,Manufacturing,86,sector-level rows only
+CBC,41,Wholesale trade,41,Wholesale trade,75,sector-level rows only
+CBC,44-45,Retail trade,44-45,Retail trade,82,sector-level rows only
+CBC,48-49,Transportation and warehousing,48-49,Transportation and warehousing,70,sector-level rows only
+CBC,51,Information and cultural industries,51,Information and cultural industries,48,sector-level rows only
+CBC,52,Finance and insurance,52,Finance and insurance,69,sector-level rows only
+CBC,53,Real estate and rental and leasing,53,Real estate and rental and leasing,58,sector-level rows only
+CBC,54,"Professional, scientific and technical services",54,"Professional, scientific and technical services",63,sector-level rows only
+CBC,55,Management of companies and enterprises,55,Management of companies and enterprises,43,sector-level rows only
+CBC,56,"Administrative and support, waste management and remediation services",56,"Administrative and support, waste management and remediation services",71,sector-level rows only
+CBC,61,Educational services,61,Educational services,59,sector-level rows only
+CBC,62,Health care and social assistance,62,Health care and social assistance,89,sector-level rows only
+CBC,71,"Arts, entertainment and recreation",71,"Arts, entertainment and recreation",69,sector-level rows only
+CBC,72,Accommodation and food services,72,Accommodation and food services,79,sector-level rows only
+CBC,81,Other services (except public administration),81,Other services (except public administration),70,sector-level rows only
+CBC,91,Public administration,91,Public administration,31,sector-level rows only
+CBC,Unclassified,Unclassified,UNCLASSIFIED,Unclassified,51,CBC unclassified businesses
+Business Dynamics,72,Accommodation and food services,72,Accommodation and food services,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,56,"Administrative and support, waste management and remediation services",56,"Administrative and support, waste management and remediation services",72,same code as sector list; 2012 NAICS rows
+Business Dynamics,11,"Agriculture, forestry, fishing and hunting",11,"Agriculture, forestry, fishing and hunting",72,same code as sector list; 2012 NAICS rows
+Business Dynamics,71,"Arts, entertainment and recreation",71,"Arts, entertainment and recreation",72,same code as sector list; 2012 NAICS rows
+Business Dynamics,23,Construction,23,Construction,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,52,Finance and insurance,52,Finance and insurance,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,51,Information and cultural industries,51,Information and cultural industries,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,55,Management of companies and enterprises,55,Management of companies and enterprises,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,31-33,Manufacturing,31-33,Manufacturing,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,21,"Mining, quarrying, and oil and gas extraction",21,"Mining, quarrying, and oil and gas extraction",72,same code as sector list; 2012 NAICS rows
+Business Dynamics,81,Other services (except public administration),81,Other services (except public administration),72,same code as sector list; 2012 NAICS rows
+Business Dynamics,54,"Professional, scientific and technical services",54,"Professional, scientific and technical services",72,same code as sector list; 2012 NAICS rows
+Business Dynamics,53,Real estate and rental and leasing,53,Real estate and rental and leasing,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,44-45,Retail trade,44-45,Retail trade,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,48-49,Transportation and warehousing,48-49,Transportation and warehousing,72,same code as sector list; 2012 NAICS rows
+Business Dynamics,Unclassified businesses,Unclassified businesses,UNCLASSIFIED,Unclassified,72,unclassified businesses; 2012 NAICS rows
+Business Dynamics,41,Wholesale trade,41,Wholesale trade,72,same code as sector list; 2012 NAICS rows
+Census self-employment,44-45,44-45 Retail trade,44-45,Retail trade,711,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,54,"54 Professional, scientific and technical services",54,"Professional, scientific and technical services",700,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,541,"541 Professional, scientific and technical services",54,"Professional, scientific and technical services",700,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,81,81 Other services (except public administration),81,Other services (except public administration),681,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,56,"56 Administrative and support, waste management and remediation services",56,"Administrative and support, waste management and remediation services",676,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,561,561 Administrative and support services,56,"Administrative and support, waste management and remediation services",676,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,11,"11 Agriculture, forestry, fishing and hunting",11,"Agriculture, forestry, fishing and hunting",666,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,72,72 Accommodation and food services,72,Accommodation and food services,661,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,62,62 Health care and social assistance,62,Health care and social assistance,659,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,111-112,111-112 Farms,11,"Agriculture, forestry, fishing and hunting",650,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,23,23 Construction,23,Construction,650,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,722,722 Food services and drinking places,72,Accommodation and food services,650,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7225,7225 Full-service restaurants and limited-service eating places,72,Accommodation and food services,644,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,61,61 Educational services,61,Educational services,643,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,611,611 Educational services,61,Educational services,643,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,71,"71 Arts, entertainment and recreation",71,"Arts, entertainment and recreation",642,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5617,5617 Services to buildings and dwellings,56,"Administrative and support, waste management and remediation services",639,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1110,"1110 Farms (except greenhouses, nurseries, floriculture and aquaculture)",11,"Agriculture, forestry, fishing and hunting",631,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,812,812 Personal and laundry services,81,Other services (except public administration),630,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,238,238 Specialty trade contractors,23,Construction,625,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,48-49,48-49 Transportation and warehousing,48-49,Transportation and warehousing,623,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,53,53 Real estate and rental and leasing,53,Real estate and rental and leasing,610,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,236,236 Construction of buildings,23,Construction,606,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,711,"711 Performing arts, spectator sports and related industries",71,"Arts, entertainment and recreation",601,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2361,2361 Residential building construction,23,Construction,598,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,31-33,31-33 Manufacturing,31-33,Manufacturing,593,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,52,52 Finance and insurance,52,Finance and insurance,592,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,531,531 Real estate,53,Real estate and rental and leasing,592,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,453,453 Miscellaneous store retailers,44-45,Retail trade,586,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6116,6116 Other schools and instruction,61,Educational services,585,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8121,8121 Personal care services,81,Other services (except public administration),579,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,713,"713 Amusement, gambling and recreation industries",71,"Arts, entertainment and recreation",574,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,51,51 Information and cultural industries,51,Information and cultural industries,572,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,448,448 Clothing and clothing accessories stores,44-45,Retail trade,569,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,621,621 Ambulatory health care services,62,Health care and social assistance,569,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,445,445 Food and beverage stores,44-45,Retail trade,568,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,624,624 Social assistance,62,Health care and social assistance,566,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7139,7139 Other amusement and recreation industries,71,"Arts, entertainment and recreation",563,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4451,4451 Grocery stores,44-45,Retail trade,556,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5415,5415 Computer systems design and related services,54,"Professional, scientific and technical services",556,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2383,2383 Building finishing contractors,23,Construction,551,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,41,41 Wholesale trade,41,Wholesale trade,549,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,811,811 Repair and maintenance,81,Other services (except public administration),548,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,441,441 Motor vehicle and parts dealers,44-45,Retail trade,533,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,721,721 Accommodation services,72,Accommodation and food services,528,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7211,7211 Traveller accommodation,72,Accommodation and food services,528,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2382,2382 Building equipment contractors,23,Construction,527,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,484,484 Truck transportation,48-49,Transportation and warehousing,520,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5416,"5416 Management, scientific and technical consulting services",54,"Professional, scientific and technical services",520,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4481,4481 Clothing stores,44-45,Retail trade,518,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5412,"5412 Accounting, tax preparation, bookkeeping and payroll services",54,"Professional, scientific and technical services",518,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6241,6241 Individual and family services,62,Health care and social assistance,517,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,454,454 Non-store retailers,44-45,Retail trade,515,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8111,8111 Automotive repair and maintenance,81,Other services (except public administration),512,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5312,5312 Offices of real estate agents and brokers,53,Real estate and rental and leasing,511,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5418,"5418 Advertising, public relations, and related services",54,"Professional, scientific and technical services",508,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,524,524 Insurance carriers and related activities,52,Finance and insurance,506,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6213,6213 Offices of other health practitioners,62,Health care and social assistance,503,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4411,4411 Automobile dealers,44-45,Retail trade,501,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,492,492 Couriers and messengers,48-49,Transportation and warehousing,499,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,446,446 Health and personal care stores,44-45,Retail trade,497,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4461,4461 Health and personal care stores,44-45,Retail trade,497,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5614,5614 Business support services,56,"Administrative and support, waste management and remediation services",494,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5413,"5413 Architectural, engineering and related services",54,"Professional, scientific and technical services",492,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,485,485 Transit and ground passenger transportation,48-49,Transportation and warehousing,490,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5419,"5419 Other professional, scientific and technical services",54,"Professional, scientific and technical services",489,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4539,4539 Other miscellaneous store retailers,44-45,Retail trade,488,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4841,4841 General freight trucking,48-49,Transportation and warehousing,485,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,623,623 Nursing and residential care facilities,62,Health care and social assistance,484,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6230,6230 Nursing and residential care facilities (6231 to 6239),62,Health care and social assistance,484,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2381,"2381 Foundation, structure, and building exterior contractors",23,Construction,481,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1114,"1114 Greenhouse, nursery and floriculture production",11,"Agriculture, forestry, fishing and hunting",478,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5414,5414 Specialized design services,54,"Professional, scientific and technical services",474,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7111,7111 Performing arts companies,71,"Arts, entertainment and recreation",470,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5613,5613 Employment services,56,"Administrative and support, waste management and remediation services",464,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,444,444 Building material and garden equipment and supplies dealers,44-45,Retail trade,462,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6211,6211 Offices of physicians,62,Health care and social assistance,462,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,237,237 Heavy and civil engineering construction,23,Construction,457,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5242,"5242 Agencies, brokerages and other insurance related activities",52,Finance and insurance,457,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2389,2389 Other specialty trade contractors,23,Construction,456,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,442,442 Furniture and home furnishings stores,44-45,Retail trade,456,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,813,"813 Religious, grant-making, civic, and professional and similar organizations",81,Other services (except public administration),454,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,522,522 Credit intermediation and related activities,52,Finance and insurance,452,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7223,7223 Special food services,72,Accommodation and food services,452,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4922,4922 Local messengers and local delivery,48-49,Transportation and warehousing,451,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6111,6111 Elementary and secondary schools,61,Educational services,451,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4532,"4532 Office supplies, stationery and gift stores",44-45,Retail trade,449,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5311,5311 Lessors of real estate,53,Real estate and rental and leasing,448,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5411,5411 Legal services,54,"Professional, scientific and technical services",447,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,622,622 Hospitals,62,Health care and social assistance,447,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6220,6220 Hospitals (6221 to 6223),62,Health care and social assistance,447,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4452,4452 Specialty food stores,44-45,Retail trade,446,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6244,6244 Child day-care services,62,Health care and social assistance,446,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4533,4533 Used merchandise stores,44-45,Retail trade,445,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,332,332 Fabricated metal product manufacturing,31-33,Manufacturing,444,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4441,4441 Building material and supplies dealers,44-45,Retail trade,443,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,512,512 Motion picture and sound recording industries,51,Information and cultural industries,443,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,451,"451 Sporting goods, hobby, book and music stores",44-45,Retail trade,441,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,336,336 Transportation equipment manufacturing,31-33,Manufacturing,438,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5615,5615 Travel arrangement and reservation services,56,"Administrative and support, waste management and remediation services",437,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,452,452 General merchandise stores,44-45,Retail trade,436,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4541,4541 Electronic shopping and mail-order houses,44-45,Retail trade,436,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4921,4921 Couriers,48-49,Transportation and warehousing,435,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,523,"523 Securities, commodity contracts, and other financial investment and related activities",52,Finance and insurance,435,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5616,5616 Investigation and security services,56,"Administrative and support, waste management and remediation services",434,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,413,"413 Food, beverage and tobacco merchant wholesalers",41,Wholesale trade,430,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,417,"417 Machinery, equipment and supplies merchant wholesalers",41,Wholesale trade,430,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5121,5121 Motion picture and video industries,51,Information and cultural industries,429,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7115,"7115 Independent artists, writers and performers",71,"Arts, entertainment and recreation",429,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5313,5313 Activities related to real estate,53,Real estate and rental and leasing,428,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,814,814 Private households,81,Other services (except public administration),426,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8141,8141 Private households,81,Other services (except public administration),426,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,311,311 Food manufacturing,31-33,Manufacturing,424,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4511,"4511 Sporting goods, hobby and musical instrument stores",44-45,Retail trade,423,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8129,8129 Other personal services,81,Other services (except public administration),420,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,418,418 Miscellaneous merchant wholesalers,41,Wholesale trade,416,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,443,443 Electronics and appliance stores,44-45,Retail trade,416,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4431,4431 Electronics and appliance stores,44-45,Retail trade,416,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4543,4543 Direct selling establishments,44-45,Retail trade,410,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5239,5239 Other financial investment activities,52,Finance and insurance,410,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6212,6212 Offices of dentists,62,Health care and social assistance,409,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4529,4529 Other general merchandise stores,44-45,Retail trade,406,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,488,488 Support activities for transportation,48-49,Transportation and warehousing,404,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6112,6112 Community colleges and C.E.G.E.P.s,61,Educational services,403,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,312,312 Beverage and tobacco product manufacturing,31-33,Manufacturing,402,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,447,447 Gasoline stations,44-45,Retail trade,400,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4471,4471 Gasoline stations,44-45,Retail trade,400,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3121,3121 Beverage manufacturing,31-33,Manufacturing,399,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,416,416 Building material and supplies merchant wholesalers,41,Wholesale trade,399,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,511,511 Publishing industries,51,Information and cultural industries,399,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4421,4421 Furniture stores,44-45,Retail trade,398,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2373,"2373 Highway, street and bridge construction",23,Construction,396,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,339,339 Miscellaneous manufacturing,31-33,Manufacturing,388,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4842,4842 Specialized freight trucking,48-49,Transportation and warehousing,388,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,712,712 Heritage institutions,71,"Arts, entertainment and recreation",388,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7121,7121 Heritage institutions,71,"Arts, entertainment and recreation",388,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8131,8131 Religious organizations,81,Other services (except public administration),388,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,91,91 Public administration,91,Public administration,387,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,414,414 Personal and household goods merchant wholesalers,41,Wholesale trade,386,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5111,"5111 Newspaper, periodical, book and directory publishers",51,Information and cultural industries,385,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8114,8114 Personal and household goods repair and maintenance,81,Other services (except public administration),381,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5241,5241 Insurance carriers,52,Finance and insurance,376,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4422,4422 Home furnishings stores,44-45,Retail trade,374,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,493,493 Warehousing and storage,48-49,Transportation and warehousing,372,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4931,4931 Warehousing and storage,48-49,Transportation and warehousing,372,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6113,6113 Universities,61,Educational services,369,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2362,2362 Non-residential building construction,23,Construction,368,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,333,333 Machinery manufacturing,31-33,Manufacturing,368,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4521,4521 Department stores,44-45,Retail trade,366,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,519,519 Other information services,51,Information and cultural industries,365,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5191,5191 Other information services,51,Information and cultural industries,365,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3327,"3327 Machine shops, turned product, and screw, nut and bolt manufacturing",31-33,Manufacturing,364,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4131,4131 Food merchant wholesalers,41,Wholesale trade,363,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,913,"913 Local, municipal and regional public administration",91,Public administration,363,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9130,"9130 Local, municipal and regional public administration (9131 to 9139)",91,Public administration,363,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7132,7132 Gambling industries,71,"Arts, entertainment and recreation",362,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3399,3399 Other miscellaneous manufacturing,31-33,Manufacturing,360,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4179,"4179 Other machinery, equipment and supplies merchant wholesalers",41,Wholesale trade,360,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4413,"4413 Automotive parts, accessories and tire stores",44-45,Retail trade,357,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4853,4853 Taxi and limousine service,48-49,Transportation and warehousing,357,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5619,5619 Other support services,56,"Administrative and support, waste management and remediation services",354,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6214,6214 Out-patient care centres,62,Health care and social assistance,354,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4132,4132 Beverage merchant wholesalers,41,Wholesale trade,353,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5223,5223 Activities related to credit intermediation,52,Finance and insurance,351,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7112,7112 Spectator sports,71,"Arts, entertainment and recreation",350,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3118,3118 Bakeries and tortilla manufacturing,31-33,Manufacturing,348,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4885,4885 Freight transportation arrangement,48-49,Transportation and warehousing,344,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5221,5221 Depository credit intermediation,52,Finance and insurance,344,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,337,337 Furniture and related product manufacturing,31-33,Manufacturing,343,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3361,3361 Motor vehicle manufacturing,31-33,Manufacturing,342,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4483,"4483 Jewellery, luggage and leather goods stores",44-45,Retail trade,342,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,911,911 Federal government public administration,91,Public administration,342,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,325,325 Chemical manufacturing,31-33,Manufacturing,340,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,532,532 Rental and leasing services,53,Real estate and rental and leasing,340,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,321,321 Wood product manufacturing,31-33,Manufacturing,338,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,411,411 Farm product merchant wholesalers,41,Wholesale trade,338,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4111,4111 Farm product merchant wholesalers,41,Wholesale trade,338,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,323,323 Printing and related support activities,31-33,Manufacturing,333,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3231,3231 Printing and related support activities,31-33,Manufacturing,333,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,517,517 Telecommunications,51,Information and cultural industries,331,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4163,"4163 Lumber, millwork, hardware and other building supplies merchant wholesalers",41,Wholesale trade,328,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3371,3371 Household and institutional furniture and kitchen cabinet manufacturing,31-33,Manufacturing,327,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3219,3219 Other wood product manufacturing,31-33,Manufacturing,326,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8123,8123 Dry cleaning and laundry services,81,Other services (except public administration),325,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,326,326 Plastics and rubber products manufacturing,31-33,Manufacturing,324,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,327,327 Non-metallic mineral product manufacturing,31-33,Manufacturing,324,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4531,4531 Florists,44-45,Retail trade,324,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,331,331 Primary metal manufacturing,31-33,Manufacturing,322,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,481,481 Air transportation,48-49,Transportation and warehousing,321,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6216,6216 Home health care services,62,Health care and social assistance,320,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,562,562 Waste management and remediation services,56,"Administrative and support, waste management and remediation services",318,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4453,"4453 Beer, wine and liquor stores",44-45,Retail trade,315,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4172,"4172 Construction, forestry, mining, and industrial machinery, equipment and supplies merchant wholesalers",41,Wholesale trade,314,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8113,8113 Commercial and industrial machinery and equipment (except automotive and electronic) repair and maintenance,81,Other services (except public administration),314,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,912,912 Provincial and territorial public administration,91,Public administration,309,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9120,9120 Provincial and territorial public administration (9121 to 9129),91,Public administration,309,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4482,4482 Shoe stores,44-45,Retail trade,307,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9112-9119,9112-9119 Other federal government public administration,91,Public administration,306,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,21,"21 Mining, quarrying, and oil and gas extraction",21,"Mining, quarrying, and oil and gas extraction",304,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3323,3323 Architectural and structural metals manufacturing,31-33,Manufacturing,304,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3363,3363 Motor vehicle parts manufacturing,31-33,Manufacturing,304,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3311,3311 Iron and steel mills and ferro-alloy manufacturing,31-33,Manufacturing,298,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4442,4442 Lawn and garden equipment and supplies stores,44-45,Retail trade,297,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5222,5222 Non-depository credit intermediation,52,Finance and insurance,296,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3261,3261 Plastic product manufacturing,31-33,Manufacturing,295,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5173,5173 Wired and wireless telecommunications carriers(except satellite),51,Information and cultural industries,295,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4884,4884 Support activities for road transportation,48-49,Transportation and warehousing,292,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4854,4854 School and employee bus transportation,48-49,Transportation and warehousing,291,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,491,491 Postal service,48-49,Transportation and warehousing,290,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4911,4911 Postal service,48-49,Transportation and warehousing,290,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3116,3116 Meat product manufacturing,31-33,Manufacturing,289,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,415,415 Motor vehicle and motor vehicle parts and accessories merchant wholesalers,41,Wholesale trade,289,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,515,515 Broadcasting (except Internet),51,Information and cultural industries,283,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5417,5417 Scientific research and development services,54,"Professional, scientific and technical services",282,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6242,"6242 Community food and housing, and emergency and other relief services",62,Health care and social assistance,282,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3339,3339 Other general-purpose machinery manufacturing,31-33,Manufacturing,281,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,334,334 Computer and electronic product manufacturing,31-33,Manufacturing,281,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5151,5151 Radio and television broadcasting,51,Information and cultural industries,280,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5611,5611 Office administrative services,56,"Administrative and support, waste management and remediation services",279,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8134,8134 Civic and social organizations,81,Other services (except public administration),277,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,22,22 Utilities,22,Utilities,276,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,221,221 Utilities,22,Utilities,276,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2371,2371 Utility system construction,23,Construction,276,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5231,5231 Securities and commodity contracts intermediation and brokerage,52,Finance and insurance,275,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3364,3364 Aerospace product and parts manufacturing,31-33,Manufacturing,274,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5621,5621 Waste collection,56,"Administrative and support, waste management and remediation services",270,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8132,8132 Grant-making and giving services,81,Other services (except public administration),270,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3119,3119 Other food manufacturing,31-33,Manufacturing,268,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4145,"4145 Pharmaceuticals, toiletries, cosmetics and sundries merchant wholesalers",41,Wholesale trade,267,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4181,4181 Recyclable material merchant wholesalers,41,Wholesale trade,267,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4144,4144 Personal goods merchant wholesalers,41,Wholesale trade,266,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4412,4412 Other motor vehicle dealers,44-45,Retail trade,264,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4161,"4161 Electrical, plumbing, heating and air-conditioning equipment and supplies merchant wholesalers",41,Wholesale trade,262,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,115,115 Support activities for agriculture and forestry,11,"Agriculture, forestry, fishing and hunting",261,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8139,"8139 Business, professional, labour and other membership organizations",81,Other services (except public administration),261,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7113,"7113 Promoters (presenters) of performing arts, sports and similar events",71,"Arts, entertainment and recreation",260,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7212,7212 Recreational vehicle (RV) parks and recreational camps,72,Accommodation and food services,254,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2211,"2211 Electric power generation, transmission and distribution",22,Utilities,252,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3329,3329 Other fabricated metal product manufacturing,31-33,Manufacturing,252,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4184,4184 Chemical (except agricultural) and allied product merchant wholesalers,41,Wholesale trade,252,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4811,4811 Scheduled air transportation,48-49,Transportation and warehousing,252,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,335,"335 Electrical equipment, appliance and component manufacturing",31-33,Manufacturing,251,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,322,322 Paper manufacturing,31-33,Manufacturing,250,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8122,8122 Funeral services,81,Other services (except public administration),250,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4162,4162 Metal service centres,41,Wholesale trade,249,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5324,5324 Commercial and industrial machinery and equipment rental and leasing,53,Real estate and rental and leasing,247,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4171,"4171 Farm, lawn and garden machinery and equipment merchant wholesalers",41,Wholesale trade,244,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,55,55 Management of companies and enterprises,55,Management of companies and enterprises,242,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,551,551 Management of companies and enterprises,55,Management of companies and enterprises,242,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5511,5511 Management of companies and enterprises,55,Management of companies and enterprises,242,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4189,4189 Other miscellaneous merchant wholesalers,41,Wholesale trade,240,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6215,6215 Medical and diagnostic laboratories,62,Health care and social assistance,240,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,419,"419 Business-to-business electronic markets, and agents and brokers",41,Wholesale trade,237,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4191,"4191 Business-to-business electronic markets, and agents and brokers",41,Wholesale trade,237,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,212,212 Mining and quarrying (except oil and gas),21,"Mining, quarrying, and oil and gas extraction",236,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3222,3222 Converted paper product manufacturing,31-33,Manufacturing,232,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6219,6219 Other ambulatory health care services,62,Health care and social assistance,231,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4141,"4141 Textile, clothing and footwear merchant wholesalers",41,Wholesale trade,227,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4851,4851 Urban transit systems,48-49,Transportation and warehousing,226,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9111,9111 Defence services,91,Public administration,225,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3335,3335 Metalworking machinery manufacturing,31-33,Manufacturing,224,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,483,483 Water transportation,48-49,Transportation and warehousing,222,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4831,"4831 Deep sea, coastal and Great Lakes water transportation",48-49,Transportation and warehousing,222,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3273,3273 Cement and concrete product manufacturing,31-33,Manufacturing,220,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3324,"3324 Boiler, tank and shipping container manufacturing",31-33,Manufacturing,219,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8112,8112 Electronic and precision equipment repair and maintenance,81,Other services (except public administration),218,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3114,3114 Fruit and vegetable preserving and specialty food manufacturing,31-33,Manufacturing,216,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3365,3365 Railroad rolling stock manufacturing,31-33,Manufacturing,216,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5629,5629 Remediation and other waste management services,56,"Administrative and support, waste management and remediation services",215,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7131,7131 Amusement parks and arcades,71,"Arts, entertainment and recreation",215,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3328,"3328 Coating, engraving, cold and heat treating and allied activities",31-33,Manufacturing,214,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1150,1150 Support activities for farms (1151 to 1152),11,"Agriculture, forestry, fishing and hunting",209,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3123,3123 Cannabis product manufacturing,31-33,Manufacturing,207,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3344,3344 Semiconductor and other electronic component manufacturing,31-33,Manufacturing,203,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3112,3112 Grain and oilseed milling,31-33,Manufacturing,201,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3262,3262 Rubber product manufacturing,31-33,Manufacturing,201,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,213,"213 Support activities for mining, and oil and gas extraction",21,"Mining, quarrying, and oil and gas extraction",200,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2131,"2131 Support activities for mining, and oil and gas extraction",21,"Mining, quarrying, and oil and gas extraction",200,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2213,"2213 Water, sewage and other systems",22,Utilities,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4183,4183 Agricultural supplies merchant wholesalers,41,Wholesale trade,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,482,482 Rail transportation,48-49,Transportation and warehousing,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4821,4821 Rail transportation,48-49,Transportation and warehousing,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,518,"518 Data processing, hosting, and related services",51,Information and cultural industries,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5182,"5182 Data processing, hosting, and related services",51,Information and cultural industries,198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5622,5622 Waste treatment and disposal,56,"Administrative and support, waste management and remediation services",198,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3255,"3255 Paint, coating and adhesive manufacturing",31-33,Manufacturing,196,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4153,4153 Used motor vehicle parts and accessories merchant wholesalers,41,Wholesale trade,196,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4812,4812 Non-scheduled air transportation,48-49,Transportation and warehousing,195,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3111,3111 Animal food manufacturing,31-33,Manufacturing,192,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3332,3332 Industrial machinery manufacturing,31-33,Manufacturing,192,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3366,3366 Ship and boat building,31-33,Manufacturing,189,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2123,2123 Non-metallic mineral mining and quarrying,21,"Mining, quarrying, and oil and gas extraction",188,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3391,3391 Medical equipment and supplies manufacturing,31-33,Manufacturing,186,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6243,6243 Vocational rehabilitation services,62,Health care and social assistance,186,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4881,4881 Support activities for air transportation,48-49,Transportation and warehousing,183,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2372,2372 Land subdivision,23,Construction,182,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,315,315 Clothing manufacturing,31-33,Manufacturing,182,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,487,487 Scenic and sightseeing transportation,48-49,Transportation and warehousing,181,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4872,"4872 Scenic and sightseeing transportation, water",48-49,Transportation and warehousing,181,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3251,3251 Basic chemical manufacturing,31-33,Manufacturing,180,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3334,"3334 Ventilation, heating, air-conditioning and commercial refrigeration equipment manufacturing",31-33,Manufacturing,180,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6115,6115 Technical and trade schools,61,Educational services,180,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3254,3254 Pharmaceutical and medicine manufacturing,31-33,Manufacturing,177,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,8133,8133 Social advocacy organizations,81,Other services (except public administration),177,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3152,3152 Cut and sew clothing manufacturing,31-33,Manufacturing,174,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3345,"3345 Navigational, measuring, medical and control instruments manufacturing",31-33,Manufacturing,174,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4152,4152 New motor vehicle parts and accessories merchant wholesalers,41,Wholesale trade,172,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3279,3279 Other non-metallic mineral product manufacturing,31-33,Manufacturing,170,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4182,"4182 Paper, paper product and disposable plastic product merchant wholesalers",41,Wholesale trade,169,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3342,3342 Communications equipment manufacturing,31-33,Manufacturing,168,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4173,4173 Computer and communications equipment and supplies merchant wholesalers,41,Wholesale trade,168,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4859,4859 Other transit and ground passenger transportation,48-49,Transportation and warehousing,166,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3321,3321 Forging and stamping,31-33,Manufacturing,165,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5321,5321 Automotive equipment rental and leasing,53,Real estate and rental and leasing,165,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3271,3271 Clay product and refractory manufacturing,31-33,Manufacturing,164,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5322,5322 Consumer goods rental,53,Real estate and rental and leasing,160,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7224,7224 Drinking places (alcoholic beverages),72,Accommodation and food services,160,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3315,3315 Foundries,31-33,Manufacturing,156,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5112,5112 Software publishers,51,Information and cultural industries,156,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4513,4513 Book stores and news dealers,44-45,Retail trade,155,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3353,3353 Electrical equipment manufacturing,31-33,Manufacturing,154,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2379,2379 Other heavy and civil engineering construction,23,Construction,153,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3113,3113 Sugar and confectionery product manufacturing,31-33,Manufacturing,153,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3256,"3256 Soap, cleaning compound and toilet preparation manufacturing",31-33,Manufacturing,153,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3351,3351 Electric lighting equipment manufacturing,31-33,Manufacturing,152,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3221,"3221 Pulp, paper and paperboard mills",31-33,Manufacturing,150,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3252,"3252 Resin, synthetic rubber, and artificial and synthetic fibres and filaments manufacturing",31-33,Manufacturing,150,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3312,3312 Steel product manufacturing from purchased steel,31-33,Manufacturing,150,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3331,"3331 Agricultural, construction and mining machinery manufacturing",31-33,Manufacturing,150,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2122,2122 Metal ore mining,21,"Mining, quarrying, and oil and gas extraction",144,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3259,3259 Other chemical product manufacturing,31-33,Manufacturing,144,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4883,4883 Support activities for water transportation,48-49,Transportation and warehousing,142,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,314,314 Textile product mills,31-33,Manufacturing,139,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3149,3149 Other textile product mills,31-33,Manufacturing,139,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3362,3362 Motor vehicle body and trailer manufacturing,31-33,Manufacturing,134,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3336,"3336 Engine, turbine and power transmission equipment manufacturing",31-33,Manufacturing,120,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4142,4142 Home entertainment equipment and household appliance merchant wholesalers,41,Wholesale trade,120,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5179,5179 Other telecommunications,51,Information and cultural industries,120,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3272,3272 Glass and glass product manufacturing,31-33,Manufacturing,116,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1153,1153 Support activities for forestry,11,"Agriculture, forestry, fishing and hunting",114,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3333,3333 Commercial and service industry machinery manufacturing,31-33,Manufacturing,114,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2212,2212 Natural gas distribution,22,Utilities,108,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3359,3359 Other electrical equipment and component manufacturing,31-33,Manufacturing,104,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3115,3115 Dairy product manufacturing,31-33,Manufacturing,102,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6117,6117 Educational support services,61,Educational services,102,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3314,3314 Non-ferrous metal (except aluminum) production and processing,31-33,Manufacturing,96,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5612,5612 Facilities support services,56,"Administrative and support, waste management and remediation services",90,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7213,7213 Rooming and boarding houses,72,Accommodation and food services,86,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,324,324 Petroleum and coal product manufacturing,31-33,Manufacturing,84,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3241,3241 Petroleum and coal product manufacturing,31-33,Manufacturing,84,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4143,4143 Home furnishings merchant wholesalers,41,Wholesale trade,84,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4151,4151 Motor vehicle merchant wholesalers,41,Wholesale trade,84,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4855,4855 Charter bus industry,48-49,Transportation and warehousing,81,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,7114,"7114 Agents and managers for artists, athletes, entertainers and other public figures",71,"Arts, entertainment and recreation",80,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,313,313 Textile mills,31-33,Manufacturing,78,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3132,3132 Fabric mills,31-33,Manufacturing,72,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3253,"3253 Pesticide, fertilizer and other agricultural chemical manufacturing",31-33,Manufacturing,66,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3326,3326 Spring and wire product manufacturing,31-33,Manufacturing,66,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3379,3379 Other furniture-related product manufacturing,31-33,Manufacturing,64,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4882,4882 Support activities for rail transportation,48-49,Transportation and warehousing,64,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,6114,6114 Business schools and computer and management training,61,Educational services,64,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,211,211 Oil and gas extraction,21,"Mining, quarrying, and oil and gas extraction",60,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,2111,2111 Oil and gas extraction,21,"Mining, quarrying, and oil and gas extraction",60,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3212,"3212 Veneer, plywood and engineered wood product manufacturing",31-33,Manufacturing,60,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3341,3341 Computer and peripheral equipment manufacturing,31-33,Manufacturing,60,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,113,113 Forestry and logging,11,"Agriculture, forestry, fishing and hunting",50,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1133,1133 Logging,11,"Agriculture, forestry, fishing and hunting",50,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3211,3211 Sawmills and wood preservation,31-33,Manufacturing,49,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,114,"114 Fishing, hunting and trapping",11,"Agriculture, forestry, fishing and hunting",48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,1141,1141 Fishing,11,"Agriculture, forestry, fishing and hunting",48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3117,3117 Seafood product preparation and packaging,31-33,Manufacturing,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3274,3274 Lime and gypsum product manufacturing,31-33,Manufacturing,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3313,3313 Alumina and aluminum production and processing,31-33,Manufacturing,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3325,3325 Hardware manufacturing,31-33,Manufacturing,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3372,3372 Office furniture (including fixtures) manufacturing,31-33,Manufacturing,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,412,412 Petroleum and petroleum products merchant wholesalers,41,Wholesale trade,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4121,4121 Petroleum and petroleum products merchant wholesalers,41,Wholesale trade,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4542,4542 Vending machine operators,44-45,Retail trade,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,526,526 Funds and other financial vehicles,52,Finance and insurance,48,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,4889,4889 Other support activities for transportation,48-49,Transportation and warehousing,42,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5232,5232 Securities and commodity exchanges,52,Finance and insurance,36,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5323,5323 General rental centres,53,Real estate and rental and leasing,36,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,919,919 International and other extra-territorial public administration,91,Public administration,36,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9191,9191 International and other extra-territorial public administration,91,Public administration,36,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5261,5261 Pension funds,52,Finance and insurance,32,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,914,914 Aboriginal public administration,91,Public administration,30,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,9141,9141 Aboriginal public administration,91,Public administration,30,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5122,5122 Sound recording industries,51,Information and cultural industries,28,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3133,3133 Textile and fabric finishing and fabric coating,31-33,Manufacturing,24,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3369,3369 Other transportation equipment manufacturing,31-33,Manufacturing,20,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3122,3122 Tobacco manufacturing,31-33,Manufacturing,18,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3322,3322 Cutlery and hand tool manufacturing,31-33,Manufacturing,15,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,316,316 Leather and allied product manufacturing,31-33,Manufacturing,12,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,3162,3162 Footwear manufacturing,31-33,Manufacturing,12,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5152,5152 Pay and specialty television,51,Information and cultural industries,12,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,521,521 Monetary authorities - central bank,52,Finance and insurance,12,first two digits of the NAICS 2017 code roll up to the sector
+Census self-employment,5211,5211 Monetary authorities - central bank,52,Finance and insurance,12,first two digits of the NAICS 2017 code roll up to the sector
+StatCan succession,72,Accommodation and food services [72],72,Accommodation and food services,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,56,"Administrative and support, waste management and remediation services [56]",56,"Administrative and support, waste management and remediation services",7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,11,"Agriculture, forestry, fishing and hunting [11]",11,"Agriculture, forestry, fishing and hunting",7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,71,"Arts, entertainment and recreation [71]",71,"Arts, entertainment and recreation",7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,23,Construction [23],23,Construction,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,52,Finance and insurance [52],52,Finance and insurance,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,62,Health care and social assistance [62],62,Health care and social assistance,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,51,Information and cultural industries [51],51,Information and cultural industries,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,31-33,Manufacturing [31-33],31-33,Manufacturing,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,21,"Mining, quarrying, and oil and gas extraction [21]",21,"Mining, quarrying, and oil and gas extraction",7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,81,Other services (except public administration) [81],81,Other services (except public administration),7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,54,"Professional, scientific and technical services [54]",54,"Professional, scientific and technical services",7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,53,Real estate and rental and leasing [53],53,Real estate and rental and leasing,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,44-45,Retail trade [44-45],44-45,Retail trade,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,48-49,Transportation and warehousing [48-49],48-49,Transportation and warehousing,7,code in square brackets; same 16 sectors in tables 1196-1199
+StatCan succession,41,Wholesale trade [41],41,Wholesale trade,7,code in square brackets; same 16 sectors in tables 1196-1199
