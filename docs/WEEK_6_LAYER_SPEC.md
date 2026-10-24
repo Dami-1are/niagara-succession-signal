@@ -34,10 +34,13 @@ This document fixes how the aggregated data layer is built, so that every team m
 | `year` | Reference year | whole number (CBC also has `ref_period` = `2026-01`) |
 | `naics_sector_code`, `naics_sector_label` | Two-digit NAICS sector | the 20 sectors in `naics_sector_list.csv`, plus `UNCLASSIFIED` and `ALL` |
 | `size_band` | Business size | `1-4`, `5-99`, `100-499`, `500+`, `no_size_band`, `not_comparable` (Ontario benchmark size groups; original group name kept in `size_band_detail`) |
+| `age_group` | Age band of people (Census context tables). Person age only; business age keeps its own measures in `nei_business_age_proxy` | `15 to 19 years`, `20 to 24 years`, `25 to 29 years`, `30 to 34 years`, `35 to 44 years`, `45 to 54 years`, `55 to 64 years`, `65 to 74 years`, `75 years and over` |
 | `measure`, `value`, `unit` | What was measured | `unit`: `count`, `percent`, `rate_percent`, `years`, `persons` |
 | `value_status` | Why a value is missing | `ok`, `suppressed`, `not_available` (StatCan quality letter kept in `quality_flag`) |
 | `evidence_type` | What the variable is | `observed_niagara`, `proxy`, `context`, `benchmark_not_niagara` |
 | `source` | Source and file used | text |
+
+Extra columns used by some tables: `size_band_detail` and `row_type` (Ontario benchmark tables), `age_group` and `not_owner_age_note` (Census context tables), `rollup_check_value` and `rollup_minus_published` (Census self-employment table, informational checks only).
 
 ## 3. Crosswalks (built by `src/build_sector_crosswalk.py` and `src/build_size_crosswalk.py`)
 
