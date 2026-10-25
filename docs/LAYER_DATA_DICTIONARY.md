@@ -149,7 +149,7 @@ Table: context_census_age_municipality. Source: Statistics Canada Census Table 9
 | naics_sector_label | Sector name | text | - | All sectors | Never | - |
 | measure | Population measure | text | - | total_population, population_55_64, population_65_plus, share_55_64, share_65_plus, median_age, change_median_age_years, change_share_55_64_pp, change_share_65_plus_pp | Never | Changes compare 2016 and 2021 |
 | value | Value | decimal | per unit | -4 to 477,940 | Never | Negative values occur only in change measures |
-| unit | Unit | text | - | persons, percent, years | Never | Change measures in percentage points: unit label is percent (To confirm) |
+| unit | Unit | text | - | persons, percent, years | Never | The three `change_*` measures are differences: `change_share_*_pp` are percentage points (labelled `percent`), `change_median_age_years` is in years |
 | value_status | Status | text | - | ok | Never | - |
 | quality_flag | Quality letter | - | - | always empty | Always empty | Not provided by this source |
 | evidence_type | Evidence type | text | - | context | Never | - |
@@ -243,7 +243,7 @@ Table: benchmark_ontario_succession. Source: Statistics Canada Tables 33-10-1196
 | unit | Unit | text | - | percent | Never | - |
 | value_status | Status | text | - | ok, suppressed, not_available | Never | - |
 | quality_flag | Statistics Canada quality letter | text | - | A to F, `..` | Never | `..` means not available |
-| caution | Flags values needing extra care | boolean | - | True, False | Never | True where quality_flag is E (use with caution); D is not flagged. Rule awaiting spec-author confirmation (build notes) |
+| caution | Flags values needing extra care | boolean | - | True, False | Never | True where quality_flag is E (use with caution); D is not flagged. Rule confirmed by the team lead (2026-10-25) |
 | evidence_type | Evidence type | text | - | benchmark_not_niagara | Never | - |
 | source | Source note | text | - | Statistics Canada table ID | Never | - |
 
@@ -407,4 +407,4 @@ Table: naics_sector_list. Source: project sector list. evidence_type: none (refe
 
 ## 5. Open items
 
-Still **To confirm**: team member names for each build script; who maintains `naics_sector_list.csv`; whether the unit label `percent` on Census change measures (percentage points) should be renamed; the `caution` rule for quality letter D.
+Still **To confirm**: team member names for each build script; and who maintains `naics_sector_list.csv`.
