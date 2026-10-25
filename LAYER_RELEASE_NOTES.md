@@ -66,6 +66,7 @@ Environment: Python 3.12.10, pandas 3.1.0, numpy 2.5.4, pytest 9.1.1 (pinned in 
 The build runs eight steps in order: sector crosswalk, size-band crosswalk, NEI, Canadian Business Counts, Business Dynamics, Census context, succession benchmarks, core table. It writes LF line endings so checksums match on any operating system. `naics_sector_list.csv` is a hand-maintained input and is not regenerated.
 
 Two Census raw files are not in the repository (`data/raw/98100022.csv` and `data/raw/9810059201_databaseLoadingData.csv`). They are needed only to recreate the `data/interim/census_*_cleaned.csv` files. The committed interim files are enough to run the build. Download steps are in `data/raw/DATA_SOURCES.md`.
+Verified: running the two Census cleaning notebooks (`02_census_age_cleaning` and `02_census_self_employment_cleaning`) on those downloads regenerated the committed `data/interim/census_*_cleaned.csv` files with no differences.
 
 ## 6. Open items
 
