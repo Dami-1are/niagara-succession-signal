@@ -1,30 +1,43 @@
 ﻿# Data Layer Validation Report
 
-**Date:** 2026-10-22  
-**Test command:** `pytest tests/test_data_layer.py -v`  
-**Result:** 15 passed, 0 failed  
-**Duration:** 2.93 seconds  
-**Environment:** Windows, Python 3.13.15, pytest 9.1.1
+**Date:** 2026-10-25
+**Test command:** `python -m pytest tests/test_data_layer.py -v -rs`
+**Result:** 195 collected, 190 passed, 5 skipped, 0 failed
+**Duration:** 4.54 seconds
+**Environment:** Windows, Python 3.12.10, pytest 9.1.1
 
 ## 1. Validation Results
 
-All 15 tests in the current test suite passed.
+All 190 applicable checks passed. The 5 skips are intentional (see section 2).
 
-The tests covered:
-- Expected layer reference files and standard columns
-- Identifying-column restrictions
-- Allowed evidence types where the column exists
-- NAICS sector list and crosswalk validation
-- Size-band crosswalk validation
-- Non-negative whole-number crosswalk counts
-- The 12 expected municipalities in CBC and NEI data
-- Duplicate keys in CBC and NEI tables
-- Non-negative whole-number CBC counts
-- Canadian Business Counts control totals
-- NEI crosswalk aggregate-count bounds
-- Preservation of suppressed or unavailable values as missing
+The suite covers, for every table in `data/processed/layer/` and the reference files:
 
-## 2. Canadian Business Counts Control Totals
+- Expected files exist, are not empty, and have the standard columns
+- Geography level and geography name agree
+- Municipal tables contain exactly the 12 municipalities
+- Benchmark and Niagara-wide tables use the correct geography level
+- No fully duplicated rows and no duplicate keys
+- Counts are non-negative whole numbers (long and wide tables)
+- Year is a whole number where present
+- `size_band` values are standard where the column exists
+- `evidence_type` is present and one of the four allowed values
+- `value_status` matches missing values, and suppressed or unavailable values stay missing (not zero), including in the core table
+- No identifying columns or values (business name, address, postal code, website, `nei_id`)
+- CBC layer contains no control totals in business counts, and its size bands agree with the size crosswalk
+- NEI aggregate counts do not exceed the filtered NEI row total, in total and per year
+- Core table totals match the NEI and CBC layer tables; NEI parts add up; the employment range is ordered and labelled as a proxy; shares sum to 100 per geography
+
+## 2. Skipped Tests (Intentional)
+
+`test_size_band_values_are_standard_where_column_exists` is skipped for tables that have no `size_band` column, because the check does not apply:
+
+- `nei_business_age_proxy`
+- `nei_turnover_proxy`
+- `context_census_age_municipality`
+- `context_selfemployment_niagara`
+- `core_municipality_sector`
+
+## 3. Canadian Business Counts Control Totals
 
 The control-total check found 51 complete control groups.
 
@@ -36,22 +49,19 @@ The control-total check found 51 complete control groups.
 
 **Result:** All 51 complete control groups matched.
 
-## 3. NEI Aggregate Check
+## 4. NEI Aggregate Check
 
-The filtered NEI dataset contained 98,065 rows across the available years.
+The filtered NEI dataset contained 98,065 rows across the available years. NEI aggregate counts did not exceed the filtered row total, either in total or for any single year.
 
-The current automated aggregate-count check passed: the NEI crosswalk aggregate counts did not exceed the filtered row total.
+## 5. Failures and Pull Request Comments
 
-## 4. Failures and Pull Request Comments
+No tests failed in this run, so no failure comments are needed on the pull request.
 
-No tests failed in this run. Therefore, there are no failing tables identified by this test run that require failure comments on the pull request.
+## 6. Limitations
 
-## 5. Coverage Limitation
+- The tests check structure, key integrity, allowed values and internal consistency. They do not independently verify values against the original source publications.
+- The run was made on one machine. Another environment should reproduce the same counts using `pip install -r requirements.txt`.
 
-The evidence-type test validates allowed values only in files where the `evidence_type` column exists. Passing this test does not establish that every expected layer table contains that column or that all required layer outputs have been generated and validated.
+## 7. Conclusion
 
-The current test run should therefore be reported as successful for the checks implemented, rather than as proof that every requirement in the issue has been fully covered.
-
-## 6. Conclusion
-
-The current automated test suite passed with 15 tests and no failures. Canadian Business Counts control totals matched for all 51 complete groups. The coverage limitation noted above should be resolved before claiming complete validation of every required data-layer table.
+The data layer passes all applicable automated checks: 190 passed, 5 skipped intentionally, 0 failed.
