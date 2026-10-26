@@ -2,7 +2,7 @@
 
 **Project:** Niagara Succession Signal
 **Branch:** `week6-layer-release`
-**Release link:** TO BE FILLED IN (see `SUBMISSION_LINKS.md`)
+**Release link:** https://drive.google.com/drive/folders/1WH9bVM0dUOeU6Xj5_xt-_tQkBHQ2eh4W?usp=sharing
 
 ## 1. What is in 4.1
 
