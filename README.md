@@ -1083,11 +1083,7 @@ Week 4 cleaned, validated and documented the audited datasets while keeping the 
 
 **COMPLETE — SUBMITTED**
 
-<<<<<<< HEAD
-Deliverable 4.1 was built, rebuilt from scratch with identical outputs (SHA-256), tested, and submitted. See `LAYER_RELEASE_NOTES.md`.
-=======
 The layer was built, deleted and rebuilt from scratch with identical outputs (SHA-256 checksums), the tests and cross-table checks pass, and Deliverable 4.1 has been submitted. See `LAYER_RELEASE_NOTES.md`.
->>>>>>> origin/main
 
 ---
 
