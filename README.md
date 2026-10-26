@@ -29,7 +29,7 @@ The project uses business, employment, demographic, and business-dynamics data t
 - [Ethics and Responsible Data Use](#ethics-and-responsible-data-use)
 - [Reproducibility](#reproducibility)
 - [Project Documentation](#project-documentation)
-- [Project Status](#project-status)
+- [Project Status](#current-project-status)
 - [Acknowledgement](#acknowledgement)
 
 ---
@@ -301,9 +301,11 @@ Weeks 1–2 completed the **Data Source Research & Evaluation** stage.
 
 Week 3 completed **Data Collection & Audit**.
 
-Week 4 completed **Data Cleaning & Validation**. Cleaned datasets are stored separately from the raw source files, and no datasets have been merged.
+Week 4 completed **Data Cleaning & Validation**. Cleaned datasets are stored separately from the raw source files.
 
-The next stage is **Week 5 — Exploratory Data Analysis**. Exploratory analysis must respect the cleaning decisions and limitations recorded in `docs/WEEK4_HANDOVER.md`.
+Week 5 completed **Exploratory Data Analysis** on the cleaned datasets, respecting the cleaning decisions and limitations recorded in `docs/WEEK4_HANDOVER.md`.
+
+Week 6 built and submitted the **Aggregated Analytical Data Layer** (Deliverable 4.1) in `data/processed/layer/`. It can be rebuilt from the repository with `python src/build_data_layer.py`. See `LAYER_RELEASE_NOTES.md` for contents, checks and known gaps.
 
 ---
 
@@ -319,6 +321,7 @@ niagara-succession-signal/
 │   │   └── DATA_SOURCES.md
 │   ├── interim/
 │   └── processed/
+│       └── layer/              <- Deliverable 4.1 (17 CSV files)
 │
 ├── notebooks/
 │   ├── 01_data_collection/
@@ -330,6 +333,13 @@ niagara-succession-signal/
 │   └── 07_local_economy_impact/
 │
 ├── src/
+│   ├── build_data_layer.py     <- single build entry point
+│   ├── check_consistency.py
+│   ├── check_totals.py
+│   └── check_spot.py
+│
+├── tests/
+│   └── test_data_layer.py
 │
 ├── scripts/
 │
@@ -354,16 +364,20 @@ niagara-succession-signal/
 │   ├── DATA_ACQUISITION_PLAN.md
 │   ├── DATA_AUDIT_TEMPLATE.md
 │   ├── DATA_DICTIONARY.md
+│   ├── LAYER_DATA_DICTIONARY.md
 │   ├── WEEK_2_CONTRIBUTIONS.md
 │   ├── WEEK_2_HANDOVER.md
 │   ├── WEEK4_QA_CHECKLIST.md
 │   ├── WEEK4_HANDOVER.md
+│   ├── layer_notes/
 │   └── MEETING_NOTES/
 │
 ├── references/
 │   └── DATA_LICENSES.md
 │
 ├── README.md
+├── LAYER_RELEASE_NOTES.md
+├── SUBMISSION_LINKS.md
 ├── CONTRIBUTING.md
 ├── RISK_REGISTER.md
 ├── DECISIONS.md
@@ -718,7 +732,7 @@ The project is organised around the official Founder Challenge deliverables.
 
 | No. | Deliverable | Planned Repository Location |
 |---|---|---|
-| **4.1** | Aggregated Data Layer | `data/processed/` |
+| **4.1** | Aggregated Data Layer | `data/processed/layer/` |
 | **4.2** | Research Report | `reports/research_report/` |
 | **4.3** | Infographics & Visual Assets | `visuals/` |
 | **4.4** | Graphs & Exploratory Visuals | `notebooks/03_eda/`, `visuals/` |
@@ -742,6 +756,12 @@ The final structure will depend on:
 - findings from the data audit.
 
 Datasets will only be combined where the relationship between them is methodologically valid.
+
+**Status:** Built, released and submitted. The layer has 17 CSV files in `data/processed/layer/`. Every data table is labelled `observed_niagara`, `proxy`, `context` or `benchmark_not_niagara`. Ontario and Canada tables are benchmarks, not Niagara results.
+
+**Known gaps:** no Niagara succession variable, no municipal entry and exit data, no exact employment (estimated from size bands only), and no owner age for Niagara businesses.
+
+Details are in `LAYER_RELEASE_NOTES.md` and `docs/LAYER_DATA_DICTIONARY.md`. The submission link is tracked in `SUBMISSION_LINKS.md`.
 
 ---
 
@@ -805,7 +825,7 @@ The challenge requires a predictive model for forecasting business closures.
 
 ### Current Modelling Position
 
-At the end of Week 4, the final:
+The final:
 
 - modelling unit;
 - target variable;
@@ -818,7 +838,7 @@ have **not yet been finalised**.
 
 This is intentional.
 
-The modelling approach will be selected after exploratory analysis of the cleaned datasets.
+The modelling approach will be selected after exploratory analysis of the cleaned datasets and review of the data layer.
 
 ### Important Rule
 
@@ -1057,7 +1077,13 @@ Week 4 cleaned, validated and documented the audited datasets while keeping the 
 
 ### Week 5 — Exploratory Data Analysis
 
-**NEXT**
+**COMPLETE**
+
+### Week 6 — Aggregated Data Layer
+
+**COMPLETE — SUBMITTED**
+
+The layer was built, deleted and rebuilt from scratch with identical outputs (SHA-256 checksums), the tests and cross-table checks pass, and Deliverable 4.1 has been submitted. See `LAYER_RELEASE_NOTES.md`.
 
 ---
 
@@ -1065,7 +1091,6 @@ Week 4 cleaned, validated and documented the audited datasets while keeping the 
 
 Later project phases will cover:
 
-- exploratory data analysis;
 - problem refinement and KPI development;
 - modelling planning;
 - predictive modelling;
@@ -1088,14 +1113,13 @@ Detailed weekly assignments will continue to be documented as the project progre
 
 The Niagara Succession Signal team consists of:
 
--  Joyce Ebruphyo Etata 
--  Adeleye Theophilus 
--  Stephen Olusoji Ayankoso
--  Pesilade Lucky
--  ⁠Ani Chinaecherem Emmanuella
--  Precious Ubanwa
--  Oluwadare Ayomide Babatunde
-
+- Joyce Ebruphyo Etata
+- Adeleye Theophilus
+- Stephen Olusoji Ayankoso
+- Pesilade Lucky
+- Ani Chinaecherem Emmanuella
+- Precious Ubanwa
+- Oluwadare Ayomide Babatunde
 
 Team members collaborate across the different phases of the project, with weekly tasks assigned according to the project roadmap and the work required for each phase.
 
@@ -1179,6 +1203,21 @@ The goal is for another analyst to understand:
 
 > **What we did, why we did it, what data we used, where that data came from, and how our results were produced.**
 
+## Rebuilding the Data Layer
+
+```bash
+pip install -r requirements.txt
+python src/build_data_layer.py
+python -m pytest tests/test_data_layer.py -q
+python src/check_consistency.py
+python src/check_totals.py
+python src/check_spot.py
+```
+
+The build runs eight steps in order (sector crosswalk, size-band crosswalk, NEI, Canadian Business Counts, Business Dynamics, Census context, succession benchmarks, core table) and prints the package versions it ran with. Package versions are pinned in `requirements.txt`. No step uses randomness.
+
+The build starts from the committed files in `data/interim/`, `data/processed/statcan/` and `data/processed/cfib/`. The two Census raw files are not in the repository. Download steps are in `data/raw/DATA_SOURCES.md`.
+
 ## Data Traceability
 
 Where applicable, analytical data should be traceable through:
@@ -1198,11 +1237,13 @@ Project documentation is maintained throughout the repository.
 - `DECISIONS.md` — important project and analytical decisions.
 - `ASSUMPTIONS.md` — assumptions requiring documentation and validation.
 - `REFERENCES.md` — datasets, research papers, reports and supporting sources.
+- `SUBMISSION_LINKS.md` — final submission link and status for each deliverable.
 
 ## Data Documentation
 
 - `docs/DATA_ACQUISITION_PLAN.md` — approved data-source priorities, acquisition plan and source-to-deliverable mapping.
 - `docs/DATA_DICTIONARY.md` — documentation of the actual variables used in the project.
+- `docs/LAYER_DATA_DICTIONARY.md` — column-level dictionary for every table in the Week 6 data layer.
 - `docs/DATA_AUDIT_TEMPLATE.md` — standard template for auditing datasets during Week 3.
 - `data/raw/DATA_SOURCES.md` — provenance log for raw datasets collected by the team.
 - `references/DATA_LICENSES.md` — data licensing and usage information.
@@ -1218,6 +1259,11 @@ Project documentation is maintained throughout the repository.
 - `docs/WEEK4_HANDOVER.md` — Week 4 handover: cleaned data available, cleaning decisions, limitations, integration readiness and Week 5 entry conditions.
 - `docs/WEEK4_DATA_DOCUMENTATION.md` — Week 4 dataset inventory and cleaning documentation.
 - `docs/data_audits/` — Week 3 audits and Week 4 cleaning reports.
+
+## Week 6 Documentation
+
+- `LAYER_RELEASE_NOTES.md` — contents of Deliverable 4.1, evidence types, known gaps, checks run and rebuild steps.
+- `docs/layer_notes/` — build notes and validation report for the data layer.
 
 ## Meeting Documentation
 
@@ -1283,9 +1329,13 @@ may be useful indicators or contextual information, but they will not automatica
 
 **Week 4:** Complete — Data Cleaning & Validation
 
-**Next:** Week 5 — Exploratory Data Analysis
+**Week 5:** Complete — Exploratory Data Analysis
 
-**Current Status:** In Progress
+**Week 6:** Complete — Aggregated Data Layer (Deliverable 4.1) submitted
+
+**Next:** To be confirmed by the team lead
+
+**Current Status:** In Progress — Deliverable 4.1 submitted
 
 **Project Start:** September 2026
 
@@ -1357,17 +1407,30 @@ The completed Week 4 work includes:
 - Ontario and Canada evidence remains contextual and is not presented as Niagara evidence.
 - Population age is not owner age, and self-employment is not business ownership.
 - Business exits are not treated as succession-related closures.
-- No datasets were merged.
 - There is still no directly observed label showing whether any Niagara business closure was caused by succession.
 
 A small number of non-critical follow-up items are recorded in `docs/WEEK4_QA_CHECKLIST.md` and `docs/WEEK4_HANDOVER.md`.
 
-### Week 5 Readiness
+### Week 6 Completion — Aggregated Data Layer (Deliverable 4.1)
 
-The project is ready to proceed to **Week 5 — Exploratory Data Analysis**.
+Week 6 joined the cleaned sources into a documented, aggregate-level data layer.
 
-Before analysis, team members should read `docs/WEEK4_HANDOVER.md` for the approved cleaned outputs, cleaning decisions and limitations. The Census Age and Self-Employment raw files are not stored in the repository, so download instructions are in `data/raw/DATA_SOURCES.md`.
+- [x] 17 CSV files in `data/processed/layer/` (13 data tables, 1 proxy register, 3 lookup tables)
+- [x] Single build entry point: `src/build_data_layer.py`
+- [x] Clean-room rebuild: generated files deleted and rebuilt, all 17 files identical by SHA-256
+- [x] `tests/test_data_layer.py`: 190 passed, 5 skipped (size-band check on tables with no size band), 0 failed
+- [x] Cross-table checks: municipality names, sector codes and labels identical in every table; evidence types complete; core totals equal the NEI and CBC aggregates
+- [x] Spot-checks: 14,395 Niagara employer businesses (CBC); 23.3% aged 65+ (Census 2021); 18.9% Ontario sale/transfer intention (StatCan 33-10-1196)
+- [x] Ethics check: aggregate level only, no named business or owner, no non-public NEI material, no advice for an identifiable business, every source attributed
+- [x] Release notes written (`LAYER_RELEASE_NOTES.md`)
+- [x] Submission link prepared and submitted (see `SUBMISSION_LINKS.md`)
+- [x] Pull request merged
 
+### Week 6 Position
+
+- Ontario and Canada tables are benchmarks and are labelled `benchmark_not_niagara`.
+- There is no Niagara succession variable, no municipal entry and exit data, no exact employment (estimates come from size bands only), and no owner age for Niagara businesses.
+- The two Census raw files are not stored in the repository. Download steps are in `data/raw/DATA_SOURCES.md`.
 
 ---
 
