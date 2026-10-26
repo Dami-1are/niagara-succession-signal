@@ -1333,7 +1333,7 @@ may be useful indicators or contextual information, but they will not automatica
 
 **Week 6:** Complete — Aggregated Data Layer (Deliverable 4.1) submitted
 
-**Next:** To be confirmed by the team lead
+**Next:** Week 7 — Research Report (Deliverable 4.2)
 
 **Current Status:** In Progress — Deliverable 4.1 submitted
 
