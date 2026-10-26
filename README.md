@@ -718,7 +718,7 @@ The project is organised around the official Founder Challenge deliverables.
 
 | No. | Deliverable | Planned Repository Location |
 |---|---|---|
-| **4.1** | Aggregated Data Layer | `data/processed/` |
+| **4.1** | Aggregated Data Layer | `data/processed/layer/` |
 | **4.2** | Research Report | `reports/research_report/` |
 | **4.3** | Infographics & Visual Assets | `visuals/` |
 | **4.4** | Graphs & Exploratory Visuals | `notebooks/03_eda/`, `visuals/` |
@@ -1057,7 +1057,13 @@ Week 4 cleaned, validated and documented the audited datasets while keeping the 
 
 ### Week 5 — Exploratory Data Analysis
 
-**NEXT**
+**COMPLETE**
+
+### Week 6 — Aggregated Data Layer
+
+**COMPLETE — SUBMITTED**
+
+Deliverable 4.1 was built, rebuilt from scratch with identical outputs (SHA-256), tested, and submitted. See `LAYER_RELEASE_NOTES.md`.
 
 ---
 
@@ -1283,9 +1289,13 @@ may be useful indicators or contextual information, but they will not automatica
 
 **Week 4:** Complete — Data Cleaning & Validation
 
-**Next:** Week 5 — Exploratory Data Analysis
+**Week 5:** Complete — Exploratory Data Analysis
 
-**Current Status:** In Progress
+**Week 6:** Complete — Aggregated Data Layer (Deliverable 4.1) submitted
+
+**Next:** Week 7 — Research Report (Deliverable 4.2)
+**Current Status:** In Progress — Deliverable 4.1 submitted
+
 
 **Project Start:** September 2026
 
