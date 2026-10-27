@@ -162,4 +162,55 @@ Cells with fewer than 10 businesses are flagged `small_count` and are not interp
 
 Estimated jobs are a proxy. They are calculated from CBC size bands, not from observed job counts. They cover employer businesses only.
 
-**Table 5.
+**Table 5. Estimated jobs, 12 municipalities combined**
+
+| Measure | Estimated jobs |
+|---|---:|
+| Low estimate | 135,599 |
+| Midpoint estimate | 212,091 |
+| High estimate | 288,582 |
+
+Source: `core_municipality_sector.csv`, sum of `jobs_low`, `jobs_mid` and `jobs_high` across the 12 municipality rows. `proxy`. The midpoint sums to 212,090.5 and is rounded here.
+
+The low and high estimates multiply the number of businesses in each size band by the band's minimum and maximum employees. The midpoint uses the band midpoint. The 500+ band has no maximum. In the 20 municipality-by-sector cells flagged `jobs_high_open`, the high estimate is therefore a floor, not a true maximum. Part-time and seasonal work within size bands is not captured.
+
+The midpoint is an approximate indicator of scale. It is not the number of people employed by Niagara businesses.
+
+## What this section does not show
+
+These findings describe business counts, sector and municipal distribution, size bands and estimated jobs. They say nothing about owners, owner age, retirement, succession intentions or closures. A difference between sources does not show that a business is missing, closed or changing hands.
+
+For population age and succession benchmarks, see `05_findings_succession_context.md`. For data gaps and uncertainty, see `06_limitations.md`.
+
+## Number trace
+
+| Number in text | Value | Layer file | Column or measure | Evidence label | Source and period |
+|---|---|---|---|---|---|
+| NEI operating businesses | 9,759 | `core_municipality_sector.csv` | `reference_count`, Niagara rows summed | `observed_niagara` | NEI, 2025 |
+| CBC employer businesses | 14,395 | `core_municipality_sector.csv`; `cbc_municipality_sector.csv` | `cbc_count`; `business_count` | `observed_niagara` | Statistics Canada CBC, January 2026 |
+| NEI records with size band | 9,098 | `core_reconciliation_summary.csv` | `nei_count` | `observed_niagara` | NEI, 2025 |
+| NEI records without size band | 661 | `core_reconciliation_summary.csv` | `nei_count_no_size_band` | `observed_niagara` | NEI, 2025 |
+| Reconciliation difference | −5,297 | `core_reconciliation_summary.csv` | `difference` | `observed_niagara` | Sized NEI minus CBC |
+| Cells in both, NEI only, CBC only | 218; 4; 23 | `core_reconciliation_summary.csv` | `cells_both`, `cells_nei_only`, `cells_cbc_only` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Cells flagged similar | 83 | `core_municipality_sector.csv` | `gap_flag` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Cells flagged `cbc_much_higher` | 82 | `core_municipality_sector.csv` | `gap_flag` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Cells flagged `small_count` | 46 | `core_municipality_sector.csv` | `gap_flag` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Cells flagged `one_source_only` | 27 | `core_municipality_sector.csv` | `gap_flag` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Cells flagged `nei_much_higher` | 7 | `core_municipality_sector.csv` | `gap_flag` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Municipality counts (Table 1) | see Table 1 | `core_municipality_sector.csv` | `reference_count`, `cbc_count`, summed | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Municipality job midpoints (Table 1) | see Table 1 | `core_municipality_sector.csv` | `jobs_mid`, summed | `proxy` | Estimated from CBC size bands |
+| Sector counts (Table 2) | see Table 2 | `core_municipality_sector.csv` | `reference_count`, `cross_check_count` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| CBC sector shares (Table 2) | see Table 2 | `cbc_municipality_sector.csv` | `sector_share_of_employer_businesses` | `observed_niagara` | CBC, January 2026 |
+| NEI sector shares (Table 2) | see Table 2 | `core_municipality_sector.csv` | `share_of_businesses_pct` | `observed_niagara` | NEI, 2025 |
+| Unclassified CBC businesses | 772 | `core_municipality_sector.csv` | `cross_check_count`, `UNCLASSIFIED` | `observed_niagara` | CBC, January 2026 |
+| Top four CBC sectors | 6,582; 45.7% | `core_municipality_sector.csv` | Sum of four `cross_check_count` values; denominator 14,395 | `observed_niagara` | CBC, January 2026 |
+| Top six CBC sectors | 9,008; 62.6% | `core_municipality_sector.csv` | Sum of six `cross_check_count` values; denominator 14,395 | `observed_niagara` | CBC, January 2026 |
+| NEI top three sectors | 51.1% | `core_municipality_sector.csv` | `top3_sector_share_pct`, Niagara row | `observed_niagara` | NEI, 2025 |
+| CBC top three sectors | 36.9% | `core_municipality_sector.csv` | Sum of three `cross_check_count` values; denominator 14,395 | `observed_niagara` | CBC, January 2026 |
+| Size-band counts (Table 3) | see Table 3 | `core_municipality_sector_size_band.csv` | `nei_count`, `cbc_count` | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Micro share (1 to 4 employees) | 53.1% | `cbc_municipality_sector.csv` | `micro_business_share_1_4` | `observed_niagara` | CBC, January 2026 |
+| Small share (1 to 99 employees) | 98.1% | `cbc_municipality_sector.csv` | `small_business_share_1_99` | `observed_niagara` | CBC, January 2026 |
+| Concentration by municipality (Table 4) | see Table 4 | `core_municipality_sector.csv` | `top3_sector_share_pct`, `n_sectors_under_10` | `observed_niagara` | NEI, 2025 |
+| Sectors where CBC is much higher (8) and NEI is much higher (1) | 8; 1 | `core_municipality_sector.csv` | `gap_flag`, Niagara rows | `observed_niagara` | NEI 2025; CBC January 2026 |
+| Estimated jobs low, midpoint, high | 135,599; 212,090.5; 288,582 | `core_municipality_sector.csv` | `jobs_low`, `jobs_mid`, `jobs_high`, summed | `proxy` | Estimated from CBC size bands |
+| Open-ended cells | 20 | `core_municipality_sector.csv` | `jobs_high_open` | `proxy` | 500+ band has no maximum |
