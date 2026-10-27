@@ -1,81 +1,71 @@
 # 02. Data Sources and Evidence Base
 
-## 2.1 Overview and Evidence Classification
-To evaluate business succession risk and economic vulnerability across Niagara’s 12 municipalities, this report synthesizes multi-tier administrative records, statistical counts, census context, and macroeconomic benchmarks. Because no single public dataset tracks business ownership transfers or retirement-driven closures directly at the local level, evidence is categorized using strict analytical labels to establish appropriate weight and boundaries for every finding.
+**Author:** Stephen Olusoji Ayankoso
+**Date:** 2026-10-27
+**Status:** in review
 
-## 2.2 Primary Data Sources Table
+## 2.1 Overview
 
-| Source | Provider | Table or dataset ID | Reference period | Geography | Licence | Role | Used for |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Niagara Employment Inventory (NEI)** | Niagara Region | N/A (Open Data Portal) | 2022–2025 | Niagara Region (12 Municipalities) | Open Government Licence 2.0 – Niagara Region | `observed_niagara` | Establishing local employer business counts, geographic distributions, sector profiles, and establishment duration proxies. |
-| **Canadian Business Counts (CBC)** | Statistics Canada | 33-10-1176-01 | TO CONFIRM (Metadata: 2026-01 / Data Sources: June 2026) | Local / Municipal (Niagara Region & CMA) | Statistics Canada Open Licence | `observed_niagara` | Providing official active employer business counts by NAICS industry sector and employee size bands across census subdivisions. |
-| **Business Dynamics** | Statistics Canada | 33-10-0087-01, 33-10-0088-01 | 2012–2023 | Ontario (Provincial) | Statistics Canada Open Licence | `benchmark_not_niagara` | Tracking long-term longitudinal entry, exit, and firm continuation rates across industry sectors and firm size bands. |
-| **Census Age Structure** | Statistics Canada | 98-10-0022-01 | 2016, 2021 | Niagara Region & Municipalities | Statistics Canada Open Licence | `context` | Analyzing general population demographic aging trends, median age, and senior population ratios across local municipalities. |
-| **Census Self-Employment** | Statistics Canada | 98-10-0592-01 | 2021 | Niagara Region | Statistics Canada Open Licence | `proxy` | Assessing self-employed worker demographics by age cohort, gender, and broad industry sector. |
-| **StatCan Succession Tables** | Statistics Canada | 33-10-1196-01 to 33-10-1199-01 | 2022 | Ontario (Provincial) | Statistics Canada Open Licence | `benchmark_not_niagara` | Establishing provincial benchmarks on business succession plan adoption, exit timelines, and intended transfer mechanisms. |
-| **CFIB Succession Tsunami Report** | Canadian Federation of Independent Business (CFIB) | N/A (Survey Report) | 2022 | Canada (National) | Custom / Citation (CFIB Copyright) | `benchmark_not_niagara` | Supplying national context on small business owner retirement timelines, plan readiness, and exit motivations. |
+This report uses open or properly licensed data only. No single public source measures succession for Niagara businesses. The sources therefore play different roles, and every statistic in the report carries one of four evidence labels (section 2.4). Licences are taken from `references/DATA_LICENSES.md`, and every source is attributed.
 
----
+## 2.2 Source table
 
-## 2.3 Detailed Description of Sources
+| Source | Provider | Table or dataset | Reference period | Geography | Licence | Role | Used for |
+|---|---|---|---|---|---|---|---|
+| Consolidated Niagara Employment Inventory (NEI) | Niagara Region (Niagara Open Data) | "Consolidated NEI Opendata" | 2022 to 2025 | 12 municipalities | Open Government Licence 2.0 - Niagara Region | `observed_niagara` (counts); `proxy` (business age, turnover) | Counting Niagara business records by municipality, sector and size |
+| Canadian Business Counts (CBC) | Statistics Canada | 33-10-1176-01 | January 2026 | 12 municipalities | Statistics Canada Open Licence | `observed_niagara` | Counting employer businesses by sector and size band |
+| Business Dynamics | Statistics Canada | 33-10-0087-01 (industry), 33-10-0088-01 (firm size) | 2012 to 2023 | Ontario | Statistics Canada Open Licence | `benchmark_not_niagara` | Ontario business entry and exit rates |
+| Census age | Statistics Canada | 98-10-0022-01 | 2016 and 2021 | 12 municipalities and Niagara | Statistics Canada Open Licence | `context` | Population age structure |
+| Census self-employment | Statistics Canada | 98-10-0592-01 | 2021 | Niagara (whole region) | Statistics Canada Open Licence | `context` | Self-employment by age and sector |
+| Business succession statistics | Statistics Canada | 33-10-1196-01 to 33-10-1199-01 | 2026 | Ontario | Statistics Canada Open Licence | `benchmark_not_niagara` | Ontario succession intentions and related measures |
+| Succession Tsunami (CFIB) | Canadian Federation of Independent Business | Report (2022); survey 27 June to 17 August 2022 | 2022 | Canada | Report marked (c) CFIB, no separate licence text. CFIB website terms allow reproduction for research without charge. Consent is needed for commercial use. | `benchmark_not_niagara` | National succession findings |
 
-### Niagara Employment Inventory (NEI)
-The Consolidated Niagara Employment Inventory provides door-to-door municipal business registration and survey data across Niagara’s 12 municipalities. It contains local establishment details, municipal locations, North American Industry Classification System (NAICS) codes, and employee size categories. It can show high-resolution municipal business density and business duration proxies. It cannot show business owner demographics, financial solvency, or ownership transfer intent.
+The CBC reference period is January 2026, as recorded in the table metadata. The table title reads June 2026. Statistics Canada advises against using these data as a time series. The challenge brief lists Canadian Business Counts as tables 33-10-0096-01 and 33-10-0097-01. This report uses 33-10-1176-01, the table recorded in the project's raw data and licence files.
 
-### Canadian Business Counts (CBC)
-Statistics Canada Table 33-10-1176-01 offers semi-annual administrative counts of active employer establishments operating within Canadian census subdivisions. It can show official employer baseline counts categorized by NAICS sector and standardized employee size bands for Niagara's municipalities. It cannot show business age, owner identities, operational continuity, or specific causes of business termination.
+## 2.3 What each source can and cannot show
 
-### Business Dynamics by Industry and Firm Size
-Statistics Canada Tables 33-10-0087-01 and 33-10-0088-01 provide annual longitudinal measures of active employer businesses, entrants, incumbents, and exits across Ontario. It can show structural firm entry and exit rates across industry sectors and size classes over a 10+ year horizon. It cannot isolate Niagara-specific figures, nor can employee-based exit metrics be interpreted as owner retirements or succession events.
+**NEI.** An inventory of public-facing business records of all sizes, including businesses with no employees. It can show where businesses are by municipality, sector and size band. It cannot show who owns a business, the owner's age, financial health or plans to sell. A record marked closed or vacant is not necessarily a closure.
 
-### Census Age Structure
-Statistics Canada Table 98-10-0022-01 provides population counts by single year of age, average age, and median age across Canada’s census divisions and subdivisions. It can show population aging patterns and demographic shifts across Niagara municipalities between 2016 and 2021. It cannot show the age profile of business owners or self-employed individuals.
+**Canadian Business Counts.** A semi-annual Statistics Canada count of employer businesses (businesses with at least one employee). It can show employer business counts by sector and size band for each municipality. It cannot show business age, owners or why a business stops operating.
 
-### Census Class of Worker / Self-Employment
-Statistics Canada Table 98-10-0592-01 provides cross-tabulated data on class of worker, self-employment status, age structure, gender, and industry. It can show demographic distributions of self-employed individuals operating in Niagara as operational proxies. It cannot distinguish between unincorporated sole proprietors, independent freelancers, and equity-holding small business employers.
+**Business Dynamics.** Statistics Canada measures of entering, continuing and exiting employer businesses, for Ontario only. It can show how entry and exit rates vary by sector and firm size. An exit means an employer business is no longer active as an employer. It does not show a closure or why it happened, and it is not a Niagara result.
 
-### StatCan Succession Planning Benchmarks
-Statistics Canada Tables 33-10-1196-01 through 33-10-1199-01 provide survey-based estimates on business succession planning across Ontario industries. It can show provincial proportions of businesses with formal or informal succession plans, planned exit horizons, and preferred transfer channels. It cannot provide localized estimates for Niagara or project individual firm behavior.
+**Census age.** Population counts by age for 2016 and 2021. It can show how old Niagara's population is. Population age is not owner age, and the table says nothing about business owners.
 
-### CFIB Succession Tsunami Report
-The 2022 Canadian Federation of Independent Business survey report measures small business ownership transition intentions nationwide. It can show national owner retirement horizons, primary drivers of ownership exit, and systemic barriers to succession. It cannot be treated as a statistically representative sample for Niagara local municipalities.
+**Census self-employment.** Self-employed workers by age and sector, for Niagara as a whole (a 25% sample with random rounding). It can show who is self-employed. Self-employment is not business ownership, and the table has no municipal split.
 
----
+**Business succession statistics.** Statistics Canada survey estimates for Ontario businesses, including intentions to sell or transfer. They can show Ontario patterns. They cannot show what Niagara owners plan, and some values are suppressed, not available or flagged for caution.
 
-## 2.4 Definition of Evidence Labels
-To prevent misinterpretation, all findings throughout this report carry explicit evidence labels as defined in `REPORT_STANDARDS.md`:
+**Succession Tsunami (CFIB).** A national survey report by CFIB. It can give national context on succession planning. It is not a Niagara or Ontario result, and it does not come with a stated sampling design for Niagara.
 
-1. **`observed_niagara`**: Direct empirical observations collected within the 12 municipalities of Niagara Region (e.g., NEI municipal business counts, local CBC establishment totals).
-2. **`proxy`**: Indirect operational indicators used to estimate unobserved phenomena within Niagara (e.g., using older self-employed workers as a proxy for aging business owners).
-3. **`context`**: Broad background demographic or economic indicators that describe the local operating environment without directly measuring business operations (e.g., municipal population median age).
-4. **`benchmark_not_niagara`**: External provincial or national statistical datasets used as comparative standards (e.g., Ontario Business Dynamics exit rates, CFIB national succession survey figures).
+## 2.4 Evidence labels
 
----
+These are the `evidence_type` values in the data layer, as defined in `REPORT_STANDARDS.md`.
 
-## 2.5 The Primary Data Gap
-A central finding of this data architecture review is the complete absence of a public, integrated data source that links Niagara business establishments directly to owner age, retirement intentions, named successors, or reasons for closure. 
+- **`observed_niagara`:** counted for Niagara, for example 14,395 employer businesses (CBC, January 2026).
+- **`proxy`:** an indirect signal. Estimated jobs are a proxy: they are estimated from size bands, not observed employment.
+- **`context`:** background that is not about owners, for example the share of Niagara's population aged 65 or over. This is population age, not owner age.
+- **`benchmark_not_niagara`:** an Ontario or Canada figure, used for comparison only. It is never a Niagara result.
 
-While Statistics Canada and CFIB surveys capture succession intentions at the provincial and national levels, these represent macro benchmarks, not local Niagara observations. Furthermore, administrative exits recorded in Business Dynamics measure employee payroll activity rather than ownership transfers. Consequently, local succession risk must be inferred by combining observed local business density with proxy and context indicators, rather than measured directly.
+## 2.5 The data gap
 
----
+No public source gives Niagara owner age, retirement intentions, a named successor or the reason a business closed. Ontario and Canada sources report succession intentions for wider areas, and these are not Niagara results. The data layer therefore describes Niagara's businesses and the surrounding context. It does not measure succession risk in Niagara. Section 06 sets out the limits in full.
 
-## 2.6 Raw Data Handling and Data Integrity
-All raw datasets retrieved for this report are preserved without modification in `data/raw/` (or `data/raw/statcan/`). Cleaning, filtering, crosswalk harmonizations, and feature transformations are performed exclusively within isolated automated build scripts, depositing cleaned datasets into `data/interim/` and `data/processed/layer/`. Missing values, suppressed observations (marked with `x` or `..` in StatCan records), and unallocated entries were retained as missing to preserve analytical validity.
+## 2.6 How the data were handled
 
----
+Raw files are kept unchanged in `data/raw/`. Cleaned files are stored separately in `data/interim/`, and the aggregated data layer is built from them in `data/processed/layer/`. Missing and suppressed values stay missing and are never turned into zero. The build process is described in `03_methods.md`.
 
-## 2.7 Number Trace Table
+## Number trace
 
-| Number / Value | Plain Language Description | Exact File Source Name |
-| :--- | :--- | :--- |
-| **12** | Number of lower-tier municipalities in Niagara Region | `README.md` / `docs/LAYER_DATA_DICTIONARY.md` |
-| **33-10-1176-01** | Statistics Canada Canadian Business Counts table ID | `data/raw/DATA_SOURCES.md` |
-| **33-10-0087-01** | Statistics Canada Business Dynamics by Industry table ID | `data/raw/DATA_SOURCES.md` |
-| **33-10-0088-01** | Statistics Canada Business Dynamics by Size table ID | `data/raw/DATA_SOURCES.md` |
-| **98-10-0022-01** | Statistics Canada Census Age Structure table ID | `data/raw/DATA_SOURCES.md` |
-| **98-10-0592-01** | Statistics Canada Census Self-Employment table ID | `data/raw/DATA_SOURCES.md` |
-| **33-10-1196-01 to 33-10-1199-01** | Statistics Canada Succession Planning benchmark tables | `data/raw/DATA_SOURCES.md` |
-| **2022–2025** | Reference period for Consolidated NEI dataset | `data/raw/DATA_SOURCES.md` |
-| **2012–2023** | Reference period for Business Dynamics benchmark dataset | `data/raw/DATA_SOURCES.md` |
-| **2016, 2021** | Reference census years for demographic age comparisons | `data/raw/DATA_SOURCES.md` |
-| **2022** | Reference year for StatCan and CFIB succession survey benchmarks | `data/raw/DATA_SOURCES.md` |
+| Number in text | Value | Layer file | Column or measure | Evidence label | Source and period |
+|---|---|---|---|---|---|
+| Niagara municipalities | 12 | `cbc_municipality_sector.csv` | distinct `geography` values at municipality level | `observed_niagara` | Statistics Canada 33-10-1176-01, January 2026 |
+| NEI reference period | 2022 to 2025 | `nei_municipality_sector.csv` | `year` | `observed_niagara` | NEI |
+| CBC table ID and period | 33-10-1176-01; January 2026 | `cbc_municipality_sector.csv` | `source`, `ref_period` | `observed_niagara` | Statistics Canada |
+| CBC table IDs in the brief | 33-10-0096-01; 33-10-0097-01 | not a layer value | challenge brief, section 8.1 | not applicable | Challenge brief |
+| Business Dynamics tables and period | 33-10-0087-01; 33-10-0088-01; 2012 to 2023 | `benchmark_ontario_dynamics_sector.csv`; `benchmark_ontario_dynamics_size.csv` | `source`, `year` | `benchmark_not_niagara` | Statistics Canada |
+| Census age tables and years | 98-10-0022-01; 2016 and 2021 | `context_census_age_municipality.csv` | `source`, `year` | `context` | Statistics Canada |
+| Census self-employment table and year | 98-10-0592-01; 2021 | `context_selfemployment_niagara.csv` | `source`, `year` | `context` | Statistics Canada |
+| Succession tables and period | 33-10-1196-01 to 33-10-1199-01; 2026 | `benchmark_ontario_succession.csv` | `source`, `year` | `benchmark_not_niagara` | Statistics Canada |
+| CFIB report year and survey dates | 2022; 27 June to 17 August 2022 | `benchmark_canada_cfib.csv` | `year`, `source` | `benchmark_not_niagara` | CFIB, Succession Tsunami (2022) |
+| Census self-employment sample | 25% | `context_selfemployment_niagara.csv` | `source` note | `context` | Statistics Canada Census 2021 |

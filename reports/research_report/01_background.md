@@ -1,50 +1,90 @@
 # 01. Background and Scope
 
-## 1.1 The Problem
-In regional economic development, business loss is frequently evaluated through the lens of outright business failure—insolvencies, bankruptcies, or severe financial distress. However, a significant portion of business terminations represents viable, operational enterprises closing due to a lack of a successor or buyer rather than economic failure. When a retiring business owner or an owner facing an unplanned exit cannot identify a successor family member, an internal manager, or an external buyer, a profitable or sustainable business is forced to close. 
+**Author:** Stephen Olusoji Ayankoso
+**Date:** 2026-10-27
+**Status:** in review
 
-For regional economies like Niagara, these succession-driven closures represent an avoidable loss of local employment, specialized industry expertise, supply chain continuity, and community wealth. Understanding the scale of this structural bottleneck is critical for economic development agencies seeking to intervene before viable enterprises dissolve.
+## 1.1 The problem
 
-## 1.2 Why Niagara?
-The Niagara Region provides an ideal geographic and economic environment to study business succession dynamics for several reasons:
-* **Diverse Municipal Structure:** Niagara comprises 12 distinct lower-tier municipalities, ranging from urban centers (such as St. Catharines and Niagara Falls) to agricultural and tourism-heavy rural townships (such as Pelham, Wainfleet, and West Lincoln).
-* **Small Business Density:** The regional economy relies heavily on small and medium-sized enterprises (SMEs) across specialized sectors, including viticulture, agriculture, advanced manufacturing, accommodation, and food services.
-* **Aging Demographic Profile:** Like many regions across Ontario, Niagara faces an aging small-business owner demographic, amplifying the urgency of impending ownership transitions over a 5-to-10-year horizon.
+A business does not always close because it is failing. A viable business can also close because its owner retires or leaves and no successor or buyer takes over. In the data, the two look the same: the business is simply gone.
 
-## 1.3 Core Research Question
-> **"To what extent can public administrative and census data be combined to measure business succession risk and economic vulnerability across Niagara’s 12 municipalities?"**
+The two situations call for different responses. A failing business may need help with demand or finances. A healthy business without a successor needs a buyer or a transition plan, ideally well before the owner leaves.
 
-## 1.4 Research Questions
-To address the core research question, this report evaluates ten specific sub-questions:
+This report looks at where small-business succession could matter in Niagara Region, Ontario. It asks what the available public data can and cannot show about this question.
 
-1. **What is the current distribution of businesses across Niagara’s 12 municipalities and NAICS industry sectors?**
-   * *Status:* Fully answered. The Niagara Employment Inventory (NEI) and Canadian Business Counts (CBC) provide granular local counts and sector breakdowns.
-2. **How concentrated is small business employment across different employee size bands in Niagara?**
-   * *Status:* Fully answered. Core layer datasets map employer business counts by exact size bands.
-3. **What is the general demographic age structure and aging trend of the population across Niagara municipalities?**
-   * *Status:* Fully answered. Census age structure data (2016 and 2021) establishes municipal median age and senior population shares.
-4. **How does self-employment distribution by age and gender manifest across Niagara?**
-   * *Status:* Partly answered. Census self-employment data provides proxy indicators for older self-employed workers, though it cannot isolate business owners from independent contractors.
-5. **What are the historical entry and exit dynamics of businesses in Ontario as benchmarks?**
-   * *Status:* Fully answered using provincial benchmarks. Statistics Canada Business Dynamics data maps long-term entry and exit rates across Ontario sectors and size bands.
-6. **What proportion of businesses exhibit characteristics associated with longevity or business aging in local inventories?**
-   * *Status:* Partly answered. The NEI business age proxy offers insights into establishment duration, though historical coverage varies.
-7. **What do provincial and national benchmarks reveal about business owner retirement intentions and succession planning?**
-   * *Status:* Fully answered using external benchmarks. Statistics Canada succession tables and CFIB survey data provide macro-level transition timelines and transfer methods.
-8. **Can local business turnover and continuation proxies be established from administrative records?**
-   * *Status:* Partly answered. Operational proxies derived from multi-year inventory matching indicate persistence, but do not capture ownership changes.
-9. **What are the primary structural data gaps when attempting to measure local business succession risk?**
-   * *Status:* Fully answered. The report explicitly documents that no public source links local business identifiers directly to owner age, retirement intent, or named successors.
-10. **What actionable insights can regional economic development agencies draw from these combined datasets?**
-    * *Status:* Fully answered. The synthesis establishes a framework for targeting business retention and succession support programs without overstating unobserved variables.
+Terms used in this report:
+
+- **NAICS** (the North American Industry Classification System) groups businesses into industry sectors.
+- **Size band** groups businesses by number of employees.
+- **Proxy** is an indirect measure of something the data do not measure directly.
+- **Benchmark** is a figure for a wider area, such as Ontario or Canada, used for comparison. It is not a Niagara result.
+
+## 1.2 Why Niagara
+
+Niagara Region has 12 local municipalities, so the analysis can look at differences between places. The 12 are Fort Erie, Grimsby, Lincoln, Niagara Falls, Niagara-on-the-Lake, Pelham, Port Colborne, St. Catharines, Thorold, Wainfleet, Welland and West Lincoln.
+
+Small businesses dominate the region. Canadian Business Counts records 14,395 employer businesses in Niagara (January 2026), and 98.1% of them have between 1 and 99 employees (`observed_niagara`). In the Niagara Employment Inventory, retail trade, accommodation and food services, and other services together make up 51.1% of operating businesses (2025, `observed_niagara`).
+
+The challenge brief also notes that Niagara Region added succession-planning questions to its 2026 inventory. Those responses are not part of the public data used in this report.
+
+## 1.3 Core research question
+
+> "Which parts of Niagara's small-business economy are most exposed to owner-succession risk over the next 5–10 years, how many businesses and jobs could potentially be affected, where is the risk concentrated by sector and municipality, and what can government and private-sector stakeholders do about it?"
+
+## 1.4 Research questions
+
+The core question is broken into ten smaller questions. Under each, we say how far this report answers it. Several questions cannot be answered yet, because no public source measures succession in Niagara. The forecasting model (4.5) and the local-economy impact analysis (4.7) are not finished.
+
+1. **How is Niagara's small-business population distributed across sectors and municipalities?**
+   *Answered, with a caution.* Two sources count Niagara businesses and they count different things. See section 04.
+
+2. **What historical patterns exist in business entries and exits?**
+   *Partly answered.* Entry and exit rates exist for Ontario only (Ontario benchmark, not a Niagara result). Niagara and municipal entry and exit are not measured.
+
+3. **What available indicators or proxies can help measure succession exposure?**
+   *Partly answered.* The data layer holds proxies such as business age, inventory turnover and estimated jobs. None of them measures succession. See section 05.
+
+4. **Which sectors appear most exposed to succession risk?**
+   *Not yet answered.* The data layer has no risk scores. This needs the model (4.5).
+
+5. **Which municipalities appear most exposed to succession risk?**
+   *Not yet answered.* Same reason as question 4.
+
+6. **How many businesses could potentially be affected over the next 5 to 10 years?**
+   *Not yet answered.* This needs the model (4.5) and the impact analysis (4.7).
+
+7. **How many jobs could potentially be exposed?**
+   *Not yet answered.* The report gives estimated jobs from size bands (a proxy), not jobs exposed to succession.
+
+8. **To what extent can the available data distinguish succession-related risk from ordinary business failure?**
+   *Answered.* Not at all at Niagara level. No source records why a business closed. See section 06.
+
+9. **What could estimated succession risk mean for Niagara's local economy?**
+   *Not yet answered.* This needs the impact analysis (4.7).
+
+10. **What evidence-based actions could government and private-sector stakeholders consider?**
+    *Partly answered.* Recommendations about data collection rest on the findings now. Recommendations about targeting wait for 4.5 and 4.7. See section 07.
 
 ## 1.5 Scope
-* **Geography:** Niagara Region, encompassing all 12 lower-tier municipalities.
-* **Level of Analysis:** Aggregate municipal, sector, and size-band level.
-* **Planning Horizon:** A 5 to 10-year strategic horizon reflecting immediate and medium-term owner retirement waves.
 
-## 1.6 Out of Scope
-To maintain methodological integrity, the following items are strictly excluded from this report:
-* No individual owner profiles or personal identifying information.
-* No named business predictions or forecasts of specific commercial failures.
-* No financial, legal, or transactional sale advice for individual business owners.
+- **Geography:** Niagara Region, Ontario, Canada, and its 12 municipalities where the data allow.
+- **Level:** aggregate only (municipality, sector and size band).
+- **Horizon:** the next 5 to 10 years.
+
+## 1.6 Out of scope
+
+- No profiles of individual business owners, and no identification of owners who may retire.
+- No prediction that a named business will close.
+- No advice to any individual or identifiable business, and no brokering of sales.
+- No conclusions that the available evidence does not support.
+
+## Number trace
+
+| Number in text | Value | Layer file | Column or measure | Evidence label | Source and period |
+|---|---|---|---|---|---|
+| Niagara municipalities | 12 | `cbc_municipality_sector.csv` | distinct `geography` values at municipality level | `observed_niagara` | Statistics Canada 33-10-1176-01, January 2026 |
+| CBC employer businesses | 14,395 | `cbc_municipality_sector.csv` | `business_count`, municipalities summed | `observed_niagara` | Statistics Canada 33-10-1176-01, January 2026 |
+| Share with 1 to 99 employees | 98.1% | `cbc_municipality_sector.csv` | `small_business_share_1_99` | `observed_niagara` | Statistics Canada 33-10-1176-01, January 2026 |
+| Top three sectors, share of NEI businesses | 51.1% | `core_municipality_sector.csv` | `top3_sector_share_pct`, Niagara row | `observed_niagara` | NEI, 2025 |
+| Forecast horizon | 5 to 10 years | not a layer value | `README.md`, scope | not applicable | Project scope |
+| Number of research questions | 10 | not a layer value | `README.md`, research questions | not applicable | Project documentation |
