@@ -36,7 +36,7 @@ The CBC reference period is January 2026, as recorded in the table metadata. The
 
 **Business succession statistics.** Statistics Canada survey estimates for Ontario businesses, including intentions to sell or transfer. They can show Ontario patterns. They cannot show what Niagara owners plan, and some values are suppressed, not available or flagged for caution.
 
-**Succession Tsunami (CFIB).** A national survey report by CFIB. It can give national context on succession planning. It is not a Niagara or Ontario result, and it does not come with a stated sampling design for Niagara.
+**Succession Tsunami (CFIB).** A national survey report by CFIB. It can give national context on succession planning. It is not a Niagara or Ontario result.
 
 ## 2.4 Evidence labels
 
