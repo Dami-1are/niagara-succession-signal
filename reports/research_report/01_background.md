@@ -29,7 +29,9 @@ The challenge brief also notes that Niagara Region added succession-planning que
 
 ## 1.3 Core research question
 
-> "Which parts of Niagara's small-business economy are most exposed to owner-succession risk over the next 5–10 years, how many businesses and jobs could potentially be affected, where is the risk concentrated by sector and municipality, and what can government and private-sector stakeholders do about it?"
+> "Which parts of the Niagara small-business economy are most exposed to owner-succession risk over the next 5–10 years; how many businesses and jobs does that represent; where is the risk concentrated by sector and municipality; and what specific, evidence-based actions should government and the private sector take to prevent avoidable closures?"
+
+Source: DataraFlow Founder Challenge 2026, brief section 2.2.
 
 ## 1.4 Research questions
 
@@ -57,7 +59,7 @@ The core question is broken into ten smaller questions. Under each, we say how f
    *Not yet answered.* The report gives estimated jobs from size bands (a proxy), not jobs exposed to succession.
 
 8. **To what extent can the available data distinguish succession-related risk from ordinary business failure?**
-   *Answered.* Not at all at Niagara level. No source records why a business closed. See section 06.
+*Answered: it cannot.* No source records why a Niagara business closed, so the data cannot separate the two. See section 06.
 
 9. **What could estimated succession risk mean for Niagara's local economy?**
    *Not yet answered.* This needs the impact analysis (4.7).
