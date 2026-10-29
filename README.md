@@ -68,7 +68,9 @@ This project therefore seeks to understand succession-related closure risk separ
 
 # Core Research Question
 
-> **Which parts of Niagara's small-business economy are most exposed to owner-succession risk over the next 5–10 years, how many businesses and jobs could potentially be affected, where is the risk concentrated by sector and municipality, and what can government and private-sector stakeholders do about it?**
+> **Which parts of the Niagara small-business economy are most exposed to owner-succession risk over the next 5–10 years; how many businesses and jobs does that represent; where is the risk concentrated by sector and municipality; and what specific, evidence-based actions should government and the private sector take to prevent avoidable closures?**
+
+Source: DataraFlow Founder Challenge 2026, brief section 2.2.
 
 ### Project Decision Rule
 
@@ -307,6 +309,8 @@ Week 5 completed **Exploratory Data Analysis** on the cleaned datasets, respecti
 
 Week 6 built and submitted the **Aggregated Analytical Data Layer** (Deliverable 4.1) in `data/processed/layer/`. It can be rebuilt from the repository with `python src/build_data_layer.py`. See `LAYER_RELEASE_NOTES.md` for contents, checks and known gaps.
 
+Week 7 is writing the **Research Report** (Deliverable 4.2) in `reports/research_report/`, section by section, following `REPORT_STANDARDS.md` and `OUTLINE.md`.
+
 ---
 
 # Repository Structure
@@ -350,7 +354,7 @@ niagara-succession-signal/
 ├── visuals/
 │
 ├── reports/
-│   ├── research_report/
+│   ├── research_report/        <- Deliverable 4.2 (sections 00 to 07, standards, outline)
 │   ├── succession_playbook/
 │   ├── remediation_report/
 │   ├── figures/
@@ -783,6 +787,8 @@ The final research report will bring together:
 
 Important claims should be traceable to either our analysis or a clearly identified source.
 
+**Status:** In progress (Week 7). The report is written section by section in `reports/research_report/`. The standards (`REPORT_STANDARDS.md`), outline (`OUTLINE.md`) and section template are merged. See the Week 7 status below.
+
 ---
 
 ## 4.3 — Infographics & Visual Assets
@@ -1085,6 +1091,12 @@ Week 4 cleaned, validated and documented the audited datasets while keeping the 
 
 The layer was built, deleted and rebuilt from scratch with identical outputs (SHA-256 checksums), the tests and cross-table checks pass, and Deliverable 4.1 has been submitted. See `LAYER_RELEASE_NOTES.md`.
 
+### Week 7 — Research Report
+
+**IN PROGRESS**
+
+The research report (Deliverable 4.2) is written in eight parts, one issue per section. Report standards, outline and template (Issue 1) and the Niagara findings section (Issue 4) are merged. The remaining sections, and the final assembly and submission, are in progress. See `reports/research_report/OUTLINE.md`.
+
 ---
 
 ## Later Phases
@@ -1265,6 +1277,12 @@ Project documentation is maintained throughout the repository.
 - `LAYER_RELEASE_NOTES.md` — contents of Deliverable 4.1, evidence types, known gaps, checks run and rebuild steps.
 - `docs/layer_notes/` — build notes and validation report for the data layer.
 
+## Week 7 Documentation
+
+- `reports/research_report/REPORT_STANDARDS.md` — Section 6 checklist from the challenge brief, evidence labels, banned claims and project rules.
+- `reports/research_report/OUTLINE.md` — section order, word budgets, owners and style guide.
+- `reports/research_report/SECTION_TEMPLATE.md` — template for each report section.
+
 ## Meeting Documentation
 
 - `docs/MEETING_NOTES/` — records of project meetings, decisions and agreed actions.
@@ -1333,9 +1351,11 @@ may be useful indicators or contextual information, but they will not automatica
 
 **Week 6:** Complete — Aggregated Data Layer (Deliverable 4.1) submitted
 
-**Next:** Week 7 — Research Report (Deliverable 4.2)
+**Week 7:** In progress — Research Report (Deliverable 4.2)
 
-**Current Status:** In Progress — Deliverable 4.1 submitted
+**Next:** To be confirmed by the team lead
+
+**Current Status:** In Progress — Deliverable 4.2 sections being written and reviewed
 
 **Project Start:** September 2026
 
@@ -1431,6 +1451,17 @@ Week 6 joined the cleaned sources into a documented, aggregate-level data layer.
 - Ontario and Canada tables are benchmarks and are labelled `benchmark_not_niagara`.
 - There is no Niagara succession variable, no municipal entry and exit data, no exact employment (estimates come from size bands only), and no owner age for Niagara businesses.
 - The two Census raw files are not stored in the repository. Download steps are in `data/raw/DATA_SOURCES.md`.
+
+### Week 7 Progress — Research Report (Deliverable 4.2)
+
+- [x] Issue 1: report standards, outline and section template (merged)
+- [ ] Issue 2: background and data sources (`01_background.md`, `02_data_sources.md`)
+- [ ] Issue 3: methods and reproducibility (`03_methods.md`)
+- [x] Issue 4: findings, Niagara business landscape (`04_findings_niagara.md`, merged)
+- [ ] Issue 5: findings, succession context and benchmarks (`05_findings_succession_context.md`)
+- [ ] Issue 6: limitations, known gaps and uncertainty (`06_limitations.md`)
+- [ ] Issue 7: recommendations and conclusion, draft (`07_recommendations.md`)
+- [ ] Issue 8: assembly, executive summary, references, declaration and submission
 
 ---
 
