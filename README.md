@@ -1455,10 +1455,10 @@ Week 6 joined the cleaned sources into a documented, aggregate-level data layer.
 ### Week 7 Progress — Research Report (Deliverable 4.2)
 
 - [x] Issue 1: report standards, outline and section template (merged)
-- [ ] Issue 2: background and data sources (`01_background.md`, `02_data_sources.md`)
+- [x] Issue 2: background and data sources (`01_background.md`, `02_data_sources.md`, merged))
 - [ ] Issue 3: methods and reproducibility (`03_methods.md`)
 - [x] Issue 4: findings, Niagara business landscape (`04_findings_niagara.md`, merged)
-- [ ] Issue 5: findings, succession context and benchmarks (`05_findings_succession_context.md`)
+- [x] Issue 5: findings, succession context and benchmarks (`05_findings_succession_context.md`, merged)
 - [ ] Issue 6: limitations, known gaps and uncertainty (`06_limitations.md`)
 - [ ] Issue 7: recommendations and conclusion, draft (`07_recommendations.md`)
 - [ ] Issue 8: assembly, executive summary, references, declaration and submission
