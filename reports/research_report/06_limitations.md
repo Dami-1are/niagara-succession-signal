@@ -2,7 +2,7 @@
 
 **Author:** Precious Ubanwa  
 **Date:** 2026-10-28  
-**Status:** Draft for review
+**Status:** in review
 
 ## 1. Purpose and overall limitation
 
@@ -11,9 +11,11 @@ This section explains what the Niagara Succession Signal data can and cannot est
 Four important gaps remain:
 
 1. There is no confirmed direct Niagara measure of owners’ retirement intentions, succession plans or successor availability in the current data layer.
-2. There is no complete municipality-level record of business entries and exits that establishes why a business left the market.
-3. Exact employment is not available for every business in the Niagara Employment Inventory (NEI); employment estimates derived from size bands are proxies.
+2. There are no municipal entry and exit data. Entry and exit rates exist only for Ontario, and no source says why a business left.
+3. Exact employment is not available for Niagara businesses. Jobs are estimated from size bands (low, midpoint and high) and are proxies.
 4. Population age and business age do not establish the age of a business owner.
+
+Terms used in this section: a value is suppressed when Statistics Canada withholds it as too unreliable to publish; a quality flag is Statistics Canada's letter grade for an estimate (E means use with caution); random rounding means Statistics Canada randomly rounds counts, so sums can differ slightly from published totals; a proxy is an indirect measure of something the data do not measure directly.
 
 These gaps limit the conclusions that can be drawn. The findings should be interpreted as descriptive evidence and context, not as a prediction of succession risk for an individual business or municipality.
 
@@ -79,7 +81,7 @@ These measures may help describe demographic and business context. They cannot e
 
 The NEI records **9,759 operating businesses (2025)**. CBC records **14,395 employer businesses (January 2026)**. These are different sources, populations and reference periods. The figures must not be added, averaged or subtracted to produce a combined business count.
 
-The CBC cube title refers to June 2026, while the downloaded data and metadata support January 2026 as the reference period. This discrepancy remains a documentation issue. CBC should be treated as a single-period snapshot, not a time series.
+The CBC reference period is January 2026, as recorded in the table metadata. The table title reads June 2026. Statistics Canada advises against using these data as a time series, and this report treats CBC as a single-period snapshot.
 
 The two sources can be compared cautiously to identify differences in their reported coverage. A difference between counts does not, by itself, prove that one source is incorrect or that the business population has grown or declined.
 
@@ -99,19 +101,25 @@ Business-age summaries therefore describe only the records for which a usable op
 
 **Source:** `docs/layer_notes/nei_aggregate_notes.md`.
 
+### 3.4 Coverage and classification of the Niagara counts
+
+The data layer uses NEI for 2022 to 2025, and the core table uses 2025 only. Earlier NEI years (2016 to 2019) are not included. A record marked closed or vacant in the NEI is not necessarily a closure. In 2025, 661 NEI records have no size band, so they cannot be placed in a size group. In CBC, 772 employer businesses are unclassified by sector. Of the 245 municipality-by-sector cells, 82 are flagged `cbc_much_higher` and 7 `nei_much_higher`. These flags describe differences between two sources, not errors in either.
+
+**Sources:** `core_municipality_sector.csv`, `core_reconciliation_summary.csv`, `nei_municipality_sector.csv`.
+
 ## 4. Limitations of context and benchmark data
 
 ### 4.1 Census population age
 
 The reported **23.3%** of Niagara’s population aged 65 or older refers to the **2021 Census** population. It is demographic context, not a measure of the age of business owners. Census age data also reflects its reference period and should not automatically be treated as representative of conditions in 2026.
 
-**Source:** `context_*.csv` and `docs/layer_notes/census_context_notes.md`; confirm the exact table and measure when citing the figure in the final report.
+**Source:** `context_census_age_municipality.csv`, measure `share_65_plus`, Niagara census division (Statistics Canada 98-10-0022-01, 2021).
 
 ### 4.2 Census self-employment
 
 The self-employment data comes from the **2021 Census 25% sample** and is reported for the Niagara Census Division. Census estimates may be randomly rounded. Self-employment is not equivalent to business ownership, and these data do not directly identify succession intentions.
 
-The source notes identify **41 of 180** sector-by-age cells as unavailable. Unavailable values must remain distinct from zero. The published totals also do not reconcile exactly: the all-industry total is **29,050**, the age-group cells sum to **29,055**, and the sector cells sum to **29,025**. The reason for these differences has not been confirmed; the figures should not be silently adjusted to force agreement.
+**41 of the table's 189** cells are not available, all of them in sector rows, and Public administration has no value in any age group. Unavailable values are not zero. The published sector cells add up to **29,025**, which is **30** fewer than the all-industries total of **29,055**. The source does not state the cause, and random rounding is one possible explanation. The figures are not adjusted to force agreement.
 
 **Source:** `docs/layer_notes/census_context_notes.md` and the relevant Census context layer files.
 
@@ -119,7 +127,7 @@ The source notes identify **41 of 180** sector-by-age cells as unavailable. Unav
 
 Ontario business-dynamics estimates describe provincial patterns, not Niagara-specific business exits. An exit does not establish that succession was the reason.
 
-The Ontario succession benchmark includes **367** records carrying quality flag `E`, which the layer dictionary identifies as requiring caution. These results should not be presented as precise local estimates. Canadian Federation of Independent Business (CFIB) evidence is national context, not a Niagara or Ontario result. Where survey responses allow more than one answer, percentages may not represent mutually exclusive groups.
+The Ontario succession benchmark includes **367** records carrying quality flag `E`, which the layer dictionary identifies as requiring caution. These results should not be presented as precise local estimates. Canadian Federation of Independent Business (CFIB) evidence is national context, not a Niagara or Ontario result. The CFIB report is a survey of 2,479 small-business owners, and where answers allow more than one choice, percentages are not mutually exclusive. The Ontario entry and exit source does not cover four sectors (utilities, educational services, health care and social assistance, and public administration) and uses the 2012 edition of NAICS. In the Ontario succession table, 592 of 3,332 rows are suppressed and 498 are not available. They are left empty and not set to zero.
 
 **Sources:** `benchmark_*.csv`, `docs/layer_notes/succession_benchmark_notes.md` and `docs/LAYER_DATA_DICTIONARY.md`.
 
@@ -133,7 +141,7 @@ The project maps source industry classifications and business-size categories in
 - **Absent rows:** A missing municipality-sector combination does not automatically mean that no businesses exist.
 - **Proxy interpretation:** Population age, self-employment, business age and inventory changes are indirect measures. None is a direct measure of succession risk.
 - **Validation:** The layer validation run recorded **190 tests passed, 5 skipped and no failures** on 2026-10-25. These checks support structural and consistency testing; they do not independently prove that every source value is accurate or that every interpretation is correct.
-- **Licensing:** The NEI licence and redistribution terms remain to be confirmed. Public availability should not be assumed to mean unrestricted permission to redistribute the data.
+- **Licensing:** The NEI is published under the Open Government Licence 2.0 - Niagara Region (confirmed 2026-10-18, see `references/DATA_LICENSES.md`). The licence does not cover personal information, and the project publishes aggregated results only. Statistics Canada data are used under the Statistics Canada Open Licence, and the CFIB report carries no separate licence text (CFIB website terms apply by analogy).
 
 **Sources:** `LAYER_RELEASE_NOTES.md`, `docs/layer_notes/validation_report.md`, `docs/WEEK_6_LAYER_SPEC.md`, `references/DATA_LICENSES.md` and the relevant layer notes.
 
@@ -188,22 +196,23 @@ The following mappings connect limitations in this report to the existing `RISK_
 
 ## 9. Number trace
 
-| Figure or claim | Source / measure | Interpretation |
-|---|---|---|
-| 9,759 operating businesses (2025) | `nei_municipality_sector.csv`, business count | NEI inventory count |
-| 14,395 employer businesses (January 2026) | `cbc_municipality_sector.csv`, `business_count`; Statistics Canada table 33-10-1176-01 | CBC snapshot; different population from NEI |
-| 245 municipality-sector cells | `core_municipality_sector.csv` | Comparison coverage |
-| Fewer than 10 businesses | `docs/layer_notes/core_table_notes.md` | Small-cell interpretation rule |
-| 8,414 of 39,508 records without usable opening year | `docs/layer_notes/nei_aggregate_notes.md` | Missing opening-year information |
-| 13 implausible opening-year values | `docs/layer_notes/nei_aggregate_notes.md` | Treated as missing |
-| 23.3% aged 65 or older (2021) | Census context layer; exact table and measure to verify | Population context, not owner age |
-| 2021 Census 25% sample | `docs/layer_notes/census_context_notes.md` | Self-employment data context |
-| 41 of 180 sector-by-age cells unavailable | `docs/layer_notes/census_context_notes.md` | Unavailable is not zero |
-| 29,050 all-industry total | `docs/layer_notes/census_context_notes.md` | Published Census roll-up |
-| 29,055 sum of age-group cells | `docs/layer_notes/census_context_notes.md` | Roll-up discrepancy |
-| 29,025 sum of sector cells | `docs/layer_notes/census_context_notes.md` | Roll-up discrepancy |
-| 367 records with quality flag `E` | `docs/layer_notes/succession_benchmark_notes.md`; succession benchmark layer | Use with caution |
-| 500+ employees | `docs/WEEK_6_LAYER_SPEC.md` and size-band crosswalk | Open-ended size band |
-| 190 passed, 5 skipped, no failures (2026-10-25) | `docs/layer_notes/validation_report.md` | Validation results, not independent source verification |
-| CBC title says June 2026; metadata supports January 2026 | CBC source metadata and `RISK_REGISTER.md`, R20 | Unresolved title/period discrepancy |
-
+| Number in text | Value | Layer file | Column or measure | Evidence label | Source and period |
+|---|---|---|---|---|---|
+| NEI operating businesses | 9,759 | nei_municipality_sector.csv | operating_businesses, 2025, summed | observed_niagara | NEI, 2025 |
+| CBC employer businesses | 14,395 | cbc_municipality_sector.csv | business_count, municipalities summed | observed_niagara | Statistics Canada 33-10-1176-01, January 2026 |
+| Municipality-by-sector cells | 245 | core_municipality_sector.csv | municipality rows | observed_niagara | NEI 2025; CBC January 2026 |
+| Cells flagged cbc_much_higher; nei_much_higher | 82; 7 | core_municipality_sector.csv | gap_flag | observed_niagara | NEI 2025; CBC January 2026 |
+| Small-cell threshold | 10 | core_municipality_sector.csv | small_count flag | observed_niagara | NEI 2025; CBC January 2026 |
+| NEI records without a size band | 661 | core_reconciliation_summary.csv | nei_count_no_size_band | observed_niagara | NEI, 2025 |
+| Unclassified CBC businesses | 772 | core_municipality_sector.csv | cross_check_count, UNCLASSIFIED | observed_niagara | CBC, January 2026 |
+| NEI operating records without a usable opening year; total; implausible values | 8,414; 39,508; 13 | nei_business_age_proxy.csv (build output of src/build_nei_aggregate.py) | opening_year checks | proxy | NEI, 2022 to 2025 |
+| Share of residents aged 65 or over | 23.3% | context_census_age_municipality.csv | share_65_plus, niagara_cd | context | Statistics Canada Census 98-10-0022-01, 2021 |
+| Census sample | 25% | context_selfemployment_niagara.csv | source text | context | Statistics Canada Census 98-10-0592-01, 2021 |
+| Cells not available; cells in table | 41; 189 | context_selfemployment_niagara.csv | value_status = not_available | context | Statistics Canada Census 98-10-0592-01, 2021 |
+| Sector-cell sum; all-industries total; difference | 29,025; 29,055; 30 | context_selfemployment_niagara.csv | value, summed (calculated) | context | Statistics Canada Census 98-10-0592-01, 2021 |
+| Ontario succession rows; flag E; suppressed; not available | 3,332; 367; 592; 498 | benchmark_ontario_succession.csv | all rows; quality_flag; value_status | benchmark_not_niagara | Statistics Canada 33-10-1196-01 to 1199-01, Ontario, 2026 |
+| CFIB owners surveyed | 2,479 | benchmark_canada_cfib.csv | population | benchmark_not_niagara | CFIB Succession Tsunami (2022) |
+| Sectors absent from Ontario entry and exit source | four | benchmark_ontario_dynamics_sector.csv | naics_sector_code (calculated) | benchmark_not_niagara | Statistics Canada 33-10-0087-01, Ontario, 2012 to 2023 |
+| Open-ended size band | 500+ | crosswalk_size_band.csv | size_band | observed_niagara | Layer crosswalk |
+| Tests passed; skipped; failed | 190; 5; 0 | not a layer table (tests/test_data_layer.py) | pytest result, 2026-10-25 | not applicable | LAYER_RELEASE_NOTES.md |
+| CBC reference period; title period | January 2026; June 2026 | cbc_municipality_sector.csv | ref_period | observed_niagara | Statistics Canada 33-10-1176-01 metadata |
