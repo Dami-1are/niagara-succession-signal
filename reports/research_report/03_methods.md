@@ -2,7 +2,7 @@
 
 **Author:** Pesilade Lucky
 **Date:** 2026-10-29
-**Status:** draft
+**Status:** in review
 
 ## Purpose
 
@@ -20,26 +20,26 @@ Raw files in `data/raw/` are never edited. Cleaning writes separate files to `da
 
 ### Pipeline
 
-Raw files in `data/raw/` → cleaning notebooks → `data/interim/` and `data/processed/statcan|cfib/` → 8 build steps → `data/processed/layer/`. `src/build_data_layer.py` runs the 8 scripts in this order and stops at the first failure. **TO CONFIRM: step 5 is described from its methods note; the committed script has not been read.**
+Raw files in `data/raw/` → cleaning notebooks → `data/interim/` and `data/processed/statcan|cfib/` → 8 build steps → `data/processed/layer/`. `src/build_data_layer.py` runs the 8 scripts in this order and stops at the first failure.
 
 1. **Sector crosswalk.** `build_sector_crosswalk.py` writes `crosswalk_naics_sector.csv`. A *crosswalk* is a lookup table that maps each source's own category names onto a standard list, here the 20 two-digit sectors of NAICS (the North American Industry Classification System) plus `UNCLASSIFIED`. It reads `naics_sector_list.csv` and the 5 cleaned source files described under Key decisions.
 2. **Size-band crosswalk.** `build_size_crosswalk.py` writes `crosswalk_size_band.csv`, which aligns the size bands used by the sources. It reads the cleaned NEI, CBC, StatCan succession and Business Dynamics firm-size files.
 3. **NEI aggregates.** `build_nei_aggregate.py` reads `nei_cleaned_deidentified.csv` (98,065 NEI records, survey years 2016-2019 and 2022-2025, observed_niagara) and both crosswalks, and writes `nei_municipality_sector.csv`, `nei_business_age_proxy.csv` and `nei_turnover_proxy.csv`.
 4. **Canadian Business Counts (CBC) aggregate.** `build_cbc_aggregate.py` reads `canadian_business_counts_niagara_cleaned.csv` (10,462 rows, Statistics Canada 33-10-1176-01, 2026-01, observed_niagara) and both crosswalks, and writes `cbc_municipality_sector.csv`.
-5. **Business Dynamics benchmark.** `build_dynamics_benchmark.py` reads 2 cleaned Business Dynamics files and both crosswalks, and writes `benchmark_ontario_dynamics_sector.csv` and `benchmark_ontario_dynamics_size.csv`. These are Ontario benchmarks, not Niagara results. The script keeps 2012-2023, the years of a single NAICS edition, and only the non-overlapping size groups.
+5. **Business Dynamics benchmark.** `build_dynamics_benchmark.py` reads 2 cleaned Business Dynamics files and both crosswalks, and writes `benchmark_ontario_dynamics_sector.csv` and `benchmark_ontario_dynamics_size.csv`. These are Ontario benchmarks, not Niagara results. The script keeps 2012-2023, the years of a single NAICS edition, and only the non-overlapping size groups. Rates are derived as a count divided by the average number of active businesses in the previous and the current year, and the build stops if a derived rate differs from Statistics Canada's published rate by more than 0.1 percentage points.
 6. **Census context.** `build_census_context.py` reads 2 cleaned Census files in `data/interim/` and the sector crosswalk, and writes `context_census_age_municipality.csv` and `context_selfemployment_niagara.csv`. These are context: population age is not owner age, and self-employment is not business ownership.
 7. **Succession benchmarks.** `build_succession_benchmarks.py` reads 4 cleaned Ontario StatCan tables (33-10-1196 to 1199), the 13-row `data/processed/cfib/cfib_succession_evidence_structured.csv` and both crosswalks, and writes `benchmark_ontario_succession.csv`, `benchmark_canada_cfib.csv` and `proxy_register.csv`. These are Ontario and Canada benchmarks, not Niagara results.
 8. **Core table.** `build_core_table.py` reads `nei_municipality_sector.csv` (2025) and `cbc_municipality_sector.csv` (2026-01) and writes `core_municipality_sector.csv`, `core_municipality_sector_size_band.csv` and `core_reconciliation_summary.csv`. Its assertions stop the build if counts are lost, keys repeat or shares do not sum to 100.
 
-The steps write 16 files (2 + 3 + 1 + 2 + 2 + 3 + 3). With `naics_sector_list.csv` that makes 17.
+The steps write 16 files (1 + 1 + 3 + 1 + 2 + 2 + 3 + 3). With `naics_sector_list.csv` that makes 17.
 
 ### Key decisions
 
-**Sector crosswalk.** Five sources label industries differently, so each has its own rule. For NEI the build reads only the NAICS code (`primary_naics`), never the sector text, and maps its first two digits to a sector: `42` to `41`, `92` and `93` to `91`, and blank or invalid codes to `UNCLASSIFIED` (58 of 98,065 NEI records). CBC uses sector-level rows only. Business Dynamics uses the 2012 NAICS edition. Census self-employment labels roll up by the first two digits of their NAICS 2017 code. StatCan succession tables use the code in square brackets. A shared list lets every table join on the same sector codes. **TO CONFIRM: why the code, not the text, decides.**
+**Sector crosswalk.** Five sources label industries differently, so each has its own rule. For NEI the build maps the first two digits of the NAICS code (`primary_naics`) to a sector: `42` to `41`, `92` and `93` to `91`, and blank or invalid codes to `UNCLASSIFIED` (58 of 98,065 NEI records). CBC uses sector-level rows only. Business Dynamics uses the 2012 NAICS edition. Census self-employment labels roll up by the first two digits of their NAICS 2017 code. StatCan succession tables use the code in square brackets. A shared list lets every table join on the same sector codes.
 
 **Size-band crosswalk.** The layer uses the bands `1-4`, `5-99`, `100-499`, `500+` and `no_size_band`. NEI size labels and CBC's 8 employee bands map onto them. The StatCan succession groups (1-4, 5-19, 20-99, 100+) and the Business Dynamics groups (under 5, 5-19, 20-49, 50+) have boundaries that cut across the standard bands, so they are not forced into them: they carry `size_band = not_comparable`, with the original name in `size_band_detail`.
 
-**NEI selection.** The build keeps survey years 2022 to 2025. 2016 to 2019 (45,281 NEI records) are removed because the build issue made them optional; the `YEARS` list in `build_nei_aggregate.py` is the only place to change this (**TO CONFIRM: any further reason**). Records flagged as conflicting IDs (276) are removed and repeated IDs (2) are dropped. "Permanently closed or vacant" records are not counted as businesses. They are counted separately, because an empty premises is not an operating business and a closed or vacant record is not necessarily a closure.
+**NEI selection.** The build keeps survey years 2022 to 2025. 2016 to 2019 (45,281 NEI records) are removed because the build issue made them optional; the `YEARS` list in `build_nei_aggregate.py` is the only place to change this. Records flagged as conflicting IDs (276) are removed and repeated IDs (2) are dropped. "Permanently closed or vacant" records are not counted as businesses. They are counted separately, because an empty premises is not an operating business and a closed or vacant record is not necessarily a closure.
 
 **CBC rules.** Only sector-level rows are kept (1,052 of 10,462). Subsector (3,189), industry-group (5,778), aggregate (202) and "total, with employees" (241) rows are excluded because they subdivide or repeat the sector rows, and adding them would count a business more than once. They are used only as control totals, which matched.
 
@@ -47,7 +47,7 @@ The steps write 16 files (2 + 3 + 1 + 2 + 2 + 3 + 3). With `naics_sector_list.cs
 
 **Reference-count rule.** In the core table `reference_count` is the NEI operating count (all records, including those with no size band) and `cross_check_count` is the CBC count. They are never added or averaged, because they count different populations. When NEI has no record, the reference count stays empty and does not fall back to CBC. NEI is the reference because it covers all sizes and gives municipal detail.
 
-**Employment estimate.** Neither source reports exact job counts, so employment is a range (`jobs_low`, `jobs_mid`, `jobs_high`) computed from CBC size bands: each band's minimum, midpoint and maximum times its business count. The open-ended 500+ band uses 500 for `jobs_low`, `jobs_mid` and `jobs_high` and is flagged. The range covers employer businesses only and is a proxy: it is estimated from size bands, not observed employment.
+**Employment estimate.** Neither source reports exact job counts, so employment is a range (`jobs_low`, `jobs_mid`, `jobs_high`) computed from CBC size bands: each band's minimum, midpoint and maximum times its business count. The open-ended 500+ band uses 500 for `jobs_low`, `jobs_mid` and `jobs_high` and is flagged. The range covers employer businesses only and is a proxy: it is estimated from size bands, not observed employment. The band limits are written into `build_core_table.py` (copied from `crosswalk_size_band.csv`), so a change to the crosswalk needs a matching change there.
 
 ### Evidence labels
 
@@ -80,9 +80,9 @@ python src/check_totals.py
 python src/check_spot.py
 ```
 
-Expected result: the build ends with "BUILD COMPLETE: 8 steps", all checks pass, and `git status` shows no changes under `data/processed/layer/`. **TO CONFIRM by the fresh-eyes test.**
+Expected result: the build ends with "BUILD COMPLETE: 8 steps", all checks pass, and `git status` shows no changes under `data/processed/layer/`. This was the result of the clean-room rebuild described under Validation, run in the working copy of the repository.
 
-The Census raw files `98100022.csv` and `9810059201_databaseLoadingData.csv` are not in the repository. They are needed only to regenerate the Census files in `data/interim/`; the committed interim files are enough to run the build. To regenerate, download table 98-10-0022-01 as `data/raw/98100022.csv` and table 98-10-0592-01 (database-loading CSV format) as `data/raw/9810059201_databaseLoadingData.csv`, using the links in `data/raw/DATA_SOURCES.md`. Do not commit either. Separately, `naics_sector_list.csv` is a hand-maintained input that no script generates, so changes to it are made and reviewed by hand (maintainer: TO CONFIRM).
+The Census raw files `98100022.csv` and `9810059201_databaseLoadingData.csv` are not in the repository. They are needed only to regenerate the Census files in `data/interim/`; the committed interim files are enough to run the build. To regenerate, download table 98-10-0022-01 as `data/raw/98100022.csv` and table 98-10-0592-01 (database-loading CSV format) as `data/raw/9810059201_databaseLoadingData.csv`, using the links in `data/raw/DATA_SOURCES.md`. Do not commit either. Separately, `naics_sector_list.csv` is a hand-maintained input that no script generates, so changes to it are made and reviewed by hand (its maintainer is an open item in `docs/LAYER_DATA_DICTIONARY.md`).
 
 ## Number trace
 
@@ -95,7 +95,7 @@ Every number in the text appears here. Build counts (files, rows, tests, version
 | Niagara municipalities | 12 | `nei_municipality_sector.csv` | `geography` (distinct values) | observed_niagara | NEI, 2022-2025 |
 | Generated files | 16 | all files except `naics_sector_list.csv` | n/a | n/a (build count) | `LAYER_RELEASE_NOTES.md` section 3 |
 | Build steps | 8 | n/a | `STEPS` in `build_data_layer.py` | n/a (build count) | `src/build_data_layer.py` |
-| Files written per step | 2, 3, 1, 2, 2, 3, 3 (sum 16) | the 16 generated files | n/a | n/a (build count) | `nei_aggregate_notes.md`, `cbc_aggregate_notes.md`, `dynamics_benchmark_notes.md`, `census_context_notes.md`, `succession_benchmark_notes.md`, `core_table_notes.md`, `LAYER_DATA_DICTIONARY.md` |
+| Files written per step | 1, 1, 3, 1, 2, 2, 3, 3 (sum 16) | the 16 generated files | n/a | n/a (build count) | `nei_aggregate_notes.md`, `cbc_aggregate_notes.md`, `dynamics_benchmark_notes.md`, `census_context_notes.md`, `succession_benchmark_notes.md`, `core_table_notes.md`, `LAYER_DATA_DICTIONARY.md` |
 | NAICS sectors in the standard list | 20 | `crosswalk_naics_sector.csv` | `naics_sector_code` | n/a (lookup) | `naics_sector_list.csv` |
 | NEI records in the input file | 98,065 | n/a (input `nei_cleaned_deidentified.csv`) | n/a | observed_niagara | NEI, Niagara Region Open Data, 2016-2019 and 2022-2025 |
 | NEI survey years kept / removed | 2022-2025 / 2016-2019 | `nei_municipality_sector.csv` | `year` | observed_niagara | `YEARS` in `build_nei_aggregate.py` |
@@ -129,6 +129,7 @@ Every number in the text appears here. Build counts (files, rows, tests, version
 | Python / pandas / numpy / pytest versions | 3.12.10 / 3.1.0 / 2.5.4 / 9.1.1 | n/a | n/a | n/a (build count) | `requirements.txt`; Python from `validation_report.md` |
 | Random seed | 42 | n/a | `SEED` in `build_data_layer.py` | n/a (build count) | `src/build_data_layer.py` |
 | Census tables to download | 98-10-0022-01, 98-10-0592-01 | n/a | n/a | context | Statistics Canada, Census 2021, `data/raw/DATA_SOURCES.md` |
+| Tolerance for derived entry and exit rates | 0.1 percentage points | benchmark_ontario_dynamics_sector.csv | `TOL_SECTOR_RATE_PP` in `build_dynamics_benchmark.py` | n/a (build count) | `src/build_dynamics_benchmark.py` |
 
 ## Self-check before opening the pull request
 
