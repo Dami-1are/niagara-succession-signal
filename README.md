@@ -1097,6 +1097,12 @@ The layer was built, deleted and rebuilt from scratch with identical outputs (SH
 
 The research report (Deliverable 4.2) is written in eight parts, one issue per section. Report standards, outline and template (Issue 1) and the Niagara findings section (Issue 4) are merged. The remaining sections, and the final assembly and submission, are in progress. See `reports/research_report/OUTLINE.md`.
 
+### Week 8 — Infographics and Graphs
+
+**IN PROGRESS**
+
+Week 8 produces the infographics (Deliverable 4.3) and the analytical graphs (Deliverable 4.4) in `visuals/`. Every figure follows `visuals/VISUAL_STANDARDS.md` and is listed in `visuals/FIGURE_REGISTER.md`. All figures rebuild from the data layer with `python src/build_figures.py`.
+
 ---
 
 ## Later Phases
