@@ -1,0 +1,25 @@
+panel,source_file,source_column,period,municipality,tile_row,tile_col,count,grey_out_under_10,panel_total,evidence_label
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Grimsby,1,1,814.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Lincoln,1,2,1110.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,St. Catharines,1,3,4021.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Niagara-on-the-Lake,1,4,1027.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,West Lincoln,2,1,544.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Pelham,2,2,686.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Thorold,2,3,683.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Niagara Falls,2,4,2725.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Wainfleet,3,1,220.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Port Colborne,3,2,499.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Welland,3,3,1256.0,False,14395.0,observed_niagara
+A,cbc_municipality_sector.csv,value (business_count),January 2026,Fort Erie,3,4,810.0,False,14395.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Grimsby,1,1,436.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Lincoln,1,2,510.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,St. Catharines,1,3,3204.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Niagara-on-the-Lake,1,4,537.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,West Lincoln,2,1,184.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Pelham,2,2,313.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Thorold,2,3,498.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Niagara Falls,2,4,2147.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Wainfleet,3,1,68.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Port Colborne,3,2,364.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Welland,3,3,916.0,False,9759.0,observed_niagara
+B,nei_municipality_sector.csv,value (operating_businesses),2025,Fort Erie,3,4,582.0,False,9759.0,observed_niagara
