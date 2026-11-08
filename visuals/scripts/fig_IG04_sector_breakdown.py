@@ -72,6 +72,17 @@ def build():
         data["is_unclassified"], "nei_count"
     ].isna().all()
 
+    # Call-outs: computed from the layer, shares of all CBC businesses.
+    classified = data[~data["is_unclassified"]]
+    top4_count = int(classified.head(4)["cbc_count"].sum())
+    top6_count = int(classified.head(6)["cbc_count"].sum())
+    top4_pct = top4_count / cbc_total * 100
+    top6_pct = top6_count / cbc_total * 100
+
+    # Checks against the values stated in Issue 4 and Section 04.
+    assert top4_count == 6582
+    assert top6_count == 9008
+
     print("\nIG04 sector data:")
     print(
         data[
@@ -85,6 +96,12 @@ def build():
             ]
         ].round(1).to_string(index=False)
     )
+    print(
+        f"\nFour largest CBC sectors: {top4_count:,} ({top4_pct:.1f}%)"
+    )
+    print(
+        f"Six largest CBC sectors: {top6_count:,} ({top6_pct:.1f}%)"
+    )
 
     # A4 portrait infographic.
     fig = new_figure("infographic")
@@ -96,10 +113,33 @@ def build():
         "NEI operating businesses: 2025 | Niagara Region",
     )
 
+    # Call-out and note box under the subtitle.
+    fig.text(
+        0.04,
+        0.845,
+        f"CBC: the four largest sectors hold {top4_count:,} of "
+        f"{cbc_total:,} businesses ({top4_pct:.1f}%); the six largest "
+        f"hold {top6_count:,} ({top6_pct:.1f}%).\n"
+        "NEI and CBC count different things. "
+        "Shares are not comparable between the two charts.",
+        fontsize=8.5,
+        color=PALETTE["text"],
+        va="bottom",
+        ha="left",
+        linespacing=1.5,
+        bbox=dict(
+            boxstyle="round,pad=0.5",
+            facecolor="#F4F7FA",
+            edgecolor=PALETTE["niagara"],
+            linewidth=0.8,
+        ),
+    )
+
     # Three aligned columns: sector names, CBC, NEI.
-    label_ax = fig.add_axes([0.04, 0.16, 0.39, 0.70])
-    cbc_ax = fig.add_axes([0.45, 0.16, 0.24, 0.70])
-    nei_ax = fig.add_axes([0.73, 0.16, 0.23, 0.70])
+    # Right edge sits at 0.92 so the NEI heading and labels are not clipped.
+    label_ax = fig.add_axes([0.03, 0.16, 0.37, 0.62])
+    cbc_ax = fig.add_axes([0.42, 0.16, 0.23, 0.62])
+    nei_ax = fig.add_axes([0.70, 0.16, 0.22, 0.62])
 
     n = len(data)
 
@@ -215,27 +255,59 @@ def build():
         caveat=(
             "NAICS = North American Industry Classification System. "
             "CBC = Canadian Business Counts; NEI = Niagara "
-            "Entrepreneurship Initiative. Different populations; "
+            "Employment Inventory. Different populations; "
             "shares are not directly comparable. "
             "Counts below 10 are not interpreted."
         ),
         evidence_label="observed_niagara",
     )
 
+    # Plotted-data CSV: every sector row plus the two call-out rows,
+    # so every number shown on the figure is recorded.
+    csv_columns = [
+        "naics_sector_code",
+        "display_sector",
+        "cbc_count",
+        "cbc_share_pct",
+        "nei_count",
+        "nei_share_pct",
+    ]
+
+    sector_csv = data[csv_columns].copy()
+    sector_csv.insert(0, "row_type", "sector")
+
+    callout_csv = pd.DataFrame(
+        [
+            {
+                "row_type": "callout",
+                "naics_sector_code": "TOP4_CBC",
+                "display_sector": "Four largest CBC sectors combined",
+                "cbc_count": float(top4_count),
+                "cbc_share_pct": top4_pct,
+                "nei_count": float("nan"),
+                "nei_share_pct": float("nan"),
+            },
+            {
+                "row_type": "callout",
+                "naics_sector_code": "TOP6_CBC",
+                "display_sector": "Six largest CBC sectors combined",
+                "cbc_count": float(top6_count),
+                "cbc_share_pct": top6_pct,
+                "nei_count": float("nan"),
+                "nei_share_pct": float("nan"),
+            },
+        ]
+    )
+
+    plotted_data = pd.concat(
+        [sector_csv, callout_csv], ignore_index=True
+    )
+
     save_figure(
         fig,
         FIG_ID,
         SLUG,
-        data[
-            [
-                "naics_sector_code",
-                "display_sector",
-                "cbc_count",
-                "cbc_share_pct",
-                "nei_count",
-                "nei_share_pct",
-            ]
-        ],
+        plotted_data,
         folder="infographics",
     )
 

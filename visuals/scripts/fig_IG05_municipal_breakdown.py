@@ -154,7 +154,7 @@ def build():
         caveat=(
             "NAICS = North American Industry Classification System. "
             "CBC = Canadian Business Counts; NEI = Niagara "
-            "Entrepreneurship Initiative. Different populations; "
+            "Employment Inventory. Different populations; "
             "counts and shares are not directly comparable."
         ),
         evidence_label="observed_niagara",
