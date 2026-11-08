@@ -1,0 +1,21 @@
+panel,metric,label,count,share_pct,denominator,reference_period,source,evidence_label
+Source totals,CBC employer businesses,CBC employer businesses,14395,,,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Source totals,NEI operating businesses,NEI operating businesses,9759,,,2025,Niagara Employment Inventory,observed_niagara
+Employee size,1-4 employees,1-4 employees,7639,53.1,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Employee size,5-99 employees,5-99 employees,6482,45.0,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Wainfleet,220,1.5,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Port Colborne,499,3.5,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,West Lincoln,544,3.8,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Thorold,683,4.7,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Pelham,686,4.8,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Fort Erie,810,5.6,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Grimsby,814,5.7,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Niagara-on-the-Lake,1027,7.1,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Lincoln,1110,7.7,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Welland,1256,8.7,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,Niagara Falls,2725,18.9,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Municipalities,CBC employer businesses,St. Catharines,4021,27.9,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Leading sectors,CBC employer businesses,Other services (except public administration),1266,8.8,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Leading sectors,CBC employer businesses,Health care and social assistance,1618,11.2,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Leading sectors,CBC employer businesses,Construction,1825,12.7,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
+Leading sectors,CBC employer businesses,Retail trade,1873,13.0,14395.0,January 2026,Statistics Canada 33-10-1176-01,observed_niagara
