@@ -318,7 +318,7 @@ def build():
         top=0.82,
         bottom=0.22,
         height_ratios=[1.05, 2.5, 1.35],
-        hspace=0.75,
+        hspace=0.9,
         wspace=0.35,
     )
 
@@ -336,7 +336,10 @@ def build():
     )
 
     total_bars = ax_totals.bar(
-        ["CBC\nJan 2026", "NEI\n2025"],
+        [
+            "CBC, Jan 2026\nBusinesses\nwith employees",
+            "NEI, 2025\nBusinesses\noperating",
+        ],
         [cbc_total, nei_total],
         color=[PALETTE["niagara"], PALETTE["proxy"]],
         width=0.58,
@@ -352,7 +355,7 @@ def build():
 
     ax_totals.set_ylim(0, max(cbc_total, nei_total) * 1.2)
     ax_totals.set_ylabel("Businesses", fontsize=8)
-    ax_totals.tick_params(axis="both", labelsize=8)
+    ax_totals.tick_params(axis="both", labelsize=7)
     ax_totals.spines[["top", "right"]].set_visible(False)
 
     # Panel 2: Employee-size bands.
@@ -387,7 +390,11 @@ def build():
         )
 
     ax_size.set_xlim(0, max(size_values) * 1.65)
-    ax_size.set_xlabel("Share of CBC employer businesses", fontsize=7)
+    ax_size.set_xlabel(
+        "Share of CBC employer businesses\n"
+        "Remainder have 100+ employees",
+        fontsize=7,
+    )
     ax_size.tick_params(axis="both", labelsize=8)
     ax_size.spines[["top", "right"]].set_visible(False)
 
@@ -464,7 +471,7 @@ def build():
     ax_sectors.tick_params(axis="x", labelsize=7)
     ax_sectors.spines[["top", "right"]].set_visible(False)
 
-    # Bottom caveat.
+    # Bottom caveat: wrapped with explicit line breaks so it stays on the page.
     fig.text(
         0.10,
         0.155,
@@ -476,18 +483,20 @@ def build():
 
     fig.text(
         0.10,
-        0.125,
-        "No Niagara succession intentions or business-owner age data. "
+        0.145,
+        "No Niagara succession data exists yet. No business-owner age data. "
+        "No reasons for business closures.\n"
         "Municipal business entry and exit data are not available here; "
         "NEI turnover is a proxy.",
         fontsize=7.5,
         color=PALETTE["muted"],
-        wrap=True,
+        va="top",
+        linespacing=1.4,
     )
 
     add_footer(
         fig,
-        f"Sources: {CBC_SOURCE}; {NEI_SOURCE}. "
+        f"{CBC_SOURCE}; {NEI_SOURCE}. "
         "Geography: Niagara Census Division and its municipalities.",
         "CBC and NEI counts describe different source populations. "
         "They must not be added, averaged or subtracted.",
@@ -515,4 +524,3 @@ def build():
 
 if __name__ == "__main__":
     build()
-
