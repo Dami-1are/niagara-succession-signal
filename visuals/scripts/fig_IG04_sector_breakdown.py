@@ -252,11 +252,11 @@ def build():
             "nei_count_sized, nei_count_no_size_band; "
             "naics_sector_list.csv: naics_sector_label."
         ),
-        caveat=(
+                caveat=(
             "NAICS = North American Industry Classification System. "
-            "CBC = Canadian Business Counts; NEI = Niagara "
-            "Employment Inventory. Different populations; "
-            "shares are not directly comparable. "
+            "CBC = Canadian Business Counts; NEI = Niagara Employment "
+            "Inventory.\n"
+            "Different populations; shares are not directly comparable. "
             "Counts below 10 are not interpreted."
         ),
         evidence_label="observed_niagara",

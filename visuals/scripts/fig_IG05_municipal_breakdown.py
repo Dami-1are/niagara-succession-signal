@@ -52,6 +52,17 @@ def build():
     assert cbc_total == 14395
     assert nei_total == 9759
     assert data["geography"].is_unique
+    
+    assert (data["nei_count"] < data["cbc_count"]).all()
+
+    callout = (
+        "St. Catharines (4,021 CBC; 3,204 NEI) and Niagara Falls "
+        "(2,725; 2,147) are the largest in both sources.\n"
+        "Wainfleet (220; 68) is the smallest.\n"
+        "NEI is lower than CBC in every municipality. They count "
+        "different things.\n"
+        "This does not show which source is right."
+    )
 
     print("\nIG05 municipal data:")
     print(data.round(1).to_string(index=False))
@@ -67,9 +78,19 @@ def build():
         "NEI operating businesses: 2025 | Niagara Region",
     )
 
-    label_ax = fig.add_axes([0.04, 0.16, 0.29, 0.70])
-    cbc_ax = fig.add_axes([0.35, 0.16, 0.29, 0.70])
-    nei_ax = fig.add_axes([0.68, 0.16, 0.28, 0.70])
+    label_ax = fig.add_axes([0.04, 0.16, 0.29, 0.60])
+    cbc_ax = fig.add_axes([0.35, 0.16, 0.29, 0.60])
+    nei_ax = fig.add_axes([0.68, 0.16, 0.28, 0.60])
+
+    fig.text(
+        0.04, 0.88,
+        callout,
+        ha="left", va="top",
+        fontsize=9,
+        color=PALETTE["text"],
+        bbox=dict(boxstyle="round,pad=0.5", facecolor="#EEF5FA",
+                  edgecolor=PALETTE["niagara"], linewidth=0.8),
+    )
 
     n = len(data)
 
@@ -152,10 +173,10 @@ def build():
             "nei_count_sized, nei_count_no_size_band."
         ),
         caveat=(
-            "NAICS = North American Industry Classification System. "
-            "CBC = Canadian Business Counts; NEI = Niagara "
-            "Employment Inventory. Different populations; "
-            "counts and shares are not directly comparable."
+            "CBC = Canadian Business Counts; NEI = Niagara Employment "
+            "Inventory.\n"
+            "Different populations; counts and shares are not directly "
+            "comparable."
         ),
         evidence_label="observed_niagara",
     )
