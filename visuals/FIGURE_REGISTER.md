@@ -6,9 +6,7 @@ Status values: `planned`, `built`, `released`, `not built, TO CONFIRM`.
 
 | ID | Title | Deliverable | Author | Evidence label | Layer file(s) and column(s) | Period | Report claim it supports | Script | Data CSV | Status | Alt text |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| IG01 | Niagara at a glance | 4.3 | Stephen Olusoji Ayankoso | observed_niagara | core_reconciliation_summary.csv; core_municipality_sector.csv; cbc_municipality_sector.csv | CBC: January 2026; NEI: 2025 | Separate CBC and NEI totals; CBC employee-size, municipality and leading-sector distributions | visuals/scripts/fig_IG01_niagara_at_a_glance.py | visuals/data/IG01_niagara_at_a_glance.csv | built | One-page infographic showing separate CBC and NEI totals, CBC size distribution, 12 municipalities and four leading sectors; notes that the sources differ and do not measure succession intentions or owner age. |
-| IG02 | Where Niagara's businesses are (map) | 4.3 | Adeleye Theophilus | observed_niagara | | | | | | planned | |
-| IG03 | Population age context | 4.3 | Adeleye Theophilus | context | | | | | | planned | |
+
 | IG04 | Sector breakdown | 4.3 | Ani Chinaecherem Emmanuella | observed_niagara | | | | | | planned | |
 | IG05 | Municipal breakdown | 4.3 | Ani Chinaecherem Emmanuella | observed_niagara | | | | | | planned | |
 | IG06 | Estimated jobs | 4.3 | Pesilade Lucky | proxy | | | | | | planned | |
