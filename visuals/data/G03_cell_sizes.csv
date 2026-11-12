@@ -1,0 +1,7 @@
+metric,value
+Total municipality-sector cells,245.0
+Available CBC cells,241.0
+CBC cells below 10,64.0
+CBC cells 10 or more,177.0
+Missing CBC cells,4.0
+Share of available CBC cells below 10 (%),26.56

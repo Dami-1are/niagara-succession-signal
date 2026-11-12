@@ -1,0 +1,6 @@
+size_band,nei_count,nei_available_cells,cbc_count,cbc_available_cells
+1-4,3550.0,186,7639.0,220
+5-99,5268.0,214,6482.0,223
+100-499,245.0,88,252.0,98
+500+,35.0,27,22.0,20
+no_size_band,661.0,146,,0

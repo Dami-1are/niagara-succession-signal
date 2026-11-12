@@ -1,0 +1,11 @@
+measure_type,display_label,record_count,share_percent
+Value availability,Available,2242,67.28691476590636
+Value availability,Suppressed,592,17.767106842737096
+Value availability,Not available,498,14.945978391356544
+Quality flag,A,930,27.911164465786314
+Quality flag,B,290,8.703481392557023
+Quality flag,C,470,14.105642256902762
+Quality flag,D,185,5.552220888355342
+Quality flag,E,367,11.014405762304921
+Quality flag,F,592,17.767106842737096
+Quality flag,..,498,14.945978391356544
