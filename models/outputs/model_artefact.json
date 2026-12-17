@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "python": "3.12.1",
+  "numpy": "2.5.5",
+  "pandas": "3.0.5",
+  "first_train_end": 2017,
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "interval_level": 0.8,
+  "min_errors": 10,
+  "alpha_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "scale_free_error": "MAPE",
+  "pandemic_years_sensitivity": [
+    2020,
+    2021
+  ],
+  "adopted_method": "B2_mean_last3",
+  "baseline_fallback": "B2_mean_last3",
+  "series_where_model_beats_baselines": 3,
+  "n_series": 17,
+  "shares": {
+    "low": 18.9,
+    "central": 47.45,
+    "high": 76.0
+  },
+  "small_bands": [
+    "1-4",
+    "5-99"
+  ],
+  "final_alpha_by_sector": {}
+}
