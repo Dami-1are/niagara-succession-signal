@@ -396,7 +396,7 @@ Potential topics include:
 
 - **Date checked:** 17 November 2026.
 
-- **Finding:** The Government of Canada confirmed in Budget 2025 that it would not proceed with the proposed increase in the capital-gains inclusion rate. The 2026 Department of Finance report confirms this decision.
+- **Finding:** Finance Canada deferred the proposed increase in the capital-gains inclusion rate on 31 January 2025. The Prime Minister's Office announced on 21 March 2025 that the Government of Canada would cancel the proposed increase (news release, source 3 below).
 
 - **CRA guidance:** Current CRA guidance reflects the existing one-half inclusion rate.
 
@@ -404,9 +404,9 @@ Potential topics include:
 
 - **Reviewer re-check (12 December 2026):** Status unchanged. The proposed increase was deferred on 31 January 2025 and reported cancelled on 21 March 2025. The CRA administers the one-half inclusion rate. No 2026 capital-gains change took effect, so the 2026 change named in the brief must not be presented as an implemented rule.
 
-- **Additional official sources:** Department of Finance Canada, news release of 31 January 2025 (deferral): https://www.canada.ca/en/department-finance/news/2025/01/government-of-canada-announces-deferral-in-implementation-of-change-to-capital-gains-inclusion-rate.html
+- **Additional official sources:** Prime Minister's Office, news release of 21 March 2025 (cancellation), source 3 below; Department of Finance Canada, news release of 31 January 2025 (deferral): https://www.canada.ca/en/department-finance/news/2025/01/government-of-canada-announces-deferral-in-implementation-of-change-to-capital-gains-inclusion-rate.html
 
-- **TO CONFIRM:** The link to the Report on Federal Tax Expenditures 2026, Part 2 (source 1 below) opens and its update date, 22 May 2026, matches this record (checked in review, 12 December 2026). The page text read in review did not reach the section describing the Budget 2025 decision, so the statement that Budget 2025 confirmed the cancellation, and the official Finance Canada statement of 21 March 2025, remain to be confirmed.
+- **Cancellation confirmed (19 December 2026):** The official statement is the Prime Minister's Office news release of 21 March 2025, "Prime Minister Carney cancels proposed capital gains tax increase" (source 3 below), which says the Government of Canada will cancel the proposed hike in the capital gains inclusion rate. The link to the Report on Federal Tax Expenditures 2026, Part 2 (source 1 below) opens and its update date, 22 May 2026, matches this record (checked in review, 12 December 2026). The Budget 2025 statement and the report's own statement of the decision have not been verified and are not relied on or cited.
 
 - **Scope:** General policy context only. Readers must obtain qualified tax advice for individual transactions.
 
@@ -423,6 +423,10 @@ Potential topics include:
 
 
 2. Canada Revenue Agency, update on the administration of the proposed capital gains taxation changes: https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2025/update-cra-administration-proposed-capital-gains-taxation-changes.html
+
+
+
+3. Prime Minister's Office, news release, 21 March 2025, "Prime Minister Carney cancels proposed capital gains tax increase": https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase
 
 
 

@@ -441,3 +441,89 @@ CFIB's *Succession Tsunami* (2022) is copyrighted material. Attribute the report
 
 - Do not include tax rates, valuation guidance or transaction-specific recommendations in this generic playbook.
 
+## 9. Row index for the playbook (added Week 10, branch `week10-playbook-draft`)
+
+This section was added so that each claim in `reports/succession_playbook/PLAYBOOK.md` can cite a stable row. Sections 1 to 8 are unchanged. IDs: `EB-` plus the section number for entries in Sections 2 and 3; `EB-CF01` to `EB-CF14` for the rows of the CFIB table in Section 4.1, in table order; `EB-5.1`, `EB-6` and `EB-8` for Sections 5, 6 and 8; `EB-F1` for statements without a verified evidence source (marked PROPOSED) and `EB-R1` for the capital-gains policy record.
+
+| Row | Source section | What the row supports | Label | Register ID | Layer file |
+|---|---|---|---|---|---|
+| EB-1 | 1 | Evidence supports a general framework; it does not identify businesses that need successors | context | F13 | - |
+| EB-2.1 | 2.1 | NEI operating businesses by municipality and sector (9,759 operating businesses, 2025; 661 records without size band) | observed_niagara | F01, F02, F04 | nei_municipality_sector.csv; core_reconciliation_summary.csv |
+| EB-2.2 | 2.2 | CBC employer businesses by municipality and sector (14,395, 2026-01) | observed_niagara | F01, F02 | cbc_municipality_sector.csv |
+| EB-2.3 | 2.3 | Business age proxy from NEI opening year | proxy | F11 | nei_business_age_proxy.csv |
+| EB-2.4 | 2.4 | NEI inventory turnover proxy (three year-pairs) | proxy | F12 | nei_turnover_proxy.csv |
+| EB-2.5 | 2.5 | Micro-business share (1-4 employees, CBC) | proxy | - | cbc_municipality_sector.csv |
+| EB-2.6 | 2.6 | Sector composition (not used in PLAYBOOK.md) | observed_niagara | F03 | nei_municipality_sector.csv; cbc_municipality_sector.csv |
+| EB-2.7 | 2.7 | Population age context (23.3% aged 65+, Census 2021) | context | F06 | context_census_age_municipality.csv |
+| EB-2.8 | 2.8 | Self-employment context (Census 2021) | context | F07 | context_selfemployment_niagara.csv |
+| EB-3.1 | 3.1 | Ontario intention to sell or transfer within 10 years (18.9%, Q3 2026) | benchmark_not_niagara | F09 | benchmark_ontario_succession.csv |
+| EB-3.2 | 3.2 | Ontario business dynamics by firm size (not used in PLAYBOOK.md) | benchmark_not_niagara | - | benchmark_ontario_dynamics_size.csv |
+| EB-3.3 | 3.3 | Ontario business dynamics by sector (not used in PLAYBOOK.md) | benchmark_not_niagara | F08 | benchmark_ontario_dynamics_sector.csv |
+| EB-3.4 | 3.4 | Ontario expectations, considerations and scenarios (Tables 33-10-1197-01 to 1199-01); no figures quoted because of quality flags | benchmark_not_niagara | - | benchmark_ontario_succession.csv |
+| EB-4.1 | 4.1 | CFIB, Succession Tsunami (2022): source, survey period, population of 2,479 owners, licence limits | benchmark_not_niagara | F10 | benchmark_canada_cfib.csv |
+| EB-CF01 | 4.1 table | Exit intention: owners planning to exit within 10 years, 76% (p. 4) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF02 | 4.1 table | Exit method: unrelated buyer(s), 49% (p. 8) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF03 | 4.1 table | Exit method: family member(s), 24% (p. 8) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF04 | 4.1 table | Exit method: employee(s), 23% (p. 8) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF05 | 4.1 table | Exit method: transfer to family by inheritance, 21% (p. 8) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF06 | 4.1 table | Exit method: wind down (close) the business, 17% (p. 8) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF07 | 4.1 table | Succession planning: formal written plan, 9% (p. 11) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF08 | 4.1 table | Succession planning: informal unwritten plan, 45% (p. 11) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF09 | 4.1 table | Succession planning: no succession plan, 46% (p. 11) | benchmark_not_niagara | F10 | benchmark_canada_cfib.csv |
+| EB-CF10 | 4.1 table | Planning by timeline: formal plan, exit within 12 months, 16% (p. 12) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF11 | 4.1 table | Planning by timeline: informal plan, exit within 12 months, 54% (p. 12) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF12 | 4.1 table | Planning by timeline: formal plan, exit in 6-10 years, 6% (p. 12) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF13 | 4.1 table | Planning by timeline: informal plan, exit in 6-10 years, 44% (p. 12) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-CF14 | 4.1 table | Succession barrier: finding a buyer or suitable successor, 54% (p. 14) | benchmark_not_niagara | - | benchmark_canada_cfib.csv |
+| EB-5.1 | 5 | 12-18 month lead-time idea: proposed brief framing, not an established finding | PROPOSED | - | - |
+| EB-6 | 6 | Evidence and reporting rules (aggregate only, small cells, no resident-age or self-employment inference, no exits as succession) | rule | - | - |
+| EB-8 | 8 | No tax rates, valuation guidance or transaction-specific recommendations in the generic playbook | rule | - | - |
+| EB-F1 | OUTLINE 2.2-2.3, 3, 4 | Generic framework statements (stages, considerations, questions). PROPOSED: no external literature has been verified, so none is used. These are not evidence. | PROPOSED | - | - |
+| EB-R1 | OUTLINE 6.1; 8 | Capital-gains verification record: Finance Canada deferral announced 31 January 2025; CRA administers the currently enacted inclusion rate (CRA tax tip, 31 January 2025); Prime Minister's Office news release of 21 March 2025 announcing cancellation of the proposed increase (confirmed 19 December 2026); review record of 12 December 2026 notes no 2026 change took effect. The Budget 2025 statement is not verified and is not relied on or cited. | context | - | - |
+
+
+## 10. Playbook use log (added Week 10)
+
+Sections of `PLAYBOOK.md` that cite each row. Checked by script: every tag in the playbook names a row in the index above, and its label matches the row's label.
+
+| Row | Cited in PLAYBOOK.md sections |
+|---|---|
+| EB-1 | 2, 2.1, 2.2, 4, 5 |
+| EB-2.1 | 2.1, 4.3 |
+| EB-2.2 | 2.1 |
+| EB-2.3 | 2.1, 4.3 |
+| EB-2.4 | 2.1 |
+| EB-2.5 | 2.1 |
+| EB-2.6 | not used |
+| EB-2.7 | 2.1 |
+| EB-2.8 | 2.1 |
+| EB-3.1 | 2.2 |
+| EB-3.2 | not used |
+| EB-3.3 | not used |
+| EB-3.4 | 2.2, 3.2 |
+| EB-4.1 | 2.2 |
+| EB-CF01 | 2.2 |
+| EB-CF02 | 3.2 |
+| EB-CF03 | 3.2 |
+| EB-CF04 | 3.2 |
+| EB-CF05 | 3.2 |
+| EB-CF06 | 3.2 |
+| EB-CF07 | 3.1 |
+| EB-CF08 | 3.1 |
+| EB-CF09 | 3.1, 4.1 |
+| EB-CF10 | 3.1, 4.1 |
+| EB-CF11 | 3.1, 4.1 |
+| EB-CF12 | 3.1 |
+| EB-CF13 | 3.1 |
+| EB-CF14 | 4.2 |
+| EB-5.1 | 3.1 |
+| EB-6 | 2.1, 4.6, 5 |
+| EB-8 | 6 |
+| EB-F1 | 2.2, 2.3, 3, 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6 |
+| EB-R1 | 6 |
+
+**Open items carried forward**
+
+- Closed 19 December 2026 (EB-R1): the cancellation of the proposed capital-gains increase is cited to the Prime Minister's Office news release of 21 March 2025. The Budget 2025 statement is not verified and is not cited.
+- PROPOSED (EB-5.1): the 12 to 18 month lead-time idea remains proposed brief framing.
+- PROPOSED (EB-F1): no external literature has been verified, so Parts Two and Three use only CFIB and Statistics Canada evidence plus generic framework statements.
