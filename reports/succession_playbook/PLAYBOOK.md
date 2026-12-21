@@ -1,6 +1,6 @@
 # Niagara Small-Business Succession and Acquisition Playbook
 
-*Deliverable 4.6 · Draft for review · 18 December 2026 · Branch `week10-playbook-draft`*
+*Deliverable 4.6 · Final review · 21 December 2026*
 
 *A generic framework. It is not advice about any identifiable business.*
 

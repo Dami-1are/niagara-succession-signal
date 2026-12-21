@@ -113,7 +113,7 @@ The NEI municipal counts and top-three sector shares provide a way to describe h
 | Niagara Falls | 2,147 | 45,800.0 | 58.97% |
 | Welland | 916 | 17,628.0 | 54.04% |
 | Fort Erie | 582 | 11,416.5 | 54.64% |
-| Niagara-on-the-Lake | 537 | 17,450.5 | 50.84% |
+| Niagara-on-the-Lake | 537 | 17,451 | 50.84% |
 | Lincoln | 510 | 16,867.0 | 47.84% |
 | Thorold | 498 | 10,646.5 | 42.97% |
 | Grimsby | 436 | 9,440.0 | 47.71% |
@@ -153,7 +153,7 @@ The estimates are derived from employee-size categories. They are not observed e
 | Measure | Estimated jobs |
 |---|---:|
 | Lower estimate | 135,599 |
-| Midpoint estimate | 212,090.5 |
+| Midpoint estimate | 212,091 |
 | Upper estimate | 288,582 |
 
 **Source:** `core_municipality_sector.csv`, sum of `jobs_low`, `jobs_mid` and `jobs_high` across Niagara municipality-sector records.
@@ -305,7 +305,7 @@ However, the available evidence does not establish which businesses will experie
 
 The analysis should therefore be used to guide further investigation, stakeholder engagement and evidence-based planning rather than to make definitive predictions about business closures or succession outcomes.
 
-## 11. Ten-number verification
+## 12. Ten-number verification
 
 The following figures were checked against the processed analytical layer.
 
@@ -318,7 +318,7 @@ The following figures were checked against the processed analytical layer.
 | 5 | NEI top-three sector concentration | 51.11% | observed_niagara |
 | 6 | CBC top-three sector concentration | 36.93% | observed_niagara |
 | 7 | Estimated jobs lower bound | 135,599 | proxy |
-| 8 | Estimated jobs midpoint | 212,090.5 | proxy |
+| 8 | Estimated jobs midpoint | 212,091 | proxy |
 | 9 | Estimated jobs upper estimate | 288,582 | proxy |
 | 10 | Municipal open-ended employment cells | 20 | proxy limitation |
 
