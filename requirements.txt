@@ -7,3 +7,7 @@ pillow==13.0.0
 # fonttools: builds the fonts inside the figure PDFs. Pinned so a rebuild reproduces the committed files.
 scipy==1.18.1
 fonttools==4.68.0
+
+# nbformat & nbclient: used by tests/test_model.py to execute model notebooks.
+nbformat==5.11.1
+nbclient==0.11.0

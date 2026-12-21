@@ -3,7 +3,7 @@
 **Author:** Adeleye Theophilus
 **Date:** 2026-11-21
 **Updated:** 2026-11-23 (checked against the Week 10 issue; changes listed in section 12)
-**Status:** draft for team agreement. No model has been fitted. Items marked `PROPOSED` can change, and items marked `TO CONFIRM` need a decision recorded in the pull request.
+**Status:** historical planning specification. The initial draft predates model fitting; final implemented methods, approved results and validation decisions are recorded in `models/MODEL_RESULTS.md` and `models/MODEL_CARD.md`. Treat this file’s `PROPOSED` items as planning history where they differ from those final results.
 
 ## 1. Purpose
 
@@ -81,7 +81,7 @@ A14. A value with quality flag E is shown with a "use with caution" note (rule 9
 2. MASE (mean absolute scaled error), the scale-free measure: the MAE divided by the mean absolute one-year change in that sector's rate over the training window at that origin. A value below 1 means the forecast error is smaller than the typical year-to-year swing. MASE is used because it works for series with very different levels and does not blow up for small rates, and it can be compared across sectors. If the scale is zero for a sector the value is shown as missing.
 "Overall" means the all-sector series, plus the unweighted average of the 16 sector values.
 
-**Candidate models (not fitted in this issue).**
+**Candidate models considered in the planning specification.**
 - C1: exponential smoothing with a level only, per sector.
 - C2: exponential smoothing with a damped trend, per sector.
 

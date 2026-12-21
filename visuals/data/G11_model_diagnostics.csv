@@ -1,0 +1,19 @@
+target_year,actual,B1_last_value,B2_mean_last3,C1_level_smoothing,pi_low,pi_high,record_type,method,horizon,n_cases,MAE_pp,min_abs_error,max_abs_error,method_label,n_with_interval,coverage,nominal,mean_width_pp
+2018.0,11.7,11.6,11.8,11.799753125,,,one_year_all_sector_holdout,,,,,,,,,,,
+2019.0,11.8,11.7,11.8,11.740625,10.679999999999998,12.433333333333332,one_year_all_sector_holdout,,,,,,,,,,,
+2020.0,15.2,11.8,11.699999999999998,11.7703125,10.996666666666664,12.466666666666663,one_year_all_sector_holdout,,,,,,,,,,,
+2021.0,13.4,15.2,12.9,12.24092189804687,12.4,16.233333333333334,one_year_all_sector_holdout,,,,,,,,,,,
+2022.0,11.6,13.4,13.466666666666669,12.298875803144526,12.803333333333333,16.043333333333337,one_year_all_sector_holdout,,,,,,,,,,,
+2023.0,12.9,11.6,13.4,12.2639320129873,11.22,15.906666666666668,one_year_all_sector_holdout,,,,,,,,,,,
+,,,,,,,pooled_mae_by_horizon,B1_last_value,1.0,102.0,1.437,0.1,7.6,Last value (B1),,,,
+,,,,,,,pooled_mae_by_horizon,B1_last_value,2.0,85.0,1.972,0.0,7.2,Last value (B1),,,,
+,,,,,,,pooled_mae_by_horizon,B1_last_value,3.0,68.0,2.069,0.0,7.0,Last value (B1),,,,
+,,,,,,,pooled_mae_by_horizon,B2_mean_last3,1.0,102.0,1.326,0.0,7.267,"Mean last 3 (B2, adopted)",,,,
+,,,,,,,pooled_mae_by_horizon,B2_mean_last3,2.0,85.0,1.61,0.0,7.167,"Mean last 3 (B2, adopted)",,,,
+,,,,,,,pooled_mae_by_horizon,B2_mean_last3,3.0,68.0,1.688,0.0,7.233,"Mean last 3 (B2, adopted)",,,,
+,,,,,,,pooled_mae_by_horizon,C1_level_smoothing,1.0,102.0,1.323,0.005,7.6,Level smoothing (C1),,,,
+,,,,,,,pooled_mae_by_horizon,C1_level_smoothing,2.0,85.0,1.758,0.0,7.2,Level smoothing (C1),,,,
+,,,,,,,pooled_mae_by_horizon,C1_level_smoothing,3.0,68.0,1.896,0.076,7.0,Level smoothing (C1),,,,
+,,,,,,,adopted_method_interval_coverage,B2_mean_last3,1.0,102.0,,,,"Mean last 3 (B2, adopted)",85.0,0.541,0.8,2.997
+,,,,,,,adopted_method_interval_coverage,B2_mean_last3,2.0,85.0,,,,"Mean last 3 (B2, adopted)",51.0,0.118,0.8,2.979
+,,,,,,,adopted_method_interval_coverage,B2_mean_last3,3.0,68.0,,,,"Mean last 3 (B2, adopted)",17.0,0.353,0.8,4.34

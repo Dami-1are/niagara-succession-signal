@@ -1,10 +1,14 @@
-﻿# G11 - Model Diagnostics Plan
+# G11 - Model Diagnostics Plan
 
-**Status:** Not built - TO CONFIRM
+**Status:** Built as draft; Joyce release review required
 **Deliverable:** 4.4
 **Dependency:** Decision 3 / confirmation from Joyce and deliverable 4.5
 
-## 1. Repository inspection
+## 1. Approval and repository inspection
+
+Joyce has confirmed Decision 3 and Adeleye has confirmed that the existing outputs in `models/outputs/` are the approved deliverable 4.5 results. G11 is therefore built from those saved validation outputs. It is registered as `draft`; Joyce must review it and change the register status to `released` when approved.
+
+
 
 The following repository locations were inspected:
 
@@ -18,9 +22,7 @@ This is a repository-scoped observation. It does not establish that no model exi
 
 ## 2. Build decision
 
-G11 is **not built** pending confirmation from Joyce / Decision 3 and deliverable 4.5.
-
-Do not create diagnostic figures from an unverified model or substitute synthetic results.
+G11 is built from the confirmed, existing model validation outputs. No synthetic or newly fitted results were substituted.
 
 ## 3. Diagnostics required after model confirmation
 
@@ -68,4 +70,12 @@ G11 may be built only after:
 - Diagnostics are computed from validated results.
 - Figures and claims are checked against the project visual standards.
 
-Until then, G11 remains **not built - TO CONFIRM**.
+G11 remains **draft** until Joyce completes the release review and updates `visuals/FIGURE_REGISTER.md` to `released`.
+
+## 5. Built deliverable
+
+- Script: `visuals/scripts/fig_G11_model_diagnostics.py`
+- Outputs: `visuals/graphs/G11_model_diagnostics.png`, `visuals/graphs/G11_model_diagnostics.pdf`, and `visuals/data/G11_model_diagnostics.csv`
+- Evidence label: `benchmark_not_niagara`
+- Diagnostics: one-year all-sector actual/forecast comparison with the adopted B2 empirical interval where available; pooled MAE comparison for B1, B2 and C1 across horizons; B2 interval coverage against the nominal 80%.
+- Interpretation: B2 is the adopted baseline; observed interval coverage is below nominal at every horizon.
