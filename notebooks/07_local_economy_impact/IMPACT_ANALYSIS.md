@@ -29,6 +29,8 @@ The analysis uses the processed data layers in `data/processed/layer/`.
 | `context` | Background information that provides context but does not directly measure business succession. |
 | `benchmark_not_niagara` | An external Ontario or Canadian benchmark that must not be presented as a Niagara-specific finding. |
 
+**Source:** Project reporting standards (`reports/research_report/REPORT_STANDARDS.md`).
+
 ### 2.2 Main data sources
 
 | Measure | Source file and column | Source | Period | Evidence label | Interpretation |
@@ -45,6 +47,8 @@ The analysis uses the processed data layers in `data/processed/layer/`.
 | Self-employment context | `context_selfemployment_niagara.csv`: `value` | Statistics Canada Census | 2021 | `context` | Labour-market context; self-employment is not equivalent to business ownership. |
 | NEI turnover proxy | `nei_turnover_proxy.csv`: `value`, `measure` | NEI | 2022–2023 | `proxy` | Changes in NEI listings; not a direct measure of business closures or succession. |
 
+**Source:** Processed analytical layer (`data/processed/layer/`), see `references/DATA_LICENSES.md` for source attributions.
+
 **Important source distinction:** NEI and CBC measure different business populations. NEI records listed operating businesses, while CBC records employer businesses. Their totals must remain separate. They must not be added, averaged, subtracted or treated as interchangeable.
 
 ## 3. Sectoral concentration
@@ -60,6 +64,8 @@ The three largest sectors by NEI reference count are:
 | Retail trade | 2,134 |
 | Accommodation and food services | 1,542 |
 | Other services | 1,312 |
+
+**Source:** `core_municipality_sector.csv`, columns `reference_count` and `top3_sector_share_pct`.
 
 Together, these three sectors account for approximately **51.1%** of listed NEI businesses.
 
@@ -80,6 +86,8 @@ The three largest classified CBC sectors are:
 | Retail trade | 1,873 |
 | Construction | 1,825 |
 | Health care and social assistance | 1,618 |
+
+**Source:** `cbc_municipality_sector.csv` and `core_municipality_sector.csv`, CBC business counts.
 
 Together, these account for approximately **36.9% of all 14,395 CBC employer businesses**, including unclassified businesses.
 
@@ -138,7 +146,7 @@ The top-three sector share is useful for describing this concentration. However,
 
 Municipal sector reliance should therefore be discussed in terms of business composition rather than as a succession-risk score.
 
-**Outstanding measure ? owner-operated sector reliance:** The current analysis does not establish the proportion of businesses that are owner-operated in each municipality. Top-three sector concentration cannot be used as a substitute for this measure. This part of the municipal dependence analysis remains pending until an appropriate definition and supporting aggregate data are confirmed.
+**Data limitation: owner-operated sector reliance:** The available data do not establish the proportion of businesses that are owner-operated in each municipality. No owner-operated reliance measure or municipal ranking is produced. Top-three sector concentration is not used as a substitute.
 
 **Proxy interpretation:** Top-three sector concentration is a measure of how listed businesses are distributed across sectors. It is not a direct measure of economic vulnerability or succession risk.
 
@@ -276,25 +284,28 @@ This analysis cannot establish:
 
 The findings should be interpreted as evidence about business composition, sector distribution and estimated employment context, not as predictions of succession outcomes.
 
-## 10. Outstanding items before finalisation
+## 10. Scope decisions and source verification
 
-| Item | Required action | Status |
+| Item | Decision or evidence | Status |
 |---|---|---|
-| Owner-operated sector reliance | Confirm an appropriate definition and supporting aggregate municipal data. | PENDING |
-| Approved wording for estimated jobs | Confirm the wording in Visual Decision 2 and Issue 9.2. | TO CONFIRM |
-| Scenario B ten-year business-count what-if | Verify low, central and high figures and calculation method against the Issue 10.1 source table. | COMPLETE |
-| Scenario range drivers | Document the assumptions driving the low, central and high estimates. | COMPLETE |
-| Economic multiplier | Confirm whether an external multiplier is required and permitted. | TO CONFIRM |
-| Intervention criteria | Confirm criteria with the project lead or mentor before presenting any priority ranking. | TO CONFIRM |
-| CBC reference period | Verify the original source table's reference period against the downloaded source data and metadata. | TO CONFIRM |
-| Figure identifiers | Use existing approved figure IDs; consult Joyce before requesting new figures. | TO CONFIRM |
+| Owner-operated sector reliance | Excluded because an agreed definition and supporting aggregate municipal data are unavailable. Top-three sector concentration is not a substitute. | OUT OF SCOPE |
+| Estimated jobs wording | Use "estimated jobs associated with employer businesses". These are CBC size-band proxies, not observed employment or jobs exposed to succession failure. | CONFIRMED |
+| Scenario B ten-year business-count what-if | Low: 2,668.9; central: 6,700.4; high: 10,732.0, applied to a base of 14,121 CBC employer businesses. | VERIFIED |
+| Scenario range drivers | Low and high values use external Ontario and Canadian benchmarks. The central value is their arithmetic midpoint, not an independent empirical estimate. | DOCUMENTED |
+| Economic multiplier | No multiplier is applied. Potential knock-on effects remain qualitative because the available layer does not establish indirect or induced effects. | NOT APPLIED |
+| Intervention criteria | No intervention ranking or return-on-investment estimate is produced. Candidate areas are presented for further investigation only. | SCOPE LIMIT |
+| CBC reference period | Raw data and metadata both record January 2026 (`2026-01`). The cube title identifies the release as June 2026; the difference is not explained in the downloaded documentation. | VERIFIED WITH CAVEAT |
+| Figure identifiers | Use existing identifiers in `FIGURE_REGISTER.md`. No new figure identifiers are introduced. | EXISTING REGISTER |
+
+**Source:** Project decisions and verification records (`docs/week10_review_gate/REVIEW_RECORD.md`, `models/outputs/scenario_niagara_5to10yr_whatif.csv`, `visuals/FIGURE_REGISTER.md`).
 
 ### CBC reference-period note
 
-The processed CBC layer records the reference period as January 2026 (`2026-01`). However, the original source table's reference period still requires verification against the downloaded source data and its metadata before final publication.
+The downloaded Statistics Canada table 33-10-1176-01 contains a single reference period: January 2026 (`2026-01`). This is confirmed by the raw CSV and the metadata fields `Start Reference Period` and `End Reference Period`, both of which record January 1, 2026.
 
-Until that verification is complete, this report uses January 2026 as the period recorded in the processed layer and retains the source-documentation check as an outstanding item.
+The metadata cube title describes the dataset as June 2026. The downloaded documentation does not explain the difference between the cube title and the underlying reference period.
 
+Accordingly, this report uses January 2026 as the CBC data reference period, consistent with the raw data and processed layer. The June 2026 cube-title designation is retained as a source-documentation caveat and is not interpreted as the data reference period.
 ## 11. Overall conclusion
 
 The current data layers provide a basis for describing the structure and distribution of listed businesses across Niagara, comparing NEI and CBC business counts as separate source populations, and estimating employment associated with CBC employer-business size bands.
@@ -307,7 +318,7 @@ The analysis should therefore be used to guide further investigation, stakeholde
 
 ## 12. Ten-number verification
 
-The following figures were checked against the processed analytical layer.
+The following values were checked against the processed analytical layer.
 
 | # | Metric | Verified value | Evidence |
 |---|---|---:|---|
