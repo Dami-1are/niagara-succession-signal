@@ -4,6 +4,20 @@
 
 *A generic framework. It is not advice about any identifiable business.*
 
+<div class="pagebreak"></div>
+
+## What this playbook is not
+
+> **IMPORTANT — GENERAL EDUCATIONAL FRAMEWORK ONLY**
+>
+> This playbook does not identify businesses for sale, assess individual businesses or establish that any owner intends to retire, sell or transfer ownership.
+>
+> It is not a brokerage service, business valuation, buyer-matching service, or legal, tax, accounting, financial or transaction advice.
+>
+> It does not rank businesses by succession risk or guarantee a successful transition. Consult appropriately qualified professionals for individual decisions.
+
+<div class="pagebreak"></div>
+
 ## 1. Purpose and scope
 
 This playbook helps potential buyers, successors, matchmakers, business-support organisations and policymakers think about small-business succession and acquisition in Niagara. It has three parts: signals that may justify a closer look, the sequence of a well-run transition, and common failure points.
@@ -184,6 +198,8 @@ Policy can change. Re-check official sources before publication, and take qualif
 - Canada Revenue Agency. (2025). *Update on the Canada Revenue Agency's administration of the proposed capital gains taxation changes* [Tax tip, 31 January 2025]. https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2025/update-cra-administration-proposed-capital-gains-taxation-changes.html (opened 18 December 2026).
 - Prime Minister's Office. (2025). *Prime Minister Carney cancels proposed capital gains tax increase* [News release, 21 March 2025]. https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase (opened 19 December 2026).
 
+- Department of Finance Canada. (2026). *Report on Federal Tax Expenditures 2026*, Part 2. https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-2.html (checked 20 December 2026). Confirms that the government would not proceed with the proposed capital-gains inclusion-rate increase.
+
 **Niagara findings used**
 
 | ID | Layer file and columns | Source | Period | Label |
@@ -199,7 +215,9 @@ Policy can change. Re-check official sources before publication, and take qualif
 | F12 | `nei_turnover_proxy.csv`: `geography`, `year_pair`, `measure`, `value`, `small_cell` | Niagara Region NEI snapshots | 2022–2025, three year-pairs | proxy |
 | F13 | No direct succession variable; `proxy_register.csv`: `what_it_is_not` | Project data inventory | Current release | context (documented data gap) |
 
-No external literature is used, because no source has yet been verified in EVIDENCE_BASE.md. Layer files sit in `data/processed/layer/`. CFIB findings are Canadian and are not Niagara or Ontario estimates.
+**Source:** Processed analytical layer (`data/processed/layer/`) and `reports/remediation_report/FINDINGS_REGISTER.md`.
+
+No additional external literature has been used to support the generic transition framework. The datasets, survey findings and official policy sources cited above are documented in EVIDENCE_BASE.md. Layer files sit in `data/processed/layer/`. CFIB findings are Canadian and are not Niagara or Ontario estimates.
 
 <div class="pagebreak"></div>
 
@@ -207,40 +225,33 @@ No external literature is used, because no source has yet been verified in EVIDE
 
 *A short version of Sections 2 to 6. It adds no new claims. Not advice about any business.*
 
-**Before you use any number**
+### Before you use any number
 
-- ☐ Name the source and period every time (NEI 2025, CBC January 2026).
-- ☐ Keep NEI and CBC counts separate. Never add, average or subtract them.
-- ☐ Label Ontario and Canada figures as benchmarks, not Niagara results.
-- ☐ Remember: business age is not owner age; self-employment is not ownership; resident age is not owner age.
-- ☐ Do not read a closed, vacant or exited record as proof of succession.
-- ☐ Do not read small or suppressed cells.
+- [ ] Identify the source, geography and reference period.
+- [ ] Give the number its correct evidence label.
+- [ ] Keep NEI and CBC counts separate. Never add, average or subtract them.
+- [ ] Identify Ontario and Canadian figures as benchmarks, not Niagara results.
+- [ ] Explain what each proxy measures and what it does not measure.
+- [ ] Do not interpret cells containing fewer than 10 businesses.
+- [ ] Keep missing and suppressed values missing. Do not replace them with zero.
+- [ ] Include the relevant source, layer file and column in the evidence trail.
 
-**Part One: signals**
+### Before discussing a possible transition
 
-- ☐ Use public data for the landscape only: counts, sectors, size, business age and inventory turnover.
-- ☐ Learn interest and readiness through appropriate conversation, not from datasets.
-- ☐ Ask the general questions in Section 2.3. Do not turn them into a score.
+- [ ] Treat public data as background, not proof that an owner wants to sell or transfer.
+- [ ] Do not assume population age indicates owner age.
+- [ ] Do not assume self-employment means business ownership.
+- [ ] Do not treat an inventory record marked closed or vacant as proof of a business closure.
+- [ ] Do not treat a business exit as evidence of succession failure.
+- [ ] Keep conversations voluntary and confidential.
+- [ ] Do not identify, rank or recommend any individual business.
 
-**Part Two: the sequence**
+### Before a transition proceeds
 
-- ☐ Early preparation: objectives, timeline, records, knowledge to transfer.
-- ☐ Possible successor or buyer: consider each route and what it needs.
-- ☐ Information gathering: keep it general and get professional review where needed.
-- ☐ Planning and knowledge transfer: document processes and talk with stakeholders.
-- ☐ Completion: plan for continuity after the handover. Promise nothing.
-- ☐ Treat the 12–18 month window as proposed framing only.
+- [ ] Consider whether relevant business records and responsibilities are documented.
+- [ ] Consider what knowledge may need to be transferred.
+- [ ] Identify questions requiring qualified professional advice.
+- [ ] Refer legal, tax, accounting, valuation and transaction questions to appropriately qualified advisers.
+- [ ] Do not treat this playbook as a valuation, transaction procedure or guarantee of success.
 
-**Part Three: failure points**
-
-- ☐ Limited or late preparation.
-- ☐ Difficulty finding a suitable buyer or successor.
-- ☐ Incomplete business information.
-- ☐ Knowledge held by one person.
-- ☐ Unclear expectations and communication.
-- ☐ Unresolved professional and regulatory questions.
-
-**Stop and take advice**
-
-- ☐ Any valuation, legal, tax, accounting or transaction question goes to a qualified adviser.
-- ☐ This playbook is never a plan for a named business.
+**Remember:** This is a general educational framework. It does not establish that any Niagara business is available for sale, needs a successor or will close.
