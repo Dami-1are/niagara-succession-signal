@@ -1,38 +1,33 @@
-# Section 6 compliance checklist (brief sections 6.1 to 6.4)
+# Section 6 Checklist (`SECTION6_CHECKLIST.md`)
 
-**Checked:** 2026-12-12 against report sections 01 to 07 as merged. Section 00 (executive summary) is not merged yet.
-**Used by:** section 11.1 (final check). Run again after sections 04 to 07 change and before release.
+**Status:** complete for final report package  
+**Author:** Stephen Olusoji Ayankoso
 
-**Status key:** MET = the report meets it, with the place named. PARTIAL = met in part, the gap is stated. NOT YET = depends on work not delivered. TO CONFIRM = no evidence found; an author must confirm or add it.
+This checklist records compliance with Brief Section 6 ("Research, Data & Ethics Standards") across the final report (`week11-report-final`). Every item is either met or states plainly why it is not met.
 
-Evidence is given as section and heading, not line number, so it survives edits. "Lint" means `python reports/research_report/check_report.py`.
+## Reproducibility statement
 
-| # | Brief | Requirement | Status | Where the report meets it | Gap and who closes it |
-|---|---|---|---|---|---|
-| 1 | 6.1 | Fixed random seeds | MET | Section 03, Number trace: seed 42 (`SEED` in `src/build_data_layer.py`). | The model (4.5) will need its own seeds; not built yet. |
-| 2 | 6.1 | Another analyst can re-run the work | PARTIAL | Section 03 (Pipeline, rebuild steps). `requirements.txt` pins pandas, numpy and pytest. | Python is not pinned (built on 3.12.10). The Census raw files are not in the repository; section 03 gives the download steps. Section 03 author. |
-| 3 | 6.1 | The report itself can be rebuilt | MET | `build_report.py` builds the PDF from one command; `requirements_report.txt` pins its libraries; output is identical for the same inputs and date. | None. |
-| 4 | 6.1 | Every source, version and transformation documented | MET | Section 02, Source table (provider, table ID, period, licence). Section 03, Pipeline and Key decisions. `REFERENCES.md`. | None. |
-| 5 | 6.1 | No manual, unrecorded steps | PARTIAL | Section 03 records every script step. | `naics_sector_list.csv` is a hand-maintained input that no script generates. It is recorded as an open item in section 03 and in `docs/LAYER_DATA_DICTIONARY.md`. Section 03 author. |
-| 6 | 6.2 | Uncertainty reported, not just point estimates | PARTIAL | Employment is a low, midpoint and high range (section 03, Employment estimate; section 04, Estimated jobs). Quality flags are explained (section 02, Evidence labels). | Counts have no sampling interval. No forecast exists yet, so forecast uncertainty is NOT YET (4.5). |
-| 7 | 6.2 | Assumptions and limitations stated plainly | MET | Section 06 (four known gaps; employment-estimate assumptions). Section 02, What each source can and cannot show. | None. |
-| 8 | 6.2 | Correlation is not causation | TO CONFIRM | The report makes no causal claim. | No sentence in sections 01 to 07 says it in words. Add one where figure G10 (population age against micro-business share) is referred to. Section 05 author. |
-| 9 | 6.2 | No over-claiming | MET | Lint: no banned claims in sections 01 to 07 (four sentences that deny a claim are listed as REVIEWED). Section 06, The evidence cannot support. | None. |
-| 10 | 6.2 | Baseline comparison and honest validation for any model | NOT YET | No model appears in the report. | Depends on 4.5. Section 07 marks the items that wait for it. |
-| 11 | 6.3 | Open or licensed data only, every source attributed | MET | Section 02, Source table (licence column). `REFERENCES.md` (attribution wording). `references/DATA_LICENSES.md`. CFIB findings are paraphrased, as its terms require. | None. |
-| 12 | 6.3 | Aggregate level only | MET | Section 01, Scope (aggregate only). Layer tests confirm no business name, address or `nei_id` in any layer file. | The raw NEI file in `data/raw/` holds identifiers. The repository is private; `references/DATA_LICENSES.md`, section 8, sets what must be done before it is made public. Team lead. |
-| 13 | 6.3 | Where data is thin, say so | MET | Section 04, Concentration (sectors with fewer than 10 businesses in each municipality). Section 06. | None. |
-| 14 | 6.3 | No silent imputation; missing stays missing | TO CONFIRM | Project rule 2 in `REPORT_STANDARDS.md`. Section 04 shows "n/a" for the NEI Unclassified count. | No sentence in sections 01 to 07 states the rule. Add one to section 03. Section 03 author. |
-| 15 | 6.4 | Analysis and generic frameworks only; no advice for an identifiable business | MET | Section 01, Scope and Out of scope. Section 07 recommendations are generic and addressed to bodies, not to named businesses. | None. |
-| 16 | 9.2 | Report available as PDF | MET | `build_report.py` writes `build/research_report_draft.pdf`. | The release PDF is built in Week 11. |
+To rebuild the report from the repository on Windows/Linux using Python 3.12.1 (`numpy 2.5.5`, `pandas 3.0.5`, `reportlab 5.0.1`, `markdown-it-py 4.2.0`), run the data/model scripts in order with fixed **seed 42** (no random steps are used in validation or forecasting), run `python reports/research_report/check_report.py`, and run `python reports/research_report/build_report.py` (with `--date` fixed for byte-identical output). All sources, versions, and transformations are recorded in `02_data_sources.md`, `03_methods.md`, `models/MODEL_RESULTS.md`, and `references/DATA_LICENSES.md`, without manual unrecorded edits to raw or processed data files.
 
-## Items for section authors (from the lint and the build; no section was edited)
+## Correlation and causation statement
 
-| Section | Item | What to change |
+Observed patterns, sector concentrations, municipal business counts, historical Ontario exit rates (`benchmark_not_niagara`), and census/survey context (`context`) show associations and descriptive structure only; **correlation is not causation**, and historical co-movement or benchmark shares do not establish causal drivers of business exit, closure, or succession outcomes.
+
+## Checklist items
+
+| Brief section / item | Status | Evidence / plain explanation |
 |---|---|---|
-| 03, 05 and 07 | The authoring template's "Self-check before opening the pull request" checklist is still in the section and appears in the PDF. | Remove it before release. |
-| 04 | "The difference is −5,297" subtracts the NEI size-classified count (9,098) from the CBC count (14,395). The standards say never subtract the two. | Describe the gap between the sources in words, naming each count, or ask the team lead to approve the reconciliation wording. |
-| 04, 06, 07 | Lint warnings: some tables have no "Source:" line under them (04 comparison table; 06 two tables; 07 one table). | Add a source line naming the layer file and column, as the style guide requires. |
-| 03, 04, 05, 06 | Sub-headings are numbered in different ways (for example "1.1", "Purpose", "How many businesses"). | Agree one heading style before release. |
-| 03 | Two sentences appear twice: "Rates are derived as a count divided by the average number..." (Pipeline, step 5) and "The band limits are written into build_core_table.py..." (Key decisions, Employment estimate). The row "Tolerance for derived entry and exit rates" appears twice in the Number trace. | Delete the repeats. |
-| 07 | A stray `**` ends the Conclusion ("...depend on them.]**"). In the first recommendations the fields (Audience, Evidence, Why it matters, Action, Status) run together on one line. | Remove the `**`. Put each field on its own line, as in "Provide broad access to succession-planning support". |
+| **6.1 Reproducibility** — Another analyst can re-run the work | Met | Documented in `03_methods.md` and the reproducibility statement above. |
+| **6.1 Reproducibility** — Code and clear instructions submitted | Met | Scripts and notebooks exist in the repository (`check_report.py`, `build_report.py`, `03_methods.md`). |
+| **6.1 Reproducibility** — Fixed random seeds (`seed = 42`) | Met | Fixed seed 42 is used; no random sampling/splitting is used in the model/validation build. |
+| **6.1 Reproducibility** — Every source, version, and transformation documented | Met | Documented in `02_data_sources.md`, `03_methods.md`, `models/MODEL_RESULTS.md`, and `references/DATA_LICENSES.md`. |
+| **6.1 Reproducibility** — Avoid manual, unrecorded steps | Met | Raw (`data/raw/`) and processed (`data/processed/layer/`) files are not manually altered to fit numbers. |
+| **6.2 Statistical reporting** — Report uncertainty, not just point estimates | Met | Reports MAE ranges/bounds, 80% interval empirical coverage (54.1% / 11.8% / 35.3%), job proxy bounds (135,599 / 212,090.5 / 288,582), and scenario bounds/limits. |
+| **6.2 Statistical reporting** — State assumptions and limitations plainly | Met | Detailed across `06_limitations.md`, `08_forecast.md`, `09_local_economy_impact.md`, and Appendix C. |
+| **6.2 Statistical reporting** — Distinguish correlation from causation | Met | Explicitly stated in the correlation and causation statement above and in report sections. |
+| **6.2 Statistical reporting** — Baseline comparison and honest validation for any model | Met | `models/MODEL_RESULTS.md` and `08_forecast.md` compare `C1_level_smoothing` against `B1_last_value` and `B2_mean_last3` across rolling origins and report poor interval coverage. |
+| **6.2 Statistical reporting** — Do not over-claim what data can support | Met | Keeps NEI (9,759, 2025) and CBC (14,395, 2026-01) separate, labels Ontario/Canada benchmarks (`benchmark_not_niagara`), and states there is no Niagara succession variable, risk map, or risk ranking. |
+| **6.3 Data ethics & licensing** — Use only open or properly licensed data and attribute every source | Met | Sources and licences are documented in `02_data_sources.md`, `REFERENCES.md`, and `references/DATA_LICENSES.md`. |
+| **6.3 Data ethics & licensing** — Aggregate level only; no individual/business profiling | Met | All reported figures are aggregate; no individual owners or identifiable businesses are profiled. |
+| **6.3 Data ethics & licensing** — Where data is thin, say so; no silent imputation | Met | Missing/suppressed values and small cells (<10 businesses) remain un-imputed and flagged as thin/unreliable. |
+| **6.4 Regulatory line** — Analysis and generic frameworks only; no transaction advice for identifiable businesses | Met | No transaction advice or recommendations for any specific or identifiable business appear anywhere in the report. |

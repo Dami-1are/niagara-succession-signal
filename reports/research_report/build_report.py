@@ -78,8 +78,12 @@ SECTIONS = [
     ("05_findings_succession_context.md", "Findings: succession context and benchmarks", 5),
     ("06_limitations.md", "Limitations, known gaps and uncertainty", 6),
     ("07_recommendations.md", "Recommendations", 7),
+    ("08_forecast.md", "Model, validation, uncertainty, and benchmark-applied scenarios", 8),
+    ("09_local_economy_impact.md", "Local economy impact findings", 9),
     ("GLOSSARY.md", "Glossary", "A"),
     ("REFERENCES.md", "References and licences", "B"),
+    ("appendix_objectives_coverage.md", "Objectives coverage table (Brief Section 3)", "C"),
+    ("SECTION6_CHECKLIST.md", "Section 6 checklist", "D"),
 ]
 
 # ---------------------------------------------------------------- fonts

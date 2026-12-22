@@ -18,6 +18,8 @@ Items marked `PROPOSED` were set by the team lead for planning and can be change
 | `05_findings_succession_context.md` | Census, Ontario and Canada benchmarks | Report the succession context and benchmarks, each labelled. | 1,400-1,800 plus tables | Adeleye Theophilus | `context_*.csv`, `benchmark_*.csv`, `proxy_register.csv` | Friday | No |
 | `06_limitations.md` | Known gaps and uncertainty | State what the data cannot show. | 1,200-1,600 | Precious Ubanwa | `LAYER_RELEASE_NOTES.md`, `RISK_REGISTER.md`, `docs/layer_notes/` | Friday (after 04 and 05 merge) | No |
 | `07_recommendations.md` | Government and private-sector actions | Give recommendations tied to findings. | 1,000-1,400 plus table | Oluwadare Ayomide Babatunde | Sections 04 to 06 | Friday | **Yes: items needing the model (4.5) or impact analysis (4.7) are marked and left open** |
+| `08_forecast.md` | Model, validation, uncertainty, and benchmark-applied scenario (`PROPOSED`) | Summarise what the model does, baseline comparison, uncertainty, limits, and the benchmark-applied scenario. | 500-700 | Stephen Olusoji Ayankoso (draft); model owner reviews | `models/MODEL_RESULTS.md` | Week 11 | No (released in PR #139) |
+| `09_local_economy_impact.md` | Local economy impact findings (`PROPOSED`) | Summarise the local economy impact analysis findings and limits. | 500-700 | Stephen Olusoji Ayankoso (draft); impact owner reviews | `notebooks/07_local_economy_impact/IMPACT_ANALYSIS.md` | Week 11 | No (released in PR #136) |
 | `00_executive_summary.md` | One-page summary | Summarise the report for a reader who reads nothing else. | 350-450 | Joyce Ebruphyo Etata | All sections | After all others | Yes, if recommendations are incomplete |
 
 ## 2. Style guide
