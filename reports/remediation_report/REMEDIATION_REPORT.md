@@ -112,7 +112,7 @@ The project identifies useful information about Niagara's business landscape, bu
 
 **Measure of progress:** Publication of monitoring notes with complete source periods and evidence labels; percentage of quantitative claims with a traceable source; number of limitations and suppressed values disclosed; documented review of model performance before reuse.
 
-**Dependencies:** Uses released 4.5 and 4.7 outputs with limitations. The findings-register descriptions for F14 and F15 require status-only reconciliation under the issue instructions before final release.
+**Dependencies:** Formal release and review of deliverables 4.5 and 4.7 must be confirmed before this recommendation is treated as final. F14 and F15 are now verified with limitations in the findings register; that status does not itself establish release or review approval.
 
 ---
 
@@ -228,8 +228,8 @@ The following table maps every recommendation to its cited findings and the unde
 | G03 â€” Accessible support information | F06, F07, F09, F10, F13 | `context_census_age_municipality.csv`; `context_selfemployment_niagara.csv`; `benchmark_ontario_succession.csv`; `benchmark_canada_cfib.csv`; `proxy_register.csv`; `06_limitations.md` |
 | G04 â€” Responsible monitoring | F08, F12, F14, F15 | `benchmark_ontario_dynamics_sector.csv`; `nei_turnover_proxy.csv`; `proxy_register.csv`; `models/MODEL_RESULTS.md`; `models/outputs/model_results_number_trace.csv`; `notebooks/07_local_economy_impact/impact_metrics.csv`; `core_municipality_sector.csv` |
 | P01 â€” Buyer readiness information | F09, F10, F13 | `benchmark_ontario_succession.csv`; `benchmark_canada_cfib.csv`; `proxy_register.csv`; `06_limitations.md` |
-| P02 â€” Financial-readiness education | F05, F13 | `proxy_register.csv`; `06_limitations.md` |
-| P03 â€” Responsible brokerage information | F01, F03, F13 | `core_reconciliation_summary.csv`; `proxy_register.csv`; `06_limitations.md` |
+| P02 — Financial-readiness education | F05, F13 | `core_municipality_sector.csv`; `proxy_register.csv`; `06_limitations.md` |
+| P03 — Responsible brokerage information | F01, F03, F13 | `core_reconciliation_summary.csv`; `core_municipality_sector.csv`; `proxy_register.csv`; `06_limitations.md` |
 | P04 â€” Chamber-led education and referral | F06, F07, F09, F10, F13 | `context_census_age_municipality.csv`; `context_selfemployment_niagara.csv`; `benchmark_ontario_succession.csv`; `benchmark_canada_cfib.csv`; `proxy_register.csv`; `06_limitations.md` |
 
 ---
@@ -247,7 +247,7 @@ See `references/DATA_LICENSES.md` and `FINDINGS_REGISTER.md` for the source and 
 # Review and release checklist
 
 - [ ] Confirm recommendation wording with the project lead and relevant reviewers.
-- [ ] Confirm that F14 and F15 register statuses are reconciled with the released and reviewed 4.5 and 4.7 deliverables, changing status cells only.
+- [ ] Confirm that deliverables 4.5 and 4.7 have been formally released and reviewed. Confirm that F14 and F15 accurately reflect their evidence and limitations; register status or file presence alone does not establish release approval.
 - [ ] Confirm all recommendation-to-finding references and layer-file traceability.
 - [ ] Confirm source attribution and licence wording.
 - [ ] Check that no identifiable business information or suppressed small-cell values appear in the report.
