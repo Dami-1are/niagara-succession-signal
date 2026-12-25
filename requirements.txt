@@ -1,1 +1,13 @@
-# Python dependencies will be added as the project develops.
+pandas==3.1.0
+numpy==2.5.4
+pytest==9.1.1
+matplotlib==3.10.8
+pillow==13.0.0
+# scipy: used by fig_G10 (Spearman correlation and bootstrap interval).
+# fonttools: builds the fonts inside the figure PDFs. Pinned so a rebuild reproduces the committed files.
+scipy==1.18.1
+fonttools==4.68.0
+
+# nbformat & nbclient: used by tests/test_model.py to execute model notebooks.
+nbformat==5.11.1
+nbclient==0.11.0

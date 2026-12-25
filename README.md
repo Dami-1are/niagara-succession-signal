@@ -29,7 +29,7 @@ The project uses business, employment, demographic, and business-dynamics data t
 - [Ethics and Responsible Data Use](#ethics-and-responsible-data-use)
 - [Reproducibility](#reproducibility)
 - [Project Documentation](#project-documentation)
-- [Project Status](#project-status)
+- [Project Status](#current-project-status)
 - [Acknowledgement](#acknowledgement)
 
 ---
@@ -68,7 +68,9 @@ This project therefore seeks to understand succession-related closure risk separ
 
 # Core Research Question
 
-> **Which parts of Niagara's small-business economy are most exposed to owner-succession risk over the next 5–10 years, how many businesses and jobs could potentially be affected, where is the risk concentrated by sector and municipality, and what can government and private-sector stakeholders do about it?**
+> **Which parts of the Niagara small-business economy are most exposed to owner-succession risk over the next 5–10 years; how many businesses and jobs does that represent; where is the risk concentrated by sector and municipality; and what specific, evidence-based actions should government and the private sector take to prevent avoidable closures?**
+
+Source: DataraFlow Founder Challenge 2026, brief section 2.2.
 
 ### Project Decision Rule
 
@@ -297,11 +299,17 @@ The project follows the general workflow below:
 
 ### Current Methodological Position
 
-Week 2 completed the **Data Source Research & Evaluation** stage.
+Weeks 1–2 completed the **Data Source Research & Evaluation** stage.
 
-Week 3 moves into **Data Collection & Audit**.
+Week 3 completed **Data Collection & Audit**.
 
-The team will inspect the actual data before cleaning, integrating, engineering features, or selecting a final modelling approach.
+Week 4 completed **Data Cleaning & Validation**. Cleaned datasets are stored separately from the raw source files.
+
+Week 5 completed **Exploratory Data Analysis** on the cleaned datasets, respecting the cleaning decisions and limitations recorded in `docs/WEEK4_HANDOVER.md`.
+
+Week 6 built and submitted the **Aggregated Analytical Data Layer** (Deliverable 4.1) in `data/processed/layer/`. It can be rebuilt from the repository with `python src/build_data_layer.py`. See `LAYER_RELEASE_NOTES.md` for contents, checks and known gaps.
+
+Week 7 is writing the **Research Report** (Deliverable 4.2) in `reports/research_report/`, section by section, following `REPORT_STANDARDS.md` and `OUTLINE.md`.
 
 ---
 
@@ -317,6 +325,7 @@ niagara-succession-signal/
 │   │   └── DATA_SOURCES.md
 │   ├── interim/
 │   └── processed/
+│       └── layer/              <- Deliverable 4.1 (17 CSV files)
 │
 ├── notebooks/
 │   ├── 01_data_collection/
@@ -328,6 +337,13 @@ niagara-succession-signal/
 │   └── 07_local_economy_impact/
 │
 ├── src/
+│   ├── build_data_layer.py     <- single build entry point
+│   ├── check_consistency.py
+│   ├── check_totals.py
+│   └── check_spot.py
+│
+├── tests/
+│   └── test_data_layer.py
 │
 ├── scripts/
 │
@@ -338,7 +354,7 @@ niagara-succession-signal/
 ├── visuals/
 │
 ├── reports/
-│   ├── research_report/
+│   ├── research_report/        <- Deliverable 4.2 (sections 00 to 07, standards, outline)
 │   ├── succession_playbook/
 │   ├── remediation_report/
 │   ├── figures/
@@ -352,14 +368,20 @@ niagara-succession-signal/
 │   ├── DATA_ACQUISITION_PLAN.md
 │   ├── DATA_AUDIT_TEMPLATE.md
 │   ├── DATA_DICTIONARY.md
+│   ├── LAYER_DATA_DICTIONARY.md
 │   ├── WEEK_2_CONTRIBUTIONS.md
 │   ├── WEEK_2_HANDOVER.md
+│   ├── WEEK4_QA_CHECKLIST.md
+│   ├── WEEK4_HANDOVER.md
+│   ├── layer_notes/
 │   └── MEETING_NOTES/
 │
 ├── references/
 │   └── DATA_LICENSES.md
 │
 ├── README.md
+├── LAYER_RELEASE_NOTES.md
+├── SUBMISSION_LINKS.md
 ├── CONTRIBUTING.md
 ├── RISK_REGISTER.md
 ├── DECISIONS.md
@@ -714,7 +736,7 @@ The project is organised around the official Founder Challenge deliverables.
 
 | No. | Deliverable | Planned Repository Location |
 |---|---|---|
-| **4.1** | Aggregated Data Layer | `data/processed/` |
+| **4.1** | Aggregated Data Layer | `data/processed/layer/` |
 | **4.2** | Research Report | `reports/research_report/` |
 | **4.3** | Infographics & Visual Assets | `visuals/` |
 | **4.4** | Graphs & Exploratory Visuals | `notebooks/03_eda/`, `visuals/` |
@@ -739,6 +761,12 @@ The final structure will depend on:
 
 Datasets will only be combined where the relationship between them is methodologically valid.
 
+**Status:** Built, released and submitted. The layer has 17 CSV files in `data/processed/layer/`. Every data table is labelled `observed_niagara`, `proxy`, `context` or `benchmark_not_niagara`. Ontario and Canada tables are benchmarks, not Niagara results.
+
+**Known gaps:** no Niagara succession variable, no municipal entry and exit data, no exact employment (estimated from size bands only), and no owner age for Niagara businesses.
+
+Details are in `LAYER_RELEASE_NOTES.md` and `docs/LAYER_DATA_DICTIONARY.md`. The submission link is tracked in `SUBMISSION_LINKS.md`.
+
 ---
 
 ## 4.2 — Research Report
@@ -758,6 +786,8 @@ The final research report will bring together:
 - conclusions.
 
 Important claims should be traceable to either our analysis or a clearly identified source.
+
+**Status:** In progress (Week 7). The report is written section by section in `reports/research_report/`. The standards (`REPORT_STANDARDS.md`), outline (`OUTLINE.md`) and section template are merged. See the Week 7 status below.
 
 ---
 
@@ -801,7 +831,7 @@ The challenge requires a predictive model for forecasting business closures.
 
 ### Current Modelling Position
 
-At the end of Week 2, the final:
+The final:
 
 - modelling unit;
 - target variable;
@@ -814,7 +844,7 @@ have **not yet been finalised**.
 
 This is intentional.
 
-The modelling approach will be selected after the team has collected and audited the relevant datasets.
+The modelling approach will be selected after exploratory analysis of the cleaned datasets and review of the data layer.
 
 ### Important Rule
 
@@ -1016,36 +1046,62 @@ Focus:
 
 ### Week 3 — Data Collection & Audit
 
-Week 3 will begin by collecting and auditing the approved Priority A datasets.
+**COMPLETE**
 
-The team will:
+Week 3 collected and audited the approved Priority A datasets.
 
-1. Download approved Priority A datasets.
-2. Preserve original raw files.
-3. Record each source in `data/raw/DATA_SOURCES.md`.
-4. Preserve official metadata.
-5. Audit every Priority A dataset.
-6. Confirm actual variables and definitions.
-7. Check missing values.
-8. Check duplicate records.
-9. Confirm geographic coverage.
-10. Confirm reference periods.
-11. Check NAICS and industry definitions.
-12. Check business-size definitions.
-13. Identify possible joining keys.
-14. Check for direct succession-related variables.
-15. Investigate access to succession-specific NEI information.
-16. Update the Risk Register where necessary.
+The team:
 
-### Important
+1. Downloaded approved Priority A datasets.
+2. Preserved original raw files.
+3. Recorded each source in `data/raw/DATA_SOURCES.md`.
+4. Preserved official metadata.
+5. Audited every Priority A dataset.
+6. Confirmed actual variables and definitions.
+7. Checked missing values.
+8. Checked duplicate records.
+9. Confirmed geographic coverage.
+10. Confirmed reference periods.
+11. Checked NAICS and industry definitions.
+12. Checked business-size definitions.
+13. Identified possible joining keys.
+14. Checked for direct succession-related variables.
+15. Investigated access to succession-specific NEI information.
+16. Updated the Risk Register where necessary.
 
-Week 3 is an **audit stage**, not a cleaning stage.
+Week 3 was an **audit stage**, not a cleaning stage.
 
-The process is:
+The process was:
 
 **Download → Preserve Raw File → Record Source → Audit → Review → Cleaning**
 
-We will first understand what is actually in the data before deciding how to clean or transform it.
+### Week 4 — Data Cleaning & Validation
+
+**COMPLETE**
+
+Week 4 cleaned, validated and documented the audited datasets while keeping the raw files unchanged. See `docs/WEEK4_QA_CHECKLIST.md` and `docs/WEEK4_HANDOVER.md`.
+
+### Week 5 — Exploratory Data Analysis
+
+**COMPLETE**
+
+### Week 6 — Aggregated Data Layer
+
+**COMPLETE — SUBMITTED**
+
+The layer was built, deleted and rebuilt from scratch with identical outputs (SHA-256 checksums), the tests and cross-table checks pass, and Deliverable 4.1 has been submitted. See `LAYER_RELEASE_NOTES.md`.
+
+### Week 7 — Research Report
+
+**IN PROGRESS**
+
+The research report (Deliverable 4.2) is written in eight parts, one issue per section. Report standards, outline and template (Issue 1) and the Niagara findings section (Issue 4) are merged. The remaining sections, and the final assembly and submission, are in progress. See `reports/research_report/OUTLINE.md`.
+
+### Week 8 — Infographics and Graphs
+
+**IN PROGRESS**
+
+Week 8 produces the infographics (Deliverable 4.3) and the analytical graphs (Deliverable 4.4) in `visuals/`. Every figure follows `visuals/VISUAL_STANDARDS.md` and is listed in `visuals/FIGURE_REGISTER.md`. All figures rebuild from the data layer with `python src/build_figures.py`.
 
 ---
 
@@ -1053,8 +1109,6 @@ We will first understand what is actually in the data before deciding how to cle
 
 Later project phases will cover:
 
-- data cleaning;
-- exploratory data analysis;
 - problem refinement and KPI development;
 - modelling planning;
 - predictive modelling;
@@ -1077,17 +1131,13 @@ Detailed weekly assignments will continue to be documented as the project progre
 
 The Niagara Succession Signal team consists of:
 
-- Theophilus
-- OHONBA
-- Damilare
-- Precious
-- Mano
-- Lucky
-- Oluwatosin
-- Emmanuella
-- Ruth
-- Stephen
-- Joyce
+- Joyce Ebruphyo Etata
+- Adeleye Theophilus
+- Stephen Olusoji Ayankoso
+- Pesilade Lucky
+- Ani Chinaecherem Emmanuella
+- Precious Ubanwa
+- Oluwadare Ayomide Babatunde
 
 Team members collaborate across the different phases of the project, with weekly tasks assigned according to the project roadmap and the work required for each phase.
 
@@ -1171,6 +1221,21 @@ The goal is for another analyst to understand:
 
 > **What we did, why we did it, what data we used, where that data came from, and how our results were produced.**
 
+## Rebuilding the Data Layer
+
+```bash
+pip install -r requirements.txt
+python src/build_data_layer.py
+python -m pytest tests/test_data_layer.py -q
+python src/check_consistency.py
+python src/check_totals.py
+python src/check_spot.py
+```
+
+The build runs eight steps in order (sector crosswalk, size-band crosswalk, NEI, Canadian Business Counts, Business Dynamics, Census context, succession benchmarks, core table) and prints the package versions it ran with. Package versions are pinned in `requirements.txt`. No step uses randomness.
+
+The build starts from the committed files in `data/interim/`, `data/processed/statcan/` and `data/processed/cfib/`. The two Census raw files are not in the repository. Download steps are in `data/raw/DATA_SOURCES.md`.
+
 ## Data Traceability
 
 Where applicable, analytical data should be traceable through:
@@ -1190,11 +1255,13 @@ Project documentation is maintained throughout the repository.
 - `DECISIONS.md` — important project and analytical decisions.
 - `ASSUMPTIONS.md` — assumptions requiring documentation and validation.
 - `REFERENCES.md` — datasets, research papers, reports and supporting sources.
+- `SUBMISSION_LINKS.md` — final submission link and status for each deliverable.
 
 ## Data Documentation
 
 - `docs/DATA_ACQUISITION_PLAN.md` — approved data-source priorities, acquisition plan and source-to-deliverable mapping.
-- `docs/DATA_DICTIONARY.md` — structure for documenting the actual variables used in the project.
+- `docs/DATA_DICTIONARY.md` — documentation of the actual variables used in the project.
+- `docs/LAYER_DATA_DICTIONARY.md` — column-level dictionary for every table in the Week 6 data layer.
 - `docs/DATA_AUDIT_TEMPLATE.md` — standard template for auditing datasets during Week 3.
 - `data/raw/DATA_SOURCES.md` — provenance log for raw datasets collected by the team.
 - `references/DATA_LICENSES.md` — data licensing and usage information.
@@ -1203,6 +1270,24 @@ Project documentation is maintained throughout the repository.
 
 - `docs/WEEK_2_CONTRIBUTIONS.md` — record of the team's Week 2 research contributions and findings.
 - `docs/WEEK_2_HANDOVER.md` — Week 2 completion record and handover into Week 3.
+
+## Week 4 Documentation
+
+- `docs/WEEK4_QA_CHECKLIST.md` — Week 4 quality-assurance review of every cleaning task, with findings and corrections.
+- `docs/WEEK4_HANDOVER.md` — Week 4 handover: cleaned data available, cleaning decisions, limitations, integration readiness and Week 5 entry conditions.
+- `docs/WEEK4_DATA_DOCUMENTATION.md` — Week 4 dataset inventory and cleaning documentation.
+- `docs/data_audits/` — Week 3 audits and Week 4 cleaning reports.
+
+## Week 6 Documentation
+
+- `LAYER_RELEASE_NOTES.md` — contents of Deliverable 4.1, evidence types, known gaps, checks run and rebuild steps.
+- `docs/layer_notes/` — build notes and validation report for the data layer.
+
+## Week 7 Documentation
+
+- `reports/research_report/REPORT_STANDARDS.md` — Section 6 checklist from the challenge brief, evidence labels, banned claims and project rules.
+- `reports/research_report/OUTLINE.md` — section order, word budgets, owners and style guide.
+- `reports/research_report/SECTION_TEMPLATE.md` — template for each report section.
 
 ## Meeting Documentation
 
@@ -1258,42 +1343,131 @@ may be useful indicators or contextual information, but they will not automatica
 
 # Current Project Status
 
-**Current Phase:** Transition from Phase 1 — Understand & Plan to Phase 2 — Build the Data Foundation
+**Current Phase:** Phase 2 — Build the Data Foundation
 
 **Week 1:** Complete
 
 **Week 2:** Complete — Data Source Research, Evaluation & Planning
 
-**Next:** Week 3 — Data Collection & Audit
+**Week 3:** Complete — Data Collection, Audit & Integration Readiness
 
-**Current Status:** In Progress
+**Week 4:** Complete — Data Cleaning & Validation
+
+**Week 5:** Complete — Exploratory Data Analysis
+
+**Week 6:** Complete — Aggregated Data Layer (Deliverable 4.1) submitted
+
+**Week 7:** In progress — Research Report (Deliverable 4.2)
+
+**Next:** To be confirmed by the team lead
+
+**Current Status:** In Progress — Deliverable 4.2 sections being written and reviewed
 
 **Project Start:** September 2026
 
 **Internal Completion Target:** January 31, 2027
 
-### Week 3 Readiness
+### Week 3 Completion
 
-Before entering Week 3, the project now has:
+Week 3 focused on acquiring, preserving, documenting, auditing and assessing the integration readiness of the project's priority data sources.
 
-- [x] Defined research problem
-- [x] Defined research questions
-- [x] Defined objectives and scope
-- [x] Confirmed challenge deliverables 4.1–4.9
-- [x] Data-source research completed
-- [x] Major data gaps identified
-- [x] Source priorities established
-- [x] Data acquisition plan prepared
-- [x] Data dictionary template prepared
-- [x] Raw-data source tracking prepared
-- [x] Data audit template prepared
-- [x] Major data risks documented
-- [x] Data licensing documented
-- [x] Week 2 team contributions documented
-- [x] Week 2 handover prepared
-- [x] Sources mapped to challenge deliverables
+The completed Week 3 work includes:
 
-The project is therefore ready to move into **Week 3 Data Collection & Audit**, subject to final repository QA.
+- [x] Niagara Employment Inventory (NEI) acquired, preserved and audited
+- [x] Canadian Business Counts audited
+- [x] Business Dynamics / Business Entries and Exits audited
+- [x] Census and demographic datasets audited
+- [x] Succession-specific and supporting sources audited
+- [x] Dataset structures, dimensions and relevant variables reviewed
+- [x] Missing values and duplicate records assessed
+- [x] Geographic and time coverage documented
+- [x] Industry / NAICS compatibility assessed
+- [x] Business-size information reviewed
+- [x] Potential joining keys identified
+- [x] Direct succession-variable availability assessed
+- [x] Dataset strengths and limitations documented
+- [x] Keep / conditional-use decisions recorded
+- [x] Cross-source compatibility assessed
+- [x] Integration readiness matrix completed
+- [x] Integration decisions documented
+- [x] Relevant risks recorded
+- [x] Week 3 audits reviewed
+
+### Week 3 Integration Position
+
+The Week 3 audit confirmed that the project does not have a direct business-level label identifying succession-related closure in Niagara.
+
+The datasets therefore have different analytical roles:
+
+- **NEI** provides the core Niagara business-level foundation but requires transformation before later integration.
+- **Canadian Business Counts** provides aggregate business-count and size context and can be used with appropriate standardization.
+- **Business Dynamics** provides aggregate evidence on business entry and exit patterns but does not identify why a business exited.
+- **Census and demographic data** provide supporting demographic, self-employment and industry context but must not be treated as direct business-owner succession evidence.
+- **Succession-specific sources** provide direct evidence on succession intentions and related measures at broader geographic levels, but they do not provide an individual Niagara succession-closure label.
+
+Cross-source integration must therefore respect differences in geography, time coverage, NAICS classification, business-size definitions and level of aggregation.
+
+No datasets were merged during Week 3.
+
+### Week 4 Completion
+
+Week 4 cleaned, validated and documented the audited datasets while keeping the raw source files unchanged.
+
+The completed Week 4 work includes:
+
+- [x] Niagara Employment Inventory (NEI) cleaned and documented
+- [x] Canadian Business Counts cleaned (municipalities by DGUID; CMA kept in a separate reference file)
+- [x] Business Dynamics cleaned (industry and firm size kept as two separate Ontario datasets)
+- [x] Census age and demographics cleaned
+- [x] Census class of worker / self-employment cleaned
+- [x] Statistics Canada succession tables 33-10-1196 to 33-10-1199 cleaned separately (Ontario)
+- [x] CFIB succession evidence structured (Canada)
+- [x] Data dictionary and Week 4 documentation updated
+- [x] Final Week 4 quality-assurance review completed (`docs/WEEK4_QA_CHECKLIST.md`)
+- [x] Week 4 handover completed (`docs/WEEK4_HANDOVER.md`)
+
+### Week 4 Position
+
+- Raw data files were not modified.
+- Missing and suppressed values were kept as missing and not converted to zero.
+- Ontario and Canada evidence remains contextual and is not presented as Niagara evidence.
+- Population age is not owner age, and self-employment is not business ownership.
+- Business exits are not treated as succession-related closures.
+- There is still no directly observed label showing whether any Niagara business closure was caused by succession.
+
+A small number of non-critical follow-up items are recorded in `docs/WEEK4_QA_CHECKLIST.md` and `docs/WEEK4_HANDOVER.md`.
+
+### Week 6 Completion — Aggregated Data Layer (Deliverable 4.1)
+
+Week 6 joined the cleaned sources into a documented, aggregate-level data layer.
+
+- [x] 17 CSV files in `data/processed/layer/` (13 data tables, 1 proxy register, 3 lookup tables)
+- [x] Single build entry point: `src/build_data_layer.py`
+- [x] Clean-room rebuild: generated files deleted and rebuilt, all 17 files identical by SHA-256
+- [x] `tests/test_data_layer.py`: 190 passed, 5 skipped (size-band check on tables with no size band), 0 failed
+- [x] Cross-table checks: municipality names, sector codes and labels identical in every table; evidence types complete; core totals equal the NEI and CBC aggregates
+- [x] Spot-checks: 14,395 Niagara employer businesses (CBC); 23.3% aged 65+ (Census 2021); 18.9% Ontario sale/transfer intention (StatCan 33-10-1196)
+- [x] Ethics check: aggregate level only, no named business or owner, no non-public NEI material, no advice for an identifiable business, every source attributed
+- [x] Release notes written (`LAYER_RELEASE_NOTES.md`)
+- [x] Submission link prepared and submitted (see `SUBMISSION_LINKS.md`)
+- [x] Pull request merged
+
+### Week 6 Position
+
+- Ontario and Canada tables are benchmarks and are labelled `benchmark_not_niagara`.
+- There is no Niagara succession variable, no municipal entry and exit data, no exact employment (estimates come from size bands only), and no owner age for Niagara businesses.
+- The two Census raw files are not stored in the repository. Download steps are in `data/raw/DATA_SOURCES.md`.
+
+### Week 7 Progress — Research Report (Deliverable 4.2)
+
+- [x] Issue 1: report standards, outline and section template (merged)
+- [x] Issue 2: background and data sources (`01_background.md`, `02_data_sources.md`, merged))
+- [x] Issue 3: methods and reproducibility (`03_methods.md`, merged)
+- [x] Issue 4: findings, Niagara business landscape (`04_findings_niagara.md`, merged)
+- [x] Issue 5: findings, succession context and benchmarks (`05_findings_succession_context.md`, merged)
+- [x] Issue 6: limitations, known gaps and uncertainty (`06_limitations.md`,  merged)
+- [x] Issue 7: recommendations and conclusion, draft (`07_recommendations.md`,  merged)
+- [ ] Issue 8: assembly, executive summary, references, declaration and submission
 
 ---
 

@@ -1,0 +1,18 @@
+gap_category,cell_count,display_label,record_type,municipality,median,q1,q3,available_cells
+similar,83,Similar,gap_category,,,,,
+cbc_much_higher,82,CBC much higher,gap_category,,,,,
+small_count,46,Small count,gap_category,,,,,
+one_source_only,27,One source only,gap_category,,,,,
+nei_much_higher,7,NEI much higher,gap_category,,,,,
+,,,municipality_ratio_summary,Fort Erie,0.545,0.3435,1.029,19
+,,,municipality_ratio_summary,Grimsby,0.486,0.216,1.064,19
+,,,municipality_ratio_summary,Lincoln,0.3725,0.24675,0.975,18
+,,,municipality_ratio_summary,Niagara Falls,0.776,0.37975000000000003,1.17225,20
+,,,municipality_ratio_summary,Niagara-on-the-Lake,0.47850000000000004,0.32475,0.8625,18
+,,,municipality_ratio_summary,Pelham,0.508,0.40675,0.81325,18
+,,,municipality_ratio_summary,Port Colborne,0.613,0.2885,1.08175,18
+,,,municipality_ratio_summary,St. Catharines,0.735,0.41025,1.17175,18
+,,,municipality_ratio_summary,Thorold,0.8009999999999999,0.3985,1.1512499999999999,18
+,,,municipality_ratio_summary,Wainfleet,0.306,0.167,0.8500000000000001,16
+,,,municipality_ratio_summary,Welland,0.734,0.4265,1.066,19
+,,,municipality_ratio_summary,West Lincoln,0.39,0.167,0.872,17

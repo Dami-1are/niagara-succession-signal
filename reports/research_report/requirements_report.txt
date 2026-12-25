@@ -1,0 +1,8 @@
+# Needed only to build the report PDF (reports/research_report/build_report.py).
+# Install into the project's virtual environment:
+#   pip install -r reports/research_report/requirements_report.txt
+reportlab==5.0.1
+markdown-it-py==4.2.0
+mdurl==0.1.2
+charset-normalizer==3.5.2
+pillow==13.0.0

@@ -1,0 +1,73 @@
+geography,naics_sector_code,naics_sector_label,cbc_count,sector_share_pct,small_cell
+Fort Erie,23,Construction,134.0,16.543209876543212,False
+Fort Erie,44-45,Retail trade,95.0,11.728395061728394,False
+Fort Erie,54,"Professional, scientific and technical services",64.0,7.901234567901234,False
+Fort Erie,62,Health care and social assistance,80.0,9.876543209876543,False
+Fort Erie,72,Accommodation and food services,77.0,9.506172839506172,False
+Fort Erie,81,Other services (except public administration),69.0,8.518518518518519,False
+Grimsby,23,Construction,99.0,12.162162162162163,False
+Grimsby,44-45,Retail trade,68.0,8.353808353808354,False
+Grimsby,54,"Professional, scientific and technical services",103.0,12.653562653562652,False
+Grimsby,62,Health care and social assistance,120.0,14.742014742014742,False
+Grimsby,72,Accommodation and food services,45.0,5.528255528255528,False
+Grimsby,81,Other services (except public administration),72.0,8.845208845208845,False
+Lincoln,23,Construction,168.0,15.135135135135137,False
+Lincoln,44-45,Retail trade,71.0,6.396396396396396,False
+Lincoln,54,"Professional, scientific and technical services",91.0,8.198198198198197,False
+Lincoln,62,Health care and social assistance,111.0,10.0,False
+Lincoln,72,Accommodation and food services,50.0,4.504504504504505,False
+Lincoln,81,Other services (except public administration),77.0,6.936936936936937,False
+Niagara Falls,23,Construction,284.0,10.422018348623853,False
+Niagara Falls,44-45,Retail trade,406.0,14.899082568807339,False
+Niagara Falls,54,"Professional, scientific and technical services",216.0,7.9266055045871555,False
+Niagara Falls,62,Health care and social assistance,291.0,10.678899082568808,False
+Niagara Falls,72,Accommodation and food services,402.0,14.752293577981652,False
+Niagara Falls,81,Other services (except public administration),218.0,8.0,False
+Niagara-on-the-Lake,23,Construction,102.0,9.931840311587147,False
+Niagara-on-the-Lake,44-45,Retail trade,173.0,16.845180136319378,False
+Niagara-on-the-Lake,54,"Professional, scientific and technical services",92.0,8.95813047711782,False
+Niagara-on-the-Lake,62,Health care and social assistance,69.0,6.718597857838364,False
+Niagara-on-the-Lake,72,Accommodation and food services,81.0,7.8870496592015575,False
+Niagara-on-the-Lake,81,Other services (except public administration),50.0,4.868549172346641,False
+Pelham,23,Construction,115.0,16.76384839650146,False
+Pelham,44-45,Retail trade,54.0,7.871720116618077,False
+Pelham,54,"Professional, scientific and technical services",85.0,12.39067055393586,False
+Pelham,62,Health care and social assistance,102.0,14.868804664723031,False
+Pelham,72,Accommodation and food services,34.0,4.956268221574344,False
+Pelham,81,Other services (except public administration),50.0,7.288629737609329,False
+Port Colborne,23,Construction,61.0,12.224448897795591,False
+Port Colborne,44-45,Retail trade,79.0,15.831663326653306,False
+Port Colborne,54,"Professional, scientific and technical services",39.0,7.8156312625250495,False
+Port Colborne,62,Health care and social assistance,52.0,10.420841683366733,False
+Port Colborne,72,Accommodation and food services,46.0,9.218436873747494,False
+Port Colborne,81,Other services (except public administration),61.0,12.224448897795591,False
+St. Catharines,23,Construction,392.0,9.74881870181547,False
+St. Catharines,44-45,Retail trade,605.0,15.046008455608057,False
+St. Catharines,54,"Professional, scientific and technical services",369.0,9.176821686147726,False
+St. Catharines,62,Health care and social assistance,544.0,13.528972892315345,False
+St. Catharines,72,Accommodation and food services,287.0,7.137527978114896,False
+St. Catharines,81,Other services (except public administration),388.0,9.64934095996021,False
+Thorold,23,Construction,113.0,16.544655929721817,False
+Thorold,44-45,Retail trade,66.0,9.66325036603221,False
+Thorold,54,"Professional, scientific and technical services",55.0,8.052708638360176,False
+Thorold,62,Health care and social assistance,71.0,10.395314787701318,False
+Thorold,72,Accommodation and food services,37.0,5.417276720351391,False
+Thorold,81,Other services (except public administration),67.0,9.809663250366032,False
+Wainfleet,23,Construction,71.0,32.27272727272727,False
+Wainfleet,44-45,Retail trade,10.0,4.545454545454546,False
+Wainfleet,54,"Professional, scientific and technical services",7.0,3.1818181818181817,True
+Wainfleet,62,Health care and social assistance,10.0,4.545454545454546,False
+Wainfleet,72,Accommodation and food services,6.0,2.727272727272727,True
+Wainfleet,81,Other services (except public administration),18.0,8.181818181818182,False
+Welland,23,Construction,160.0,12.738853503184714,False
+Welland,44-45,Retail trade,207.0,16.480891719745223,False
+Welland,54,"Professional, scientific and technical services",86.0,6.8471337579617835,False
+Welland,62,Health care and social assistance,143.0,11.385350318471337,False
+Welland,72,Accommodation and food services,115.0,9.156050955414011,False
+Welland,81,Other services (except public administration),137.0,10.90764331210191,False
+West Lincoln,23,Construction,126.0,23.161764705882355,False
+West Lincoln,44-45,Retail trade,39.0,7.169117647058823,False
+West Lincoln,54,"Professional, scientific and technical services",30.0,5.514705882352941,False
+West Lincoln,62,Health care and social assistance,25.0,4.595588235294118,False
+West Lincoln,72,Accommodation and food services,9.0,1.6544117647058825,True
+West Lincoln,81,Other services (except public administration),59.0,10.845588235294118,False

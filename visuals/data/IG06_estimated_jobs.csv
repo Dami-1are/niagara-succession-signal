@@ -1,0 +1,24 @@
+panel,geography,naics_sector_code,naics_sector_label,jobs_low,jobs_mid,jobs_high,jobs_low_shown,jobs_mid_shown,jobs_high_shown,jobs_high_open,n_cells_without_cbc_record,unit,evidence_type,note
+1_total,Niagara,ALL,All sectors,135599.0,212090.5,288582.0,135599,212091,288582,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,St. Catharines,ALL,All sectors,39656.0,61876.0,84096.0,39656,61876,84096,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Niagara Falls,ALL,All sectors,29420.0,45800.0,62180.0,29420,45800,62180,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Welland,ALL,All sectors,11743.0,17628.0,23513.0,11743,17628,23513,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Niagara-on-the-Lake,ALL,All sectors,11117.0,17450.5,23784.0,11117,17451,23784,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Lincoln,ALL,All sectors,10324.0,16867.0,23410.0,10324,16867,23410,False,1,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Fort Erie,ALL,All sectors,7058.0,11416.5,15775.0,7058,11417,15775,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Thorold,ALL,All sectors,7039.0,10646.5,14254.0,7039,10647,14254,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Grimsby,ALL,All sectors,5993.0,9440.0,12887.0,5993,9440,12887,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Port Colborne,ALL,All sectors,4860.0,7506.0,10152.0,4860,7506,10152,True,1,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Pelham,ALL,All sectors,3750.0,6169.5,8589.0,3750,6170,8589,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,West Lincoln,ALL,All sectors,3687.0,5679.5,7672.0,3687,5680,7672,True,1,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+2_municipality,Wainfleet,ALL,All sectors,952.0,1611.0,2270.0,952,1611,2270,False,1,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,44-45,Retail trade,20799.0,32870.5,44942.0,20799,32871,44942,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,72,Accommodation and food services,20113.0,31265.5,42418.0,20113,31266,42418,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,62,Health care and social assistance,17544.0,26965.5,36387.0,17544,26966,36387,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,31-33,Manufacturing,12684.0,19570.0,26456.0,12684,19570,26456,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,23,Construction,10293.0,16659.5,23026.0,10293,16660,23026,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,81,Other services (except public administration),5499.0,8981.5,12464.0,5499,8982,12464,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,56,"Administrative and support, waste management and remediation services",5757.0,8663.0,11569.0,5757,8663,11569,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,54,"Professional, scientific and technical services",5174.0,8471.5,11769.0,5174,8472,11769,True,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,11,"Agriculture, forestry, fishing and hunting",5215.0,8310.0,11405.0,5215,8310,11405,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.
+3_sector,Niagara,41,Wholesale trade,4742.0,7574.0,10406.0,4742,7574,10406,False,0,estimated_jobs,proxy,Estimated from size bands. Not observed employment. Employer businesses only.

@@ -6,7 +6,7 @@ This document tracks the final submission link for each required project deliver
 
 | Deliverable | Final Location | Submission Link | Status |
 |---|---|---|---|
-| 4.1 Aggregated data layer | `data/processed/` | To be added | In progress |
+| 4.1 Aggregated data layer | `data/processed/layer/` | https://drive.google.com/drive/folders/1WH9bVM0dUOeU6Xj5_xt-_tQkBHQ2eh4W?usp=sharing | Ready to submit |
 | 4.2 Research report | `reports/research_report/` | To be added | Not completed |
 | 4.3 Infographics & visual assets | `visuals/` | To be added | Not completed |
 | 4.4 Graphs & exploratory visuals | `visuals/` and `notebooks/03_eda/` | To be added | Not completed |

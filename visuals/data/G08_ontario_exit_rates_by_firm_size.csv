@@ -1,0 +1,49 @@
+year,size_band_detail,exit_rate_percent,evidence_type
+2012.0,Less than 5 employees,15.298,benchmark_not_niagara
+2013.0,Less than 5 employees,15.301,benchmark_not_niagara
+2014.0,Less than 5 employees,14.662,benchmark_not_niagara
+2015.0,Less than 5 employees,14.676,benchmark_not_niagara
+2016.0,Less than 5 employees,15.097,benchmark_not_niagara
+2017.0,Less than 5 employees,14.51,benchmark_not_niagara
+2018.0,Less than 5 employees,14.735,benchmark_not_niagara
+2019.0,Less than 5 employees,14.689,benchmark_not_niagara
+2020.0,Less than 5 employees,18.919,benchmark_not_niagara
+2021.0,Less than 5 employees,16.84,benchmark_not_niagara
+2022.0,Less than 5 employees,14.506,benchmark_not_niagara
+2023.0,Less than 5 employees,16.208,benchmark_not_niagara
+2012.0,5 to less than 20 employees,2.316,benchmark_not_niagara
+2013.0,5 to less than 20 employees,2.151,benchmark_not_niagara
+2014.0,5 to less than 20 employees,2.202,benchmark_not_niagara
+2015.0,5 to less than 20 employees,2.079,benchmark_not_niagara
+2016.0,5 to less than 20 employees,2.434,benchmark_not_niagara
+2017.0,5 to less than 20 employees,2.231,benchmark_not_niagara
+2018.0,5 to less than 20 employees,2.221,benchmark_not_niagara
+2019.0,5 to less than 20 employees,2.784,benchmark_not_niagara
+2020.0,5 to less than 20 employees,3.007,benchmark_not_niagara
+2021.0,5 to less than 20 employees,1.956,benchmark_not_niagara
+2022.0,5 to less than 20 employees,1.818,benchmark_not_niagara
+2023.0,5 to less than 20 employees,2.157,benchmark_not_niagara
+2012.0,20 to less than 50 employees,0.766,benchmark_not_niagara
+2013.0,20 to less than 50 employees,0.69,benchmark_not_niagara
+2014.0,20 to less than 50 employees,0.788,benchmark_not_niagara
+2015.0,20 to less than 50 employees,0.771,benchmark_not_niagara
+2016.0,20 to less than 50 employees,0.751,benchmark_not_niagara
+2017.0,20 to less than 50 employees,0.788,benchmark_not_niagara
+2018.0,20 to less than 50 employees,0.673,benchmark_not_niagara
+2019.0,20 to less than 50 employees,1.014,benchmark_not_niagara
+2020.0,20 to less than 50 employees,1.112,benchmark_not_niagara
+2021.0,20 to less than 50 employees,0.619,benchmark_not_niagara
+2022.0,20 to less than 50 employees,0.61,benchmark_not_niagara
+2023.0,20 to less than 50 employees,0.729,benchmark_not_niagara
+2012.0,50 employees or more,0.381,benchmark_not_niagara
+2013.0,50 employees or more,0.281,benchmark_not_niagara
+2014.0,50 employees or more,0.275,benchmark_not_niagara
+2015.0,50 employees or more,0.268,benchmark_not_niagara
+2016.0,50 employees or more,0.346,benchmark_not_niagara
+2017.0,50 employees or more,0.252,benchmark_not_niagara
+2018.0,50 employees or more,0.328,benchmark_not_niagara
+2019.0,50 employees or more,0.24,benchmark_not_niagara
+2020.0,50 employees or more,0.407,benchmark_not_niagara
+2021.0,50 employees or more,0.343,benchmark_not_niagara
+2022.0,50 employees or more,0.339,benchmark_not_niagara
+2023.0,50 employees or more,0.315,benchmark_not_niagara

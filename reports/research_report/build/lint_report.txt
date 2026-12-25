@@ -1,0 +1,25 @@
+Report lint (Deliverable 4.2)
+Municipality names: 12 read from the layer
+
+01_background.md: 0 FLAG, 0 REVIEWED, 0 WARN
+02_data_sources.md: 0 FLAG, 1 REVIEWED, 0 WARN
+  REVIEWED (denied, not a claim) line 37 [Niagara owners plan]: They cannot show what Niagara owners plan, and some values are suppressed, not available or flagged for caution.
+03_methods.md: 0 FLAG, 0 REVIEWED, 0 WARN
+04_findings_niagara.md: 0 FLAG, 0 REVIEWED, 2 WARN
+  WARN  line 15: table has no 'Source:' line under it
+  WARN  line 25: check: NEI and CBC counts must not be subtracted; if this is the layer 'difference' column, call it a gap between sources, not a count: difference is −5,297
+05_findings_succession_context.md: 0 FLAG, 1 REVIEWED, 0 WARN
+  REVIEWED (denied, not a claim) line 136 [Niagara owners plan]: They do not show what any Niagara owner plans, or that a sale or transfer happened.
+06_limitations.md: 0 FLAG, 1 REVIEWED, 2 WARN
+  REVIEWED (denied, not a claim) line 161 [will close because]: - A verified count of Niagara businesses that will close because of succession problems.
+  WARN  line 173: table has no 'Source:' line under it
+  WARN  line 186: table has no 'Source:' line under it
+07_recommendations.md: 0 FLAG, 1 REVIEWED, 2 WARN
+  REVIEWED (denied, not a claim) line 42 [risk ranking or 'high risk']: **Evidence:** The project identifies missing direct succession evidence and multiple proxy limitations; these gaps prevent a defen
+  WARN  line 1: invisible character U+FEFF (byte-order mark). The build removes it; the author should save the file as UTF-8 without BOM
+  WARN  line 95: table has no 'Source:' line under it
+GLOSSARY.md: 0 FLAG, 0 REVIEWED, 0 WARN
+REFERENCES.md: 0 FLAG, 0 REVIEWED, 0 WARN
+
+Total: 0 FLAG, 4 REVIEWED, 6 WARN
+Result: PASS (no flags)

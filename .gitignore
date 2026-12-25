@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large Census raw files, download per data/raw/DATA_SOURCES.md
+data/raw/statcan/census/98100592-eng.zip
+data/raw/statcan/census/98100022.csv
+data/raw/98100022.csv
+
+# Cleaned NEI file that still contains business names and addresses.
+# Use data/interim/nei_cleaned_deidentified.csv instead.
+data/interim/nei_cleaned.csv
+
+# Local scratch files
+profile_output.txt
+scratch_*.py

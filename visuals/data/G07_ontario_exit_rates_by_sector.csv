@@ -1,0 +1,17 @@
+naics_sector_code,naics_sector_label,minimum,average,maximum,evidence_type
+31-33,Manufacturing,6.6,7.483,9.2,benchmark_not_niagara
+41,Wholesale trade,7.0,8.133,9.8,benchmark_not_niagara
+11,"Agriculture, forestry, fishing and hunting",8.4,9.45,10.4,benchmark_not_niagara
+44-45,Retail trade,8.7,10.208,12.8,benchmark_not_niagara
+81,Other services (except public administration),9.2,10.883,13.3,benchmark_not_niagara
+48-49,Transportation and warehousing,8.7,10.975,16.3,benchmark_not_niagara
+72,Accommodation and food services,8.9,11.325,13.4,benchmark_not_niagara
+71,"Arts, entertainment and recreation",9.2,11.342,15.1,benchmark_not_niagara
+23,Construction,10.2,11.375,14.6,benchmark_not_niagara
+56,"Administrative and support, waste management and remediation services",10.7,11.533,14.7,benchmark_not_niagara
+51,Information and cultural industries,11.1,12.592,14.6,benchmark_not_niagara
+54,"Professional, scientific and technical services",11.8,12.733,15.1,benchmark_not_niagara
+53,Real estate and rental and leasing,11.3,13.608,16.5,benchmark_not_niagara
+52,Finance and insurance,12.5,13.917,16.6,benchmark_not_niagara
+55,Management of companies and enterprises,11.8,14.108,17.4,benchmark_not_niagara
+21,"Mining, quarrying, and oil and gas extraction",11.0,15.433,18.8,benchmark_not_niagara
